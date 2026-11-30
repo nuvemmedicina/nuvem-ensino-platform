@@ -24,15 +24,15 @@ export type OfertaCurso = {
 };
 
 const OFERTAS: OfertaCurso[] = [
-  // Campanha de fim de ano do DICI: 30% em público até a Black Friday.
+  // Campanha de fim de ano do DICI: 30% em público; prorrogada até 30/11 (Ana, 30/11).
   {
     slug: LIVE_DICI_SLUG,
     cupom: "AINDADATEMPO",
     descontoPct: 30,
     parcelas: 5,
     inicio: new Date("2026-11-01T00:00:00-03:00"),
-    fim: new Date("2026-11-29T23:59:59-03:00"),
-    fimLabel: "29/11",
+    fim: new Date("2026-11-30T23:59:59-03:00"),
+    fimLabel: "30/11",
     aviso: {
       titulo: "Ainda dá tempo de entrar",
       texto:
