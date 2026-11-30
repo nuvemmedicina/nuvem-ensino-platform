@@ -95,7 +95,7 @@
     },
     "instructors": {
       "badge": "Cuerpo docente",
-      "title": "Especialistas de referencia nacional",
+      "title": "Cuerpo docente con práctica clínica",
       "subtitle": "Médicos y fisioterapeutas con formación de alto nivel y práctica clínica activa en sus especialidades",
       "viewProfiles": "Ver perfil completo de los instructores"
     },
@@ -521,7 +521,7 @@
       "title": "Clínica y enseñanza bajo el mismo techo",
       "p1": "NU.V.E.M Medicina y NU.V.E.M Ensino fueron fundadas por la Dra. Vera Ângelo y la Dra. Eliane Basques, especialistas apasionadas por la medicina y el poder transformador del conocimiento compartido.",
       "p2": "Juntas, crearon un ecosistema único que une clínica y enseñanza bajo el mismo techo, donde cada paciente atendido inspira un nuevo contenido, y cada profesional formado eleva el estándar del cuidado en salud.",
-      "p3": "NU.V.E.M Medicina es referencia en Gastroenterología, Motilidad Digestiva, Fisioterapia Pélvica y Diagnóstico Avanzado en Belo Horizonte, con equipos de última generación y un equipo multidisciplinario altamente especializado.",
+      "p3": "NU.V.E.M Medicina es una clínica de Gastroenterología, Motilidad Digestiva, Fisioterapia Pélvica y exámenes diagnósticos en Belo Horizonte, con un equipo multidisciplinario.",
       "p4": "NU.V.E.M Ensino nació como extensión natural de esa excelencia clínica, formando médicos, fisioterapeutas y especialistas a través de cursos teórico-prácticos, inmersiones hands-on y metodología basada en casos reales de la propia clínica."
     },
     "iso": {
@@ -568,10 +568,10 @@
     },
     "faculty": {
       "title": "Cuerpo docente",
-      "vera": "Cofundadora y directora de NU.V.E.M Medicina. Referencia nacional en estudios de motilidad digestiva, pionera en los nuevos protocolos de pruebas respiratorias H₂/CH₄/H₂S y formadora de especialistas en todo Brasil.",
-      "eliane": "Cofundadora de NU.V.E.M. Cirujana pediátrica de FHEMIG, especialista en manometría anorrectal de alta resolución y trastornos funcionales del suelo pélvico.",
+      "vera": "Cofundadora y directora técnica y científica de NU.V.E.M Medicina. Gastroenteróloga (RQE 10411), actúa en estudios de motilidad digestiva y en pruebas respiratorias de H₂, CH₄ y H₂S, y en la formación de profesionales de todo Brasil.",
+      "eliane": "Cofundadora de NU.V.E.M. Cirujana pediátrica de FHEMIG (RQE 9324, Cirugía Pediátrica; RQE 70957, Cirugía General), actúa en manometría anorrectal de alta resolución y trastornos funcionales del suelo pélvico.",
       "wanderley": "Gastroenterólogo por la UFRJ, Profesor de la Facultad de Medicina de FAMINAS-Muriaé, Especialista en Gastroenterología por la FBG y Miembro Titular de la SOBED.",
-      "felipe": "Referencia en estudios de motilidad esofágica, pHmetría de 24 horas e impedancio-pHmetría, con años de experiencia clínica.",
+      "felipe": "Gastroenterólogo, actúa en estudios de motilidad esofágica, pHmetría de 24 horas e impedancio-pHmetría.",
       "anna": "Fisioterapeuta especialista en disfunciones del suelo pélvico, con práctica clínica en evaluación y rehabilitación pélvica."
     },
     "cta": {
@@ -587,7 +587,7 @@
     },
     "badge": "Cuerpo Docente",
     "title": "Nuestros Instructores",
-    "subtitle": "Especialistas de referencia nacional con práctica clínica activa",
+    "subtitle": "Médicos y fisioterapeutas con práctica clínica activa",
     "viewProfile": "Ver perfil completo"
   },
   "faq": {
@@ -1401,7 +1401,7 @@
         "direcao": "Dirección Científica",
         "direcaoTexto": "Conozca a la responsable del contenido del curso",
         "veraCargo": "Directora Científica · NU.V.E.M Ensino",
-        "veraBio": "Médica gastroenteróloga con más de 30 años de dedicación a la salud digestiva y a la formación académica. Especialista en Neurogastroenterología y Manometría Digestiva por el Hospital Israelita Albert Einstein, con Maestría y Doctorado en Patología por la UFMG. Su trayectoria se destaca por la vanguardia en el estudio de la Motilidad Digestiva, la Microbiota Intestinal y las Pruebas de Aliento. Autora de libros y publicaciones científicas relevantes, es conferencista frecuente en congresos nacionales e internacionales. Actualmente lidera la difusión de conocimiento especializado como Directora Científica de NU.V.E.M Ensino.",
+        "veraBio": "Médica gastroenteróloga (CRM-MG 22284 · RQE 10411) con más de 30 años de dedicación a la salud digestiva y a la formación académica. Tiene posgrado en Neurogastroenterología y Manometría Digestiva por el Hospital Israelita Albert Einstein y Maestría y Doctorado en Patología por la UFMG. Actúa en Motilidad Digestiva, Microbiota Intestinal y Pruebas de Aliento. Autora de libros y publicaciones científicas, es conferencista en congresos nacionales e internacionales. Es Directora Científica de NU.V.E.M Ensino.",
         "perfilCompleto": "Perfil completo",
         "sigaAvalie": "Siga y evalúe a Nuvem",
         "avaliarGoogle": "Evaluar en Google",

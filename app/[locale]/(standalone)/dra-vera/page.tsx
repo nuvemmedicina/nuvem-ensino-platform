@@ -132,7 +132,7 @@ export default function DraveraPage() {
             Médica Gastroenterologista · Mestre e Doutora em Patologia
           </p>
           <p className="text-xs text-white/50 mb-6">
-            CRM: 22284 MG · RQE: 10411 | 22736
+            CRM-MG 22284 · RQE 10411 (Gastroenterologia) · RQE 22736 (Medicina do Trabalho)
           </p>
           <div className="flex flex-wrap gap-2">
             {socialLinks.vera.map((s) => (
@@ -179,9 +179,10 @@ export default function DraveraPage() {
           </h2>
           <div className="rounded-2xl border border-border bg-white p-6 space-y-5 text-sm shadow-sm">
             <div>
-              <p className="font-semibold text-foreground mb-2">Formação Acadêmica e Especialização</p>
+              <p className="font-semibold text-foreground mb-2">Formação Acadêmica</p>
               <ul className="space-y-1.5 text-muted list-disc list-inside">
-                <li>Gastroenterologista com especialização em Neurogastroenterologia e Manometria Digestiva pelo Hospital Israelita Albert Einstein</li>
+                <li>Gastroenterologista (RQE 10411)</li>
+                <li>Pós-graduação em Neurogastroenterologia e Manometria Digestiva pelo Hospital Israelita Albert Einstein</li>
                 <li>Mestre e Doutora em Patologia pela Universidade Federal de Minas Gerais (UFMG)</li>
               </ul>
             </div>

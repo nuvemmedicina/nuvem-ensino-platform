@@ -15,7 +15,7 @@ const fallback: Record<string, {
   "dr-felipe-nelson": {
     foto: "/instructors/felipe-nelson.jpg",
     instagram: "https://www.instagram.com/felipenelson.gastro/",
-    bio: "Gastroenterologista com ampla experiência em doenças motoras do esôfago, realizando manometria esofágica de alta resolução e pHmetria. Atua nas doenças relacionadas ao esôfago e estômago (refluxo gastroesofágico, gastrites, acalásia e espasmo esofagiano), além de ter experiência em Hepatologia e Doenças Inflamatórias Intestinais. Realiza consultas e exames na Clínica NU.V.E.M Medicina em Belo Horizonte.",
+    bio: "Gastroenterologista que atua em doenças motoras do esôfago, realizando manometria esofágica de alta resolução e pHmetria. Atua nas doenças relacionadas ao esôfago e estômago (refluxo gastroesofágico, gastrites, acalásia e espasmo esofagiano), além de ter experiência em Hepatologia e Doenças Inflamatórias Intestinais. Realiza consultas e exames na Clínica NU.V.E.M Medicina em Belo Horizonte.",
     formacao: [
       "Gastroenterologista pela Universidade de São Paulo (USP), Ribeirão Preto",
       "Doutorado pela Universidade de São Paulo (USP)",
@@ -25,7 +25,7 @@ const fallback: Record<string, {
   "dra-vera-angelo": {
     foto: "/instructors/dra-vera.jpg",
     instagram: "https://www.instagram.com/veraangelo/",
-    bio: "Responsável Técnica da Clínica NU.V.E.M Medicina e Ensino. Professora Convidada da pós-graduação em DGBIs e Manometria pelo Hospital Israelita Albert Einstein. Tutora de treinamentos em DGBIs e testes respiratórios. Autora de publicações de referência na área de gastroenterologia e motilidade digestiva.",
+    bio: "Responsável Técnica da Clínica NU.V.E.M Medicina e Ensino. Professora Convidada da pós-graduação em DGBIs e Manometria pelo Hospital Israelita Albert Einstein. Tutora de treinamentos em DGBIs e testes respiratórios. Autora de publicações na área de gastroenterologia e motilidade digestiva.",
     formacao: [
       "Mestre e Doutora em Patologia pela UFMG",
       "Gastroenterologista com Título de Especialista pela FBG",
@@ -48,10 +48,11 @@ const fallback: Record<string, {
   "dra-eliane-basques": {
     foto: "/instructors/dra-eliane.jpg",
     instagram: "https://www.instagram.com/elianebasques/",
-    bio: "Cirurgiã Pediatra da Fundação Hospitalar do Estado de Minas Gerais (FHEMIG) e sócia proprietária da Clínica NU.V.E.M Medicina em Belo Horizonte. Especialista em manometria anorretal de alta resolução e distúrbios funcionais do assoalho pélvico.",
+    bio: "Cirurgiã Pediatra da Fundação Hospitalar do Estado de Minas Gerais (FHEMIG) e sócia proprietária da Clínica NU.V.E.M Medicina em Belo Horizonte. Atua em manometria anorretal de alta resolução e distúrbios funcionais do assoalho pélvico.",
     formacao: [
       "Graduação em Medicina pela UFMG (1994)",
       "Residência em Cirurgia Geral e Pediátrica",
+      "RQE 9324 (Cirurgia Pediátrica) · RQE 70957 (Cirurgia Geral)",
       "Mestre em Saúde da Criança e do Adolescente",
       "Pós-graduação em DGBIs, Instituto Israelita Albert Einstein",
     ],
