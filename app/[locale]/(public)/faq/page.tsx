@@ -1,4 +1,5 @@
-﻿import type { Metadata } from "next";
+﻿import { breadcrumbJsonLd, jsonLdGraph } from "@/lib/seo";
+import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import FaqClient from "./FaqClient";
 
@@ -41,9 +42,22 @@ export default async function FaqPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "faq" });
+  const perguntas = t.raw("items") as { q: string; a: string }[];
+  const faqLd = {
+    "@type": "FAQPage",
+    mainEntity: perguntas.map((p) => ({
+      "@type": "Question",
+      name: p.q,
+      acceptedAnswer: { "@type": "Answer", text: p.a },
+    })),
+  };
+  const caminho = breadcrumbJsonLd(locale, [
+    { name: t("title"), path: locale === "en" ? "/en/faq" : locale === "es" ? "/es/faq" : "/faq" },
+  ]);
 
   return (
     <div className="min-h-screen">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdGraph(faqLd, caminho) }} />
       <section className="bg-canvas px-4 py-16">
         <div className="max-w-3xl mx-auto">
           <span className="font-sans text-xs font-semibold tracking-[0.25em] uppercase text-accent opacity-80 mb-4 block">

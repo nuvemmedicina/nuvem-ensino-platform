@@ -115,12 +115,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // apesar de tecnicamente acessíveis com prefixo /en e /es), por isso
     // uma entrada só, sem alternates de idioma.
     {
-      url: `${APP_URL}/dra-vera`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.4,
-    },
-    {
       url: `${APP_URL}/live`,
       lastModified: now,
       changeFrequency: "monthly",

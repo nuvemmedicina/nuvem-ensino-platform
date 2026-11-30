@@ -9,10 +9,18 @@ import { ofertaAtiva } from "@/lib/ofertas";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Live: Probióticos na prática clínica, com a Dra. Vera Ângelo · NU.V.E.M Ensino",
+  title: "Live: Probióticos na prática clínica, com a Dra. Vera Ângelo",
   description:
     "Na live, a Dra. Vera Ângelo mostra quando o probiótico tem evidência, por que a cepa importa e como indicar nos distúrbios intestinais.",
   alternates: { canonical: "/live" },
+  openGraph: {
+    title: "Live: Probióticos na prática clínica, com a Dra. Vera Ângelo",
+    description:
+      "Na live, a Dra. Vera Ângelo mostra quando o probiótico tem evidência, por que a cepa importa e como indicar nos distúrbios intestinais.",
+    url: "/live",
+    type: "website",
+    locale: "pt_BR",
+  },
 };
 
 export default function LivePage() {

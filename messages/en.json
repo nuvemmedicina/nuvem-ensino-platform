@@ -107,7 +107,7 @@
   },
   "courses": {
     "meta": {
-      "title": "Courses",
+      "title": "Gastroenterology and digestive motility courses",
       "description": "Complete catalog of hands-on and online courses in Gastroenterology, Esophageal Manometry, Breath Tests, pHmetry and Pelvic Physiotherapy."
     },
     "badge": "Catalog",
@@ -508,8 +508,8 @@
   },
   "about": {
     "meta": {
-      "title": "About",
-      "description": "Learn about NU.V.E.M Ensino, a specialized medical education platform."
+      "title": "About NU.V.E.M Ensino",
+      "description": "NU.V.E.M Ensino offers courses in gastroenterology, digestive motility, breath testing and pelvic physiotherapy for healthcare professionals, in Belo Horizonte and online. Founded by Dr. Vera Ângelo and Dr. Eliane Basques."
     },
     "hero": {
       "badge": "About NU.V.E.M",
@@ -583,7 +583,7 @@
   "instructors": {
     "meta": {
       "title": "Instructors",
-      "description": "Meet the specialists who teach NU.V.E.M Ensino courses."
+      "description": "Meet the physicians and the physiotherapist who teach NU.V.E.M Ensino courses, with each one’s background and professional registration."
     },
     "badge": "Faculty",
     "title": "Our Instructors",
@@ -592,8 +592,8 @@
   },
   "faq": {
     "meta": {
-      "title": "Frequently Asked Questions",
-      "description": "Find answers about NU.V.E.M Ensino courses."
+      "title": "Frequently asked questions about the courses",
+      "description": "How NU.V.E.M Ensino courses work: enrollment, dates, content access, certificate, payment, refunds and in-person courses."
     },
     "title": "Frequently Asked Questions",
     "subtitle": "Find answers about our courses and platform.",

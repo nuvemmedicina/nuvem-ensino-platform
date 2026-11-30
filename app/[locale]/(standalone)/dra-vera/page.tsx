@@ -5,6 +5,9 @@ export const metadata = {
   description:
     "Avalie a apresentação da Dra. Vera Lúcia Ângelo Andrade e conheça seu currículo.",
   alternates: { canonical: "/dra-vera" },
+  // Formulário de avaliação para o público da palestra: não é página de busca.
+  robots: { index: false, follow: true },
+  openGraph: { url: "/dra-vera" },
 };
 
 function InstagramIcon() {

@@ -1,4 +1,5 @@
-﻿import type { Metadata } from "next";
+﻿import { breadcrumbJsonLd, jsonLdGraph, personJsonLd } from "@/lib/seo";
+import type { Metadata } from "next";
 import Image from "next/image";
 import { prisma } from "@/lib/prisma";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -129,8 +130,27 @@ export default async function InstrutoresPage({
     orderBy: [{ displayOrder: "asc" }, { createdAt: "asc" }],
   });
 
+  const instrutoresLd = instructors.map((inst) => {
+    const fb = fallback[inst.slug] ?? {};
+    return personJsonLd({
+      slug: inst.slug,
+      name: inst.user.name,
+      title: inst.title,
+      crm: inst.crm,
+      rqe: inst.rqe,
+      bio: inst.bio ?? fb.bio ?? null,
+      photo: inst.photoUrl ?? inst.user.image ?? fb.foto ?? null,
+      instagram: inst.instagram ?? fb.instagram ?? null,
+      linkedin: inst.linkedin ?? null,
+    });
+  });
+  const caminho = breadcrumbJsonLd(locale, [
+    { name: t("title"), path: locale === "en" ? "/en/instructors" : locale === "es" ? "/es/instructores" : "/instrutores" },
+  ]);
+
   return (
     <div className="min-h-screen">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdGraph(...instrutoresLd, caminho) }} />
       <section className="bg-canvas px-4 py-16">
         <div className="max-w-5xl mx-auto">
           <span className="font-sans text-xs font-semibold tracking-[0.25em] uppercase text-accent opacity-80 mb-4 block">
