@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { revalidarCursoPublico } from "@/lib/revalidar-publico";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
@@ -60,8 +61,7 @@ export async function updateCourse(courseId: string, slug: string, formData: For
   revalidatePath(`/admin/cursos/${slug}`);
   revalidatePath(`/admin/cursos/${newSlug}`);
   revalidatePath("/admin/cursos");
-  revalidatePath(`/cursos/${slug}`);
-  revalidatePath(`/cursos/${newSlug}`);
+  revalidarCursoPublico(slug, newSlug);
   redirect(`/admin/cursos/${newSlug}`);
 }
 
@@ -346,7 +346,7 @@ export async function updateCourseContent(courseId: string, slug: string, formDa
     },
   });
   revalidatePath(`/admin/cursos/${slug}`);
-  revalidatePath(`/cursos/${slug}`);
+  revalidarCursoPublico(slug);
 }
 
 // Atualiza apenas as traduções EN/ES (terceiro formulário)
@@ -377,7 +377,7 @@ export async function updateCourseTranslations(courseId: string, slug: string, f
     },
   });
   revalidatePath(`/admin/cursos/${slug}`);
-  revalidatePath(`/cursos/${slug}`);
+  revalidarCursoPublico(slug);
 }
 
 const CAMPOS_TRADUCAO = ["titleEs", "titleEn", "descriptionEs", "descriptionEn"] as const;
@@ -438,7 +438,7 @@ export async function updateCourseCoInstructor(courseId: string, slug: string, f
     },
   });
   revalidatePath(`/admin/cursos/${slug}`);
-  revalidatePath(`/cursos/${slug}`);
+  revalidarCursoPublico(slug);
 }
 
 // Chamado pelo MuxUploader após upload concluído
@@ -453,7 +453,7 @@ export async function updateCourseFaq(
     data: { faqJson: JSON.stringify(items) },
   });
   revalidatePath(`/admin/cursos/${slug}`);
-  revalidatePath(`/cursos/${slug}`);
+  revalidarCursoPublico(slug);
 }
 
 export async function saveMuxAsset(lessonId: string, muxAssetId: string, courseSlug: string) {

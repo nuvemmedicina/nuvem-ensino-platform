@@ -3,6 +3,7 @@
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
+import { revalidarPaginaPublica, revalidarTodosOsCursosPublicos } from "@/lib/revalidar-publico";
 
 // Erros esperados são retornados (não lançados): em produção o Next.js
 // mascara mensagens de erros lançados em Server Actions.
@@ -129,9 +130,9 @@ export async function updateInstructor(instructorId: string, formData: FormData)
   }
 
   revalidatePath("/admin/instrutores");
-  revalidatePath("/instrutores");
-  revalidatePath("/sobre");
-  revalidatePath("/cursos", "layout"); // revalida todas as páginas de curso
+  revalidarPaginaPublica("/instrutores");
+  revalidarPaginaPublica("/sobre");
+  revalidarTodosOsCursosPublicos();
   return { error: null };
 }
 
