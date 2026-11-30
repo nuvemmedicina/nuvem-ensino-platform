@@ -37,12 +37,11 @@ const fallback: Record<string, {
   "dra-anna-karoline": {
     foto: "/instructors/anna-karoline.jpg",
     instagram: "https://www.instagram.com/karolrocha.fisio/",
-    bio: "Fisioterapeuta especialista em disfunções do assoalho pélvico, com atuação clínica em avaliação e reabilitação pélvica. Doutoranda pela UNICAMP, alia rigor científico e experiência clínica para oferecer formação de alto nível a profissionais de saúde.",
+    bio: "Fisioterapeuta pélvica, com atuação clínica em avaliação e reabilitação das disfunções do assoalho pélvico. Doutoranda pela UNICAMP, alia rigor científico e experiência clínica para oferecer formação de alto nível a profissionais de saúde.",
     formacao: [
       "Graduação em Fisioterapia pela PUC-MG",
       "Mestrado em Ciências da Reabilitação pela UNIFAL-MG",
       "Doutoranda pela UNICAMP",
-      "Especialista em Disfunções do Assoalho Pélvico",
     ],
   },
   "dra-eliane-basques": {
