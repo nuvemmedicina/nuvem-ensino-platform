@@ -110,7 +110,7 @@ export default function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
                 </div>
 
                 {/* Título */}
-                <h1 className="relative font-serif text-5xl sm:text-6xl lg:text-7xl font-light text-white leading-tight max-w-3xl mb-6">
+                <h2 className="relative font-serif text-5xl sm:text-6xl lg:text-7xl font-light text-white leading-tight max-w-3xl mb-6">
                   {slide.title}{" "}
                   <em
                     className="not-italic italic font-medium"
@@ -124,7 +124,7 @@ export default function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
                     {slide.titleHighlight}
                   </em>
                   {slide.titleSuffix ? ` ${slide.titleSuffix}` : ""}
-                </h1>
+                </h2>
 
                 <p className="relative font-sans text-base sm:text-lg text-white/55 max-w-xl leading-relaxed mb-10">
                   {slide.description}

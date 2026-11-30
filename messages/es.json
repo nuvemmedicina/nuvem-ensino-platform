@@ -107,7 +107,7 @@
   },
   "courses": {
     "meta": {
-      "title": "Cursos",
+      "title": "Cursos de gastroenterología y motilidad digestiva",
       "description": "Catálogo completo de cursos prácticos y en línea en Gastroenterología, Manometría Esofágica, Pruebas Respiratorias, pHmetría y Fisioterapia Pélvica."
     },
     "badge": "Catálogo",
@@ -508,8 +508,8 @@
   },
   "about": {
     "meta": {
-      "title": "Sobre",
-      "description": "Conoce NU.V.E.M Ensino, plataforma especializada de formación médica."
+      "title": "Sobre NU.V.E.M Ensino",
+      "description": "NU.V.E.M Ensino ofrece cursos de gastroenterología, motilidad digestiva, pruebas respiratorias y fisioterapia pélvica para profesionales de la salud, en Belo Horizonte y en línea. Fundada por la Dra. Vera Ângelo y la Dra. Eliane Basques."
     },
     "hero": {
       "badge": "Sobre la NU.V.E.M",
@@ -583,7 +583,7 @@
   "instructors": {
     "meta": {
       "title": "Instructores",
-      "description": "Conoce los especialistas que imparten los cursos de NU.V.E.M Ensino."
+      "description": "Conoce a los médicos y la fisioterapeuta que imparten los cursos de NU.V.E.M Ensino, con la formación y el registro profesional de cada uno."
     },
     "badge": "Cuerpo Docente",
     "title": "Nuestros Instructores",
@@ -592,8 +592,8 @@
   },
   "faq": {
     "meta": {
-      "title": "Preguntas Frecuentes",
-      "description": "Resuelve tus dudas sobre los cursos de NU.V.E.M Ensino."
+      "title": "Preguntas frecuentes sobre los cursos",
+      "description": "Cómo funcionan los cursos de NU.V.E.M Ensino: inscripción, fechas, acceso al contenido, certificado, pago, reembolso y cursos presenciales."
     },
     "title": "Preguntas Frecuentes",
     "subtitle": "Resuelve tus dudas sobre nuestros cursos y plataforma.",

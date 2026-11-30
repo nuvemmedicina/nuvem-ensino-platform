@@ -8,11 +8,25 @@ import HeroCarousel from "@/components/hero-carousel";
 import HeroStats from "@/components/hero-stats";
 import { LaunchBanner } from "@/components/LaunchBanner";
 import { getHeroSlides } from "@/lib/hero-slides";
-import { APP_URL } from "@/lib/appUrl";
+import { jsonLdGraph, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 
 // Refaz a página a cada hora: o convite da live sai do carrossel depois do
 // horário dela (lib/hero-slides.ts) sem precisar de um novo deploy.
 export const revalidate = 3600;
+
+// Título da aba e do compartilhamento: descreve o que o site oferece, sem
+// superlativo. O layout acrescenta " | NU.V.E.M Ensino".
+const TITULO_HOME = {
+  "pt": "Cursos de gastroenterologia e motilidade digestiva para profissionais de saúde",
+  "en": "Gastroenterology and digestive motility courses for healthcare professionals",
+  "es": "Cursos de gastroenterología y motilidad digestiva para profesionales de la salud"
+};
+
+const H1_HOME = {
+  "pt": "NU.V.E.M Ensino: cursos de gastroenterologia e motilidade digestiva para profissionais de saúde",
+  "en": "NU.V.E.M Ensino: gastroenterology and digestive motility courses for healthcare professionals",
+  "es": "NU.V.E.M Ensino: cursos de gastroenterología y motilidad digestiva para profesionales de la salud"
+};
 
 export async function generateMetadata({
   params,
@@ -23,7 +37,7 @@ export async function generateMetadata({
   const t = await getTranslations({ locale, namespace: "home" });
 
   return {
-    title: `NU.V.E.M Ensino — ${t("hero.title")} ${t("hero.titleHighlight")}`,
+    title: TITULO_HOME[locale as keyof typeof TITULO_HOME] ?? TITULO_HOME.pt,
     description:
       locale === "pt"
         ? "Plataforma de formação médica com cursos hands-on e online de Gastroenterologia, Motilidade Digestiva, Testes Respiratórios e Fisioterapia Pélvica. Certificação ISO 9001 em Belo Horizonte, MG."
@@ -35,7 +49,7 @@ export async function generateMetadata({
       languages: { pt: "/", en: "/en/", es: "/es/", "x-default": "/" },
     },
     openGraph: {
-      title: `NU.V.E.M Ensino — ${t("hero.title")} ${t("hero.titleHighlight")}`,
+      title: `${TITULO_HOME[locale as keyof typeof TITULO_HOME] ?? TITULO_HOME.pt} | NU.V.E.M Ensino`,
       description: t("hero.description"),
       url: locale === "en" ? "/en/" : locale === "es" ? "/es/" : "/",
       type: "website",
@@ -53,26 +67,6 @@ const instructorFallback: Record<string, { photo?: string; bio?: string }> = {
   "dr-felipe-nelson":   { photo: "/instructors/felipe-nelson.jpg",    bio: "Gastroenterologista pela USP-Ribeirão Preto, doutor pela USP. Atua em manometria esofágica de alta resolução, pHmetria e impedancio-pHmetria." },
 };
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "EducationalOrganization",
-      "@id": `${APP_URL}/#organization`,
-      name: "NU.V.E.M Ensino",
-      url: APP_URL,
-      logo: `${APP_URL}/logo.png`,
-      description: "Plataforma de formação médica especializada em Gastroenterologia, Motilidade Digestiva e Fisioterapia Pélvica. Certificação ISO 9001.",
-      address: { "@type": "PostalAddress", addressLocality: "Belo Horizonte", addressRegion: "MG", addressCountry: "BR" },
-    },
-    {
-      "@type": "WebSite",
-      "@id": `${APP_URL}/#website`,
-      url: APP_URL,
-      name: "NU.V.E.M Ensino",
-    },
-  ],
-};
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -148,7 +142,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
   return (
     <div className="flex flex-col min-h-full bg-background">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdGraph(organizationJsonLd(), websiteJsonLd()) }} />
+
+      {/* Único H1 da página. Os títulos dos slides do carrossel são H2. */}
+      <h1 className="sr-only">{H1_HOME[locale as keyof typeof H1_HOME] ?? H1_HOME.pt}</h1>
 
       {/* ── Hero (carrossel) ─────────────────────────────────────────────── */}
       <HeroCarousel slides={heroSlides} />

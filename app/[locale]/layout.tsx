@@ -29,11 +29,11 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(APP_URL),
   title: {
-    default: "NU.V.E.M Ensino — Formação Médica de Excelência",
+    default: "NU.V.E.M Ensino — Cursos de gastroenterologia e motilidade digestiva",
     template: "%s | NU.V.E.M Ensino",
   },
   description:
-    "Curso de Aperfeiçoamento em DICI — 96h | 4 módulos + bônus, 100% online. 4h de aula ao vivo por módulo. Coordenação: Dra. Vera Lúcia Ângelo Andrade. Certificação FACOP / MEC.",
+    "Cursos online e presenciais de gastroenterologia, motilidade digestiva, testes respiratórios e fisioterapia pélvica para profissionais de saúde. NU.V.E.M Ensino, Belo Horizonte (MG).",
   keywords: [
     "curso DICI",
     "neurogastroenterologia",
@@ -66,30 +66,26 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "pt_BR",
-    url: APP_URL,
     siteName: "NU.V.E.M Ensino",
-    title: "NU.V.E.M Ensino — Formação Médica de Excelência",
+    title: "NU.V.E.M Ensino — Cursos de gastroenterologia e motilidade digestiva",
     description:
-      "Curso de Aperfeiçoamento em DICI — 96h | 4 módulos + bônus, 100% online. 4h de aula ao vivo por módulo. Coordenação: Dra. Vera Lúcia Ângelo Andrade. Certificação FACOP / MEC.",
+      "Cursos online e presenciais de gastroenterologia, motilidade digestiva, testes respiratórios e fisioterapia pélvica para profissionais de saúde. NU.V.E.M Ensino, Belo Horizonte (MG).",
     images: [
       {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "NU.V.E.M Ensino — Formação Médica de Excelência",
+        alt: "NU.V.E.M Ensino — Cursos de gastroenterologia e motilidade digestiva",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "NU.V.E.M Ensino — Formação Médica de Excelência",
+    title: "NU.V.E.M Ensino — Cursos de gastroenterologia e motilidade digestiva",
     description:
-      "Curso de Aperfeiçoamento em DICI — 96h | 4 módulos + bônus, 100% online. 4h de aula ao vivo por módulo. Coordenação: Dra. Vera Lúcia Ângelo Andrade. Certificação FACOP / MEC.",
+      "Cursos online e presenciais de gastroenterologia, motilidade digestiva, testes respiratórios e fisioterapia pélvica para profissionais de saúde. NU.V.E.M Ensino, Belo Horizonte (MG).",
     images: ["/opengraph-image"],
     creator: "@NuvemEnsino",
-  },
-  alternates: {
-    canonical: APP_URL,
   },
   category: "education",
   verification: {

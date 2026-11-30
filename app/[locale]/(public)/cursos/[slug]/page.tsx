@@ -22,6 +22,7 @@ import ShareButton from "./ShareButton";
 import AulaMatriculados from "./AulaMatriculados";
 
 import { APP_URL } from "@/lib/appUrl";
+import { ORG_ID, breadcrumbJsonLd, jsonLdGraph, personId } from "@/lib/seo";
 import { moduleColor } from "@/lib/moduleColors";
 import { mostraNumeroDeVagas } from "@/lib/vagasExibicao";
 type Props = {
@@ -54,11 +55,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const noIdioma = (pt: string | null, es: string | null, en: string | null) =>
     (locale === "es" ? es : locale === "en" ? en : null) || pt;
   // O layout já acrescenta " | NU.V.E.M Ensino"; tira o sufixo se vier no campo
-  const metaTitle = noIdioma(course.metaTitle, course.metaTitleEs, course.metaTitleEn)?.replace(/\s*\|\s*NU\.V\.E\.M ENSINO\s*$/i, "") || null;
+  const metaTitle = noIdioma(course.metaTitle, course.metaTitleEs, course.metaTitleEn)?.replace(/(\s*\|\s*(NU\.V\.E\.M|NUVEM)\s+ENSINO)+\s*$/i, "") || null;
   const description =
     noIdioma(course.metaDesc, course.metaDescEs, course.metaDescEn) ??
     lc.shortDesc ??
-    `Curso ${lc.title} — ${course.hours}h de formação prática com especialistas. Certificação ISO 9001 pela NU.V.E.M Ensino.`;
+    `Curso ${lc.title}: ${course.hours}h de formação teórico-prática. NU.V.E.M Ensino, certificação ISO 9001.`;
 
   const ogImage = course.thumbnailUrl
     ? { url: course.thumbnailUrl, width: 1200, height: 630, alt: lc.title }
@@ -154,36 +155,44 @@ export default async function CoursePage({ params }: Props) {
     instructorBio:  course.instructor.bio             ?? null,
   };
 
+  const urlCurso = `${APP_URL}${locale === "en" ? `/en/courses/${course.slug}` : locale === "es" ? `/es/cursos/${course.slug}` : `/cursos/${course.slug}`}`;
+  const modoCurso = course.category === "ONLINE" ? "Online" : course.category === "HYBRID" ? "Blended" : "Onsite";
+  const instrutorLd = {
+    "@type": "Person",
+    "@id": personId(course.instructor.slug),
+    name: course.instructor.user.name ?? "",
+  };
   const courseJsonLd = {
-    "@context": "https://schema.org",
     "@type": "Course",
+    "@id": `${urlCurso}#course`,
     name: lc.title,
     description: lc.description,
-    url: `${APP_URL}/cursos/${course.slug}`,
-    image: course.thumbnailUrl ?? `${APP_URL}/og-image.png`,
-    provider: {
-      "@type": "EducationalOrganization",
-      name: "NU.V.E.M Ensino",
-      url: APP_URL,
-      sameAs: APP_URL,
-    },
-    instructor: {
-      "@type": "Person",
-      name: course.instructor.user.name ?? "",
-      jobTitle: course.instructor.title ?? "",
+    url: urlCurso,
+    image: course.thumbnailUrl ?? `${APP_URL}/opengraph-image`,
+    inLanguage: "pt-BR",
+    provider: { "@id": ORG_ID, "@type": "EducationalOrganization", name: "NU.V.E.M Ensino", url: APP_URL },
+    instructor: instrutorLd,
+    ...(course.hours ? { timeRequired: `PT${course.hours}H` } : {}),
+    hasCourseInstance: {
+      "@type": "CourseInstance",
+      courseMode: modoCurso,
+      ...(course.hours ? { courseWorkload: `PT${course.hours}H` } : {}),
+      ...(course.location && modoCurso !== "Online" ? { location: { "@type": "Place", name: course.location } } : {}),
+      instructor: instrutorLd,
     },
     offers: {
       "@type": "Offer",
+      category: "Paid",
       price: Number(course.price).toFixed(2),
       priceCurrency: "BRL",
       availability: "https://schema.org/InStock",
       url: `${APP_URL}/checkout/${course.slug}`,
     },
-    ...(course.hours ? { timeRequired: `PT${course.hours}H` } : {}),
-    ...(course.location ? { locationCreated: { "@type": "Place", name: course.location } } : {}),
-    inLanguage: "pt-BR",
-    courseMode: course.category === "ONLINE" ? "online" : "onsite",
   };
+  const courseBreadcrumb = breadcrumbJsonLd(locale, [
+    { name: tNav("courses"), path: locale === "en" ? "/en/courses" : locale === "es" ? "/es/cursos" : "/cursos" },
+    { name: lc.title, path: urlCurso.replace(APP_URL, "") },
+  ]);
   const reservedPct =
     course.totalSeats && course.totalSeats > 0
       ? Math.round(((course.reservedSeats ?? 0) / course.totalSeats) * 100)
@@ -217,7 +226,7 @@ export default async function CoursePage({ params }: Props) {
     <div>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(courseJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdGraph(courseJsonLd, courseBreadcrumb) }}
       />
       {/* ── Hero do curso ── */}
       <section
