@@ -24,8 +24,8 @@ const INSTRUCTORS = [
     name: "Dra. Adelia Carmen Silva de Jesus",
     email: "adeliacarmensilvadejesus@gmail.com",
     photoUrl: "/instructors/adelia-carmen-silva-de-jesus.jpeg",
-    title: "Gastroenterologista · Esp. em Endoscopia Digestiva (SOBED)",
-    formation: "Esp. em Endoscopia Digestiva (SOBED)",
+    title: "Gastroenterologista · Endoscopia Digestiva",
+    formation: "Atua em Endoscopia Digestiva",
     institution: "Vice-Presidente da FGB – Gestão 2023/24",
   },
   {

@@ -49,7 +49,7 @@ export async function generateMetadata({
 const instructorFallback: Record<string, { photo?: string; bio?: string }> = {
   "dra-vera-angelo":    { photo: "/instructors/dra-vera.jpg",         bio: "Diretora técnica da NU.V.E.M Medicina, atua em testes respiratórios e motilidade digestiva. Doutora pela UFMG e professora convidada do Hospital Israelita Albert Einstein." },
   "dra-eliane-basques": { photo: "/instructors/dra-eliane.jpg",       bio: "Cirurgiã pediátrica (RQE 9324), atua em manometria anorretal de alta resolução. Sócia proprietária da Clínica NU.V.E.M Medicina em Belo Horizonte." },
-  "dra-anna-karoline":  { photo: "/instructors/anna-karoline.jpg",    bio: "Fisioterapeuta especialista em disfunções do assoalho pélvico. Doutoranda pela UNICAMP, alia rigor científico e experiência clínica na formação de profissionais." },
+  "dra-anna-karoline":  { photo: "/instructors/anna-karoline.jpg",    bio: "Fisioterapeuta pélvica, atua em disfunções do assoalho pélvico. Doutoranda pela UNICAMP, alia rigor científico e experiência clínica na formação de profissionais." },
   "dr-felipe-nelson":   { photo: "/instructors/felipe-nelson.jpg",    bio: "Gastroenterologista pela USP-Ribeirão Preto, doutor pela USP. Atua em manometria esofágica de alta resolução, pHmetria e impedancio-pHmetria." },
 };
 
