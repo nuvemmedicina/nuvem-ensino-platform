@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { revalidarCursoPublico } from "@/lib/revalidar-publico";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 
@@ -64,7 +65,7 @@ export async function updateCourseContent(courseId: string, slug: string, formDa
 
   revalidatePath(`/instrutor/cursos/${slug}`);
   revalidatePath("/instrutor/cursos");
-  revalidatePath(`/cursos/${slug}`);
+  revalidarCursoPublico(slug);
 }
 
 export async function updateLesson(lessonId: string, courseSlug: string, formData: FormData) {
