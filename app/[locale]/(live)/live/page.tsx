@@ -54,7 +54,7 @@ export default function LivePage() {
             Dra. Vera Ângelo
           </h2>
           <p className="text-white/55 text-sm mt-1 leading-relaxed">
-            Especialista em Neurogastroenterologia<br className="hidden lg:block" /> e Motilidade Digestiva
+            Gastroenterologista<br className="hidden lg:block" /> CRM-MG 22284 · RQE 10411
           </p>
         </div>
       </div>

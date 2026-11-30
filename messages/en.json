@@ -95,7 +95,7 @@
     },
     "instructors": {
       "badge": "Faculty",
-      "title": "Nationally recognized specialists",
+      "title": "Faculty with active clinical practice",
       "subtitle": "Physicians and physiotherapists with high-level training and active clinical practice in their specialties",
       "viewProfiles": "View instructor full profiles"
     },
@@ -521,7 +521,7 @@
       "title": "Clinic and education under one roof",
       "p1": "NU.V.E.M Medicina and NU.V.E.M Ensino were founded by Dr. Vera Ângelo and Dr. Eliane Basques, specialists passionate about medicine and the transformative power of shared knowledge.",
       "p2": "Together, they created a unique ecosystem that unites clinic and education under one roof, where each patient seen inspires new content, and each trained professional raises the standard of healthcare.",
-      "p3": "NU.V.E.M Medicina is a reference in Gastroenterology, Digestive Motility, Pelvic Physiotherapy and Advanced Diagnostics in Belo Horizonte, with state-of-the-art equipment and a highly specialized multidisciplinary team.",
+      "p3": "NU.V.E.M Medicina is a clinic for Gastroenterology, Digestive Motility, Pelvic Physiotherapy and diagnostic testing in Belo Horizonte, with a multidisciplinary team.",
       "p4": "NU.V.E.M Ensino was born as a natural extension of this clinical excellence, training physicians, physiotherapists and specialists through theoretical-practical courses, hands-on immersions and methodology based on real clinical cases from the clinic itself."
     },
     "iso": {
@@ -568,10 +568,10 @@
     },
     "faculty": {
       "title": "Faculty",
-      "vera": "Co-founder and director of NU.V.E.M Medicina. National reference in digestive motility testing, pioneer in new H₂/CH₄/H₂S breath testing protocols and trainer of specialists across Brazil.",
-      "eliane": "Co-founder of NU.V.E.M. Pediatric surgeon at FHEMIG, specialist in high-resolution anorectal manometry and functional disorders of the pelvic floor.",
+      "vera": "Co-founder and technical and scientific director of NU.V.E.M Medicina. Gastroenterologist (RQE 10411) working in digestive motility testing and H₂, CH₄ and H₂S breath testing, and in training professionals across Brazil.",
+      "eliane": "Co-founder of NU.V.E.M. Pediatric surgeon at FHEMIG (RQE 9324, Pediatric Surgery; RQE 70957, General Surgery), working in high-resolution anorectal manometry and functional disorders of the pelvic floor.",
       "wanderley": "Gastroenterologist from UFRJ, Professor at FAMINAS-Muriaé Medical School, Gastroenterology Specialist from FBG and Full Member of SOBED.",
-      "felipe": "Reference in esophageal motility studies, 24-hour pHmetry and impedance-pHmetry, with years of clinical experience.",
+      "felipe": "Gastroenterologist working in esophageal motility studies, 24-hour pHmetry and impedance-pHmetry.",
       "anna": "Physiotherapist specializing in pelvic floor dysfunction, with clinical practice in pelvic assessment and rehabilitation."
     },
     "cta": {
@@ -587,7 +587,7 @@
     },
     "badge": "Faculty",
     "title": "Our Instructors",
-    "subtitle": "Nationally recognized specialists with active clinical practice",
+    "subtitle": "Physicians and physiotherapists with active clinical practice",
     "viewProfile": "View full profile"
   },
   "faq": {
@@ -1401,7 +1401,7 @@
         "direcao": "Scientific Direction",
         "direcaoTexto": "Meet the person responsible for the course content",
         "veraCargo": "Scientific Director · NU.V.E.M Ensino",
-        "veraBio": "Gastroenterologist with more than 30 years dedicated to digestive health and medical education. Specialist in Neurogastroenterology and Digestive Manometry from Hospital Israelita Albert Einstein, with a Master's and PhD in Pathology from UFMG. Her career has been at the forefront of research in Digestive Motility, Gut Microbiota and Breath Testing. Author of books and relevant scientific publications, she is a frequent speaker at national and international conferences. She currently leads the dissemination of specialized knowledge as Scientific Director of NU.V.E.M Ensino.",
+        "veraBio": "Gastroenterologist (CRM-MG 22284 · RQE 10411) with more than 30 years dedicated to digestive health and medical education. She holds a postgraduate certificate in Neurogastroenterology and Digestive Manometry from Hospital Israelita Albert Einstein and a Master's and PhD in Pathology from UFMG. She works in Digestive Motility, Gut Microbiota and Breath Testing. Author of books and scientific publications, she speaks at national and international conferences. She is Scientific Director of NU.V.E.M Ensino.",
         "perfilCompleto": "Full profile",
         "sigaAvalie": "Follow and review Nuvem",
         "avaliarGoogle": "Review on Google",
