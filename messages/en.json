@@ -210,8 +210,8 @@
     "guaranteeDesc": "If not satisfied, request a refund within 7 days of enrollment.",
     "methods": {
       "stripe": {
-        "label": "International card",
-        "desc": "Visa, Mastercard, Amex (USD/EUR)"
+        "label": "Purchase from abroad",
+        "desc": "For buyers outside Brazil: international card, no CPF needed"
       },
       "pix": {
         "label": "PIX",
@@ -225,7 +225,10 @@
         "label": "Credit Card",
         "desc": "Up to {parcelas}x installments"
       }
-    }
+    },
+    "abroadNote": "Purchase from abroad: no CPF or address is required here. On the next screen, Stripe's secure checkout asks for your card and billing address. The amount is charged in Brazilian reais (R$) and your bank converts it to your currency.",
+    "abroadHint": "Living outside Brazil? Pay as a purchase from abroad, no CPF needed.",
+    "payAbroad": "Continue to payment"
   },
   "auth": {
     "login": {

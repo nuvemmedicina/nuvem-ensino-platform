@@ -2,7 +2,7 @@
 
 import { useState, useTransition, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
-import { CreditCard, QrCode, FileText, Loader2, Shield, CheckCircle, Zap, Copy, Check, X, Clock } from "lucide-react";
+import { CreditCard, QrCode, FileText, Loader2, Shield, CheckCircle, Zap, Copy, Check, X, Clock, Globe } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { getGaClientId, getGaSessionId } from "@/lib/gaClientId";
 import { getFbClientId } from "@/lib/fbClientId";
@@ -31,7 +31,8 @@ function pushBeginCheckout(courseSlug: string, courseName: string, value: number
   });
 }
 
-type PaymentMethod = "pix" | "boleto" | "parcelado";
+/** "stripe" é a compra do exterior: cartão emitido fora do Brasil, sem CPF. */
+type PaymentMethod = "pix" | "boleto" | "parcelado" | "stripe";
 
 /** Endereço de quem paga, exigido pelo Asaas para emitir a nota fiscal. */
 type Endereco = { cep: string; rua: string; numero: string; complemento: string; bairro: string };
@@ -52,6 +53,8 @@ type Props = {
   userPhone: string;
   userAddress?: Endereco;
   hasPayment: boolean;
+  /** Stripe configurada: mostra a opção de compra do exterior. */
+  hasStripe?: boolean;
   isGuest?: boolean;
   /** Cupom vindo do link (?cupom=), aplicado automaticamente ao abrir. */
   initialCoupon?: string;
@@ -69,6 +72,7 @@ export default function CheckoutClient({
   userPhone,
   userAddress = ENDERECO_VAZIO,
   hasPayment,
+  hasStripe = false,
   isGuest = false,
   initialCoupon = "",
   modalidade = null,
@@ -102,6 +106,9 @@ export default function CheckoutClient({
   const [buscandoCep, setBuscandoCep] = useState(false);
   const [escolhaModalidade, setEscolhaModalidade] = useState<Modalidade | null>(null);
   const [modalidadeError, setModalidadeError] = useState("");
+
+  // Compra do exterior: sem CPF nem endereço brasileiro (a Stripe pede o de cobrança).
+  const exterior = method === "stripe";
 
   const setCampo = (campo: keyof Endereco, valor: string) => setEndereco((e) => ({ ...e, [campo]: valor }));
 
@@ -166,7 +173,21 @@ export default function CheckoutClient({
       desc: t("methods.parcelado.desc", { parcelas: maxParcelas(slug) }),
       icon: <CreditCard className="w-4 h-4" />,
     },
+    stripe: {
+      label: t("methods.stripe.label"),
+      desc: t("methods.stripe.desc"),
+      icon: <Globe className="w-4 h-4" />,
+    },
   };
+  const metodosVisiveis = (Object.entries(methodLabels) as [PaymentMethod, typeof methodLabels[PaymentMethod]][])
+    .filter(([key]) => key !== "stripe" || hasStripe);
+
+  function escolherExterior() {
+    setMethod("stripe");
+    setCpfError("");
+    setEnderecoError("");
+    document.getElementById("forma-pagamento")?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
 
   const discount = couponApplied
     ? Math.round((price * (couponDiscountPct / 100) + couponDiscountFlat) * 100) / 100
@@ -279,16 +300,18 @@ export default function CheckoutClient({
       return;
     }
 
-    const cpfDigits = cpf.replace(/\D/g, "");
-    if (!cpfDigits) { setCpfError("CPF é obrigatório."); return; }
-    if (!validateCpf(cpfDigits)) { setCpfError("CPF inválido. Verifique os números e tente novamente."); return; }
     setEnderecoError("");
-    if (
-      endereco.cep.replace(/\D/g, "").length !== 8 ||
-      !endereco.rua.trim() || !endereco.numero.trim() || !endereco.bairro.trim()
-    ) {
-      setEnderecoError("Preencha CEP, rua, número e bairro. O endereço vai na nota fiscal.");
-      return;
+    if (!exterior) {
+      const cpfDigits = cpf.replace(/\D/g, "");
+      if (!cpfDigits) { setCpfError("CPF é obrigatório."); return; }
+      if (!validateCpf(cpfDigits)) { setCpfError("CPF inválido. Verifique os números e tente novamente."); return; }
+      if (
+        endereco.cep.replace(/\D/g, "").length !== 8 ||
+        !endereco.rua.trim() || !endereco.numero.trim() || !endereco.bairro.trim()
+      ) {
+        setEnderecoError("Preencha CEP, rua, número e bairro. O endereço vai na nota fiscal.");
+        return;
+      }
     }
     pushBeginCheckout(slug, courseName, finalPrice, method);
     startTransition(async () => {
@@ -303,8 +326,8 @@ export default function CheckoutClient({
             installments: method === "parcelado" ? installments : 1,
             modalidade: escolhaModalidade ?? undefined,
             whatsapp: whatsapp.trim() || undefined,
-            cpf: cpf.replace(/\D/g, "") || undefined,
-            endereco,
+            cpf: exterior ? undefined : cpf.replace(/\D/g, "") || undefined,
+            endereco: exterior ? undefined : endereco,
             name: isGuest ? guestName.trim() : undefined,
             email: isGuest ? guestEmail.trim() : undefined,
             gaClientId: getGaClientId() ?? undefined,
@@ -356,6 +379,8 @@ export default function CheckoutClient({
       ? t("generatePix")
       : method === "boleto"
       ? t("generateBoleto")
+      : exterior
+      ? t("payAbroad")
       : t("finishPayment");
 
   // ── Curso gratuito: tela simplificada ──────────────────────────────────────
@@ -604,7 +629,13 @@ export default function CheckoutClient({
                 Você vai receber um e-mail para criar sua senha de acesso assim que a matrícula for confirmada.
               </p>
             )}
-            {/* CPF */}
+            {/* CPF (não se pede na compra do exterior) */}
+            {exterior ? (
+              <div className="mt-4 flex items-start gap-2 rounded-xl border border-primary/20 bg-primary/5 p-3 font-sans text-xs text-foreground/80 leading-relaxed">
+                <Globe className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                <p>{t("abroadNote")}</p>
+              </div>
+            ) : (
             <div className="flex flex-col gap-1.5 mt-1">
               <label className="font-sans text-xs text-muted flex items-center gap-1">
                 CPF <span className="text-red-500">*</span>
@@ -622,7 +653,17 @@ export default function CheckoutClient({
                 className={`w-full px-3 py-2.5 rounded-lg border bg-background text-sm text-foreground placeholder:text-muted/40 focus:outline-none font-mono ${cpfError ? "border-red-400 focus:border-red-400" : "border-border focus:border-primary/50"}`}
               />
               {cpfError && <p className="font-sans text-xs text-red-500 mt-1">{cpfError}</p>}
+              {hasStripe && (
+                <button
+                  type="button"
+                  onClick={escolherExterior}
+                  className="self-start font-sans text-[11px] text-primary hover:underline mt-0.5 text-left"
+                >
+                  {t("abroadHint")}
+                </button>
+              )}
             </div>
+            )}
 
             {/* WhatsApp */}
             <div className="flex flex-col gap-1.5 mt-1">
@@ -631,18 +672,21 @@ export default function CheckoutClient({
                 <span className="text-muted/50">(para inclusão no grupo do curso)</span>
               </label>
               <div className="relative">
-                <span className="absolute left-3 top-1/2 -translate-y-1/2 font-sans text-sm text-muted select-none">🇧🇷</span>
+                {!exterior && (
+                  <span className="absolute left-3 top-1/2 -translate-y-1/2 font-sans text-sm text-muted select-none">🇧🇷</span>
+                )}
                 <input
                   type="tel"
                   value={whatsapp}
                   onChange={(e) => setWhatsapp(e.target.value)}
-                  placeholder="(31) 9 9999-9999"
-                  className="w-full pl-9 pr-3 py-2.5 rounded-lg border border-border bg-background text-sm text-foreground placeholder:text-muted/40 focus:outline-none focus:border-primary/50"
+                  placeholder={exterior ? "+351 912 345 678" : "(31) 9 9999-9999"}
+                  className={`w-full ${exterior ? "pl-3" : "pl-9"} pr-3 py-2.5 rounded-lg border border-border bg-background text-sm text-foreground placeholder:text-muted/40 focus:outline-none focus:border-primary/50`}
                 />
               </div>
             </div>
 
-            {/* Endereço (vai na nota fiscal) */}
+            {/* Endereço (vai na nota fiscal; na compra do exterior, a Stripe pede o de cobrança) */}
+            {!exterior && (
             <div className="mt-4">
               <p className="font-sans text-xs text-muted flex items-center gap-1 mb-2">
                 Endereço <span className="text-red-500">*</span>
@@ -705,6 +749,7 @@ export default function CheckoutClient({
               </div>
               {enderecoError && <p className="font-sans text-xs text-red-500 mt-1">{enderecoError}</p>}
             </div>
+            )}
           </section>
 
           {/* Presencial ou online */}
@@ -757,18 +802,20 @@ export default function CheckoutClient({
           )}
 
           {/* Forma de pagamento */}
-          <section className="bg-surface border border-border rounded-2xl p-6">
+          <section id="forma-pagamento" className="bg-surface border border-border rounded-2xl p-6">
             <h2 className="font-sans text-sm font-semibold text-foreground mb-4">
               {t("paymentMethod")}
             </h2>
             <div className="grid grid-cols-2 gap-3">
-              {(Object.entries(methodLabels) as [PaymentMethod, typeof methodLabels[PaymentMethod]][]).map(
+              {metodosVisiveis.map(
                 ([key, { label, desc, icon }]) => (
                   <button
                     key={key}
                     type="button"
-                    onClick={() => setMethod(key)}
+                    onClick={() => (key === "stripe" ? escolherExterior() : setMethod(key))}
                     className={`flex flex-col items-start gap-2 p-4 rounded-xl border text-left transition-all ${
+                      key === "stripe" ? "col-span-2 border-dashed " : ""
+                    }${
                       method === key
                         ? "border-primary bg-primary/5"
                         : "border-border hover:border-primary/30"
