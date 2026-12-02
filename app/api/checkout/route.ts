@@ -224,7 +224,12 @@ export async function POST(req: Request) {
   }
 
   // ── Cupom 100% — matrícula gratuita imediata ─────────────────────────────
-  if (finalPrice === 0 || method === "free") {
+  // Só quando o preço calculado aqui no servidor é zero. Antes, quem mandasse
+  // method "free" na chamada era matriculado sem pagar em qualquer curso.
+  if (method === "free" && finalPrice > 0) {
+    return NextResponse.json({ error: "Este curso não é gratuito. Escolha uma forma de pagamento." }, { status: 400 });
+  }
+  if (finalPrice === 0) {
     await prisma.$transaction([
       prisma.enrollment.update({ where: { id: enrollment.id }, data: { status: "ACTIVE" } }),
       prisma.payment.create({
@@ -242,7 +247,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ url: successUrl });
   }
 
-  // ── Stripe (international card) ──────────────────────────────────────────
+  // ── Stripe: compras do exterior (sem CPF, cartão emitido fora do Brasil) ──
   if (method === "stripe") {
     if (!process.env.STRIPE_SECRET_KEY)
       return NextResponse.json({ error: "Stripe não configurado." }, { status: 503 });
@@ -252,6 +257,11 @@ export async function POST(req: Request) {
       payment_method_types: ["card"],
       mode: "payment",
       customer_email: userEmail || undefined,
+      // Página da Stripe no idioma do navegador do aluno.
+      locale: "auto",
+      // Sem CPF, o endereço de cobrança (país incluído) é o que identifica quem
+      // pagou, ajuda a barrar fraude e serve para a nota de exportação.
+      billing_address_collection: "required",
       line_items: [
         {
           price_data: {

@@ -210,8 +210,8 @@
     "guaranteeDesc": "Si no estás satisfecho, solicita un reembolso dentro de los 7 días posteriores a la inscripción.",
     "methods": {
       "stripe": {
-        "label": "Tarjeta internacional",
-        "desc": "Visa, Mastercard, Amex (USD/EUR)"
+        "label": "Compra desde el exterior",
+        "desc": "Para quien vive fuera de Brasil: tarjeta internacional, sin CPF"
       },
       "pix": {
         "label": "PIX",
@@ -225,7 +225,10 @@
         "label": "Tarjeta de Crédito",
         "desc": "Hasta {parcelas} cuotas"
       }
-    }
+    },
+    "abroadNote": "Compra desde el exterior: aquí no pedimos CPF ni dirección. En la siguiente pantalla, el pago seguro de Stripe solicita la tarjeta y la dirección de facturación. El valor se cobra en reales (R$) y su banco lo convierte a su moneda.",
+    "abroadHint": "¿Vive fuera de Brasil? Pague como compra desde el exterior, sin CPF.",
+    "payAbroad": "Continuar al pago"
   },
   "auth": {
     "login": {

@@ -210,8 +210,8 @@
     "guaranteeDesc": "Se não ficar satisfeito, solicite reembolso em até 7 dias após a inscrição.",
     "methods": {
       "stripe": {
-        "label": "Cartão internacional",
-        "desc": "Visa, Mastercard, Amex (USD/EUR)"
+        "label": "Compra do exterior",
+        "desc": "Para quem mora fora do Brasil: cartão internacional, sem CPF"
       },
       "pix": {
         "label": "PIX",
@@ -225,7 +225,10 @@
         "label": "Cartão de Crédito",
         "desc": "Até {parcelas}x no cartão"
       }
-    }
+    },
+    "abroadNote": "Compra do exterior: não pedimos CPF nem endereço aqui. Na próxima tela, o pagamento seguro da Stripe pede o cartão e o endereço de cobrança. O valor é cobrado em reais (R$) e o seu banco converte para a sua moeda.",
+    "abroadHint": "Mora fora do Brasil? Pague como compra do exterior, sem CPF.",
+    "payAbroad": "Continuar para o pagamento"
   },
   "auth": {
     "login": {

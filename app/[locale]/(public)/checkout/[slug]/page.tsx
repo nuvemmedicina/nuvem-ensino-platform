@@ -103,6 +103,7 @@ export default async function CheckoutPage({ params, searchParams }: Props) {
         bairro: dbUser?.province ?? "",
       }}
       hasPayment={hasPayment}
+      hasStripe={!!process.env.STRIPE_SECRET_KEY}
       isGuest={!session}
       initialCoupon={typeof cupom === "string" ? cupom.trim().toUpperCase().slice(0, 40) : ""}
     />
