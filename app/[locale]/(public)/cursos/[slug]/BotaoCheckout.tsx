@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useSyncExternalStore, type ReactNode } from "react";
 import { useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
 
@@ -26,13 +26,8 @@ export default function BotaoCheckout({
   children: ReactNode;
 }) {
   const locale = useLocale();
-  const [cupomDoLink, setCupomDoLink] = useState<string | null>(null);
-
-  useEffect(() => {
-    const bruto = new URLSearchParams(window.location.search).get("cupom");
-    const limpo = bruto?.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "").slice(0, 40);
-    if (limpo) setCupomDoLink(limpo);
-  }, []);
+  // No servidor (e na hidratação) não há cupom; no navegador, vem do endereço.
+  const cupomDoLink = useSyncExternalStore(semAssinatura, lerCupomDoLink, () => null);
 
   const cupom = cupomDoLink ?? cupomOferta;
 
@@ -61,4 +56,14 @@ export default function BotaoCheckout({
       )}
     </>
   );
+}
+
+function semAssinatura() {
+  return () => {};
+}
+
+function lerCupomDoLink(): string | null {
+  const bruto = new URLSearchParams(window.location.search).get("cupom");
+  const limpo = bruto?.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "").slice(0, 40);
+  return limpo || null;
 }
