@@ -20,6 +20,7 @@ import { LIVE_DICI_SLUG } from "@/lib/live-dici-promo";
 import { ofertaAtiva, precoComOferta, rotuloDesconto } from "@/lib/ofertas";
 import ShareButton from "./ShareButton";
 import AulaMatriculados from "./AulaMatriculados";
+import BotaoCheckout from "./BotaoCheckout";
 
 import { APP_URL } from "@/lib/appUrl";
 import { ORG_ID, breadcrumbJsonLd, jsonLdGraph, personId } from "@/lib/seo";
@@ -216,11 +217,6 @@ export default async function CoursePage({ params }: Props) {
   // Os textos da oferta são só em português; nas versões EN/ES a página segue como sempre.
   const oferta = locale === "pt" && !course.externalCheckoutUrl ? ofertaAtiva(course.slug) : null;
   const precoOferta = oferta ? precoComOferta(fullPrice, oferta) : fullPrice;
-  const checkoutHref = {
-    pathname: "/checkout/[slug]" as const,
-    params: { slug: course.slug },
-    ...(oferta ? { query: { cupom: oferta.cupom } } : {}),
-  };
 
   return (
     <div>
@@ -371,12 +367,14 @@ export default async function CoursePage({ params }: Props) {
                     </p>
                   </>
                 ) : (
-                  <Link
-                    href={checkoutHref}
+                  <BotaoCheckout
+                    slug={course.slug}
+                    cupomOferta={oferta?.cupom}
                     className="block w-full text-center font-sans text-sm font-semibold px-6 py-3.5 rounded-full bg-accent text-accent-foreground hover:bg-accent-light transition-colors mb-3"
+                    notaClassName="font-sans text-xs text-white/70 text-center -mt-1 mb-3"
                   >
                     {oferta ? `Matricular-se com ${rotuloDesconto(oferta)}` : t("checkoutButton")}
-                  </Link>
+                  </BotaoCheckout>
                 )}
                 <a
                   href="https://wa.me/5531972291029"
@@ -659,12 +657,14 @@ export default async function CoursePage({ params }: Props) {
                 <ExternalLink className="w-4 h-4" />
               </a>
             ) : (
-              <Link
-                href={checkoutHref}
+              <BotaoCheckout
+                slug={course.slug}
+                cupomOferta={oferta?.cupom}
                 className="block w-full text-center font-sans text-sm font-semibold px-6 py-3.5 rounded-full bg-primary text-white hover:bg-primary-dark transition-colors"
+                notaClassName="font-sans text-xs text-muted text-center mt-2"
               >
                 {oferta ? `Matricular-se com ${rotuloDesconto(oferta)}` : t("checkoutButton")}
-              </Link>
+              </BotaoCheckout>
             )}
           </div>
         </div>
