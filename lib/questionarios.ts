@@ -121,7 +121,7 @@ export const QUESTIONARIOS: Record<string, Questionario> = {
       {
         titulo: "Venda",
         perguntas: [
-          { id: "preco", label: "Preço, parcelamento e número de vagas", dica: "Se já tiver uma ideia.", tipo: "a" },
+          { id: "preco", label: "Preço de venda e parcelamento", dica: "Se já tiver uma ideia.", tipo: "a" },
           {
             id: "idiomas",
             label: "Idiomas do curso",
