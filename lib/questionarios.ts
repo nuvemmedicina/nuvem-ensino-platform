@@ -62,6 +62,12 @@ export const QUESTIONARIOS: Record<string, Questionario> = {
           { id: "professora", label: "Nome completo da professora de Curitiba, com CRM e RQE", tipo: "t" },
           { id: "outrosProf", label: "Haverá outros professores? Quem são?", dica: "Nome e especialidade de cada um.", tipo: "a" },
           {
+            id: "contatos",
+            label: "WhatsApp ou e-mail de cada professor",
+            dica: "Para a Ana agendar as gravações direto com eles.",
+            tipo: "a",
+          },
+          {
             id: "fotos",
             label: "Foto e minicurrículo de cada professor",
             tipo: "r",
@@ -119,7 +125,6 @@ export const QUESTIONARIOS: Record<string, Questionario> = {
         perguntas: [
           { id: "lancamento", label: "Quando as vendas começam?", dica: "Data ou mês aproximado.", tipo: "t" },
           { id: "inicio", label: "Quando o curso começa?", tipo: "t" },
-          { id: "gravacoes", label: "Há datas previstas para as gravações?", tipo: "t" },
           { id: "preco", label: "Preço, parcelamento e número de vagas", dica: "Se já tiver uma ideia.", tipo: "a" },
           {
             id: "idiomas",
