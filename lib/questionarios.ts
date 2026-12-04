@@ -37,12 +37,15 @@ export const QUESTIONARIOS: Record<string, Questionario> = {
     marca: "NU.V.E.M Ensino · planejamento de curso",
     intro:
       'Dra. Vera, estas são as informações de que preciso para montar o curso e passar o orçamento. Pode responder aos poucos: o que ainda não estiver definido, marque "ainda não sei" ou deixe em branco.',
-    jaDefinido: ["Aulas ao vivo e gravações pelo Google Meet.", "Acesso do aluno por 1 ano."],
+    jaDefinido: [
+      "Plataforma: Google Meet, tanto para gravar as aulas quanto para as aulas ao vivo, se houver.",
+      "Acesso do aluno por 1 ano.",
+    ],
     secoes: [
       {
         titulo: "Aulas ao vivo",
         perguntas: [
-          { id: "aoVivo", label: "Teremos aulas ao vivo?", tipo: "r", opcoes: ["Sim", "Não", "Ainda não sei"] },
+          { id: "aoVivo", label: "Teremos aulas ao vivo?", dica: "Além das aulas gravadas.", tipo: "r", opcoes: ["Sim", "Não", "Ainda não sei"] },
           {
             id: "aoVivoQtd",
             label: "Quantas e com que frequência?",
