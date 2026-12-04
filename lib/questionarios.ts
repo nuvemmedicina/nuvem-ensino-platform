@@ -39,6 +39,7 @@ export const QUESTIONARIOS: Record<string, Questionario> = {
       'Dra. Vera, estas são as informações de que preciso para montar o curso e passar o orçamento. Pode responder aos poucos: o que ainda não estiver definido, marque "ainda não sei" ou deixe em branco.',
     jaDefinido: [
       "Plataforma: Google Meet, tanto para gravar as aulas quanto para as aulas ao vivo, se houver.",
+      "Apostila e flashcards por tema, como no DICI.",
       "Acesso do aluno por 1 ano.",
     ],
     secoes: [
@@ -110,12 +111,6 @@ export const QUESTIONARIOS: Record<string, Questionario> = {
             label: "Teremos provas, como no DICI?",
             tipo: "r",
             opcoes: ["Sim, as questões vêm prontas", "Sim, a Ana elabora com os professores", "Sem provas", "Ainda não sei"],
-          },
-          {
-            id: "apostilas",
-            label: "Teremos apostila e flashcards por tema, como no DICI?",
-            tipo: "r",
-            opcoes: ["Sim", "Não", "Ainda não sei"],
           },
         ],
       },
