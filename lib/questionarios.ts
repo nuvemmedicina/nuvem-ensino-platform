@@ -41,6 +41,7 @@ export const QUESTIONARIOS: Record<string, Questionario> = {
       "Plataforma: Google Meet, tanto para gravar as aulas quanto para as aulas ao vivo, se houver.",
       "Apostila e flashcards por tema, como no DICI.",
       "Acesso do aluno por 1 ano.",
+      "Divulgação feita pela Ana.",
     ],
     secoes: [
       {
@@ -132,7 +133,6 @@ export const QUESTIONARIOS: Record<string, Questionario> = {
             tipo: "r",
             opcoes: ["Só português", "Português, espanhol e inglês, como o DICI", "Ainda não sei"],
           },
-          { id: "divulgacao", label: "Quem cuida da divulgação?", tipo: "r", opcoes: ["A Ana", "Outra pessoa", "Ainda não sei"] },
         ],
       },
       {
