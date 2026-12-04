@@ -76,37 +76,37 @@ enum AttendanceStatus {
 // ─── USERS & AUTH ─────────────────────────────────────────────────────────────
 
 model User {
-  id            String    @id @default(cuid())
-  name          String?
-  email         String    @unique
-  emailVerified DateTime?
-  passwordHash  String?
-  image         String?
-  phone         String?
-  taxId         String?
+  id                String    @id @default(cuid())
+  name              String?
+  email             String    @unique
+  emailVerified     DateTime?
+  passwordHash      String?
+  image             String?
+  phone             String?
+  taxId             String?
   // Endereço de quem paga: o Asaas exige endereço completo com CEP para emitir
   // a nota fiscal (NFS-e). Pedido no checkout; a cidade sai do CEP.
-  postalCode         String?
-  address            String?
-  addressNumber      String?
-  addressComplement  String?
-  province           String?
+  postalCode        String?
+  address           String?
+  addressNumber     String?
+  addressComplement String?
+  province          String?
   // Cidade e UF do endereço. Antes o endereço só servia para a nota fiscal, e
   // o Asaas tira a cidade do CEP; a FACOP precisa dela escrita.
-  city               String?
-  state              String?
+  city              String?
+  state             String?
   // Dados que a FACOP pede para emitir o certificado (formulário em
   // /dashboard/dados-certificado). RG com órgão emissor/UF; naturalidade é
   // "Cidade - UF" de nascimento.
-  rg                 String?
-  rgIssuer           String?
-  birthplace         String?
-  role          Role      @default(STUDENT)
-  bio           String?
-  specialty     String?
-  crm           String?
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
+  rg                String?
+  rgIssuer          String?
+  birthplace        String?
+  role              Role      @default(STUDENT)
+  bio               String?
+  specialty         String?
+  crm               String?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
 
   accounts                Account[]
   sessions                Session[]
@@ -235,26 +235,26 @@ model Course {
   coInstructorInstagram  String?
 
   // Translations (nullable — fill only when a translation is available)
-  titleEn       String?
-  shortDescEn   String?
-  descriptionEn String? @db.Text
-  titleEs       String?
-  shortDescEs   String?
-  descriptionEs String? @db.Text
+  titleEn          String?
+  shortDescEn      String?
+  descriptionEn    String? @db.Text
+  titleEs          String?
+  shortDescEs      String?
+  descriptionEs    String? @db.Text
   // Blocos da página de venda (uma entrada por linha, como no português)
-  objectivesEs       String? @db.Text
-  objectivesEn       String? @db.Text
-  targetAudienceEs   String? @db.Text
-  targetAudienceEn   String? @db.Text
-  includesEs         String? @db.Text
-  includesEn         String? @db.Text
-  startDateLabelEs   String?
-  startDateLabelEn   String?
+  objectivesEs     String? @db.Text
+  objectivesEn     String? @db.Text
+  targetAudienceEs String? @db.Text
+  targetAudienceEn String? @db.Text
+  includesEs       String? @db.Text
+  includesEn       String? @db.Text
+  startDateLabelEs String?
+  startDateLabelEn String?
   // Título e descrição para o Google e a aba do navegador
-  metaTitleEs        String?
-  metaTitleEn        String?
-  metaDescEs         String?
-  metaDescEn         String?
+  metaTitleEs      String?
+  metaTitleEn      String?
+  metaDescEs       String?
+  metaDescEn       String?
 
   showCertificationSeals Boolean @default(false) // exibe selos MEC/ISO na página do curso
   faqJson                String? @db.Text // JSON: [{q,a}[]] — FAQ personalizado por curso
@@ -309,19 +309,19 @@ model CourseTag {
 // ─── MODULES & LESSONS ────────────────────────────────────────────────────────
 
 model Module {
-  id          String    @id @default(cuid())
-  courseId    String
-  title       String
-  description String?
-  order       Int
-  releaseDate DateTime? // null = disponível imediatamente; data futura = drip content
+  id            String    @id @default(cuid())
+  courseId      String
+  title         String
+  description   String?
+  order         Int
+  releaseDate   DateTime? // null = disponível imediatamente; data futura = drip content
   // Traduções (vazias = usa o português)
   titleEs       String?
   titleEn       String?
   descriptionEs String?
   descriptionEn String?
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
 
   course      Course             @relation(fields: [courseId], references: [id], onDelete: Cascade)
   lessons     Lesson[]
@@ -331,19 +331,19 @@ model Module {
 }
 
 model Topic {
-  id          String   @id @default(cuid())
-  moduleId    String
-  title       String
-  description String?
-  order       Int      @default(0)
-  apostilaUrl String?
+  id            String   @id @default(cuid())
+  moduleId      String
+  title         String
+  description   String?
+  order         Int      @default(0)
+  apostilaUrl   String?
   // Traduções (vazias = usa o português)
   titleEs       String?
   titleEn       String?
   descriptionEs String?
   descriptionEn String?
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
 
   module          Module           @relation(fields: [moduleId], references: [id], onDelete: Cascade)
   lessons         Lesson[]
@@ -394,8 +394,8 @@ model Lesson {
   // Traduções (vazias = usa o português)
   titleEs       String?
   titleEn       String?
-  descriptionEs String? @db.Text
-  descriptionEn String? @db.Text
+  descriptionEs String?    @db.Text
+  descriptionEn String?    @db.Text
   createdAt     DateTime   @default(now())
   updatedAt     DateTime   @updatedAt
 
@@ -439,7 +439,7 @@ model Enrollment {
   utmCampaign String?
 
   // "PRESENCIAL" ou "ONLINE", nos cursos que perguntam no checkout (lib/modalidades.ts)
-  modalidade  String?
+  modalidade String?
 
   // Pedido dos dados para o certificado da FACOP. A coordenação solicita em
   // lotes (/admin/certificados-facop), começando por quem está perto de
@@ -1167,4 +1167,18 @@ model ContentChunk {
 
   @@index([courseId])
   @@index([lessonId])
+}
+
+/// Questionário respondido por um link secreto, sem login (ex.: perguntas
+/// para a coordenação montar um curso novo). As perguntas ficam no código,
+/// em lib/questionarios.ts; aqui ficam só o link e as respostas.
+model QuestionarioResposta {
+  id        String   @id @default(cuid())
+  /// Chave do questionário em lib/questionarios.ts.
+  slug      String   @unique
+  /// Segredo do link (?k=). Gerado por prisma/criar-questionario.ts.
+  token     String
+  respostas Json     @default("{}")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
