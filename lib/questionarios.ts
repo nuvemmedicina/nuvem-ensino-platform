@@ -37,12 +37,17 @@ export const QUESTIONARIOS: Record<string, Questionario> = {
     marca: "NU.V.E.M Ensino · planejamento de curso",
     intro:
       'Dra. Vera, estas são as informações de que preciso para montar o curso e passar o orçamento. Pode responder aos poucos: o que ainda não estiver definido, marque "ainda não sei" ou deixe em branco.',
-    jaDefinido: ["Aulas ao vivo e gravações pelo Google Meet.", "Acesso do aluno por 1 ano."],
+    jaDefinido: [
+      "Plataforma: Google Meet, tanto para gravar as aulas quanto para as aulas ao vivo, se houver.",
+      "Apostila e flashcards por tema, como no DICI.",
+      "Acesso do aluno por 1 ano.",
+      "Divulgação feita pela Ana.",
+    ],
     secoes: [
       {
         titulo: "Aulas ao vivo",
         perguntas: [
-          { id: "aoVivo", label: "Teremos aulas ao vivo?", tipo: "r", opcoes: ["Sim", "Não", "Ainda não sei"] },
+          { id: "aoVivo", label: "Teremos aulas ao vivo?", dica: "Além das aulas gravadas.", tipo: "r", opcoes: ["Sim", "Não", "Ainda não sei"] },
           {
             id: "aoVivoQtd",
             label: "Quantas e com que frequência?",
@@ -57,6 +62,12 @@ export const QUESTIONARIOS: Record<string, Questionario> = {
         perguntas: [
           { id: "professora", label: "Nome completo da professora de Curitiba, com CRM e RQE", tipo: "t" },
           { id: "outrosProf", label: "Haverá outros professores? Quem são?", dica: "Nome e especialidade de cada um.", tipo: "a" },
+          {
+            id: "contatos",
+            label: "WhatsApp ou e-mail de cada professor",
+            dica: "Para a Ana agendar as gravações direto com eles.",
+            tipo: "a",
+          },
           {
             id: "fotos",
             label: "Foto e minicurrículo de cada professor",
@@ -108,12 +119,6 @@ export const QUESTIONARIOS: Record<string, Questionario> = {
             tipo: "r",
             opcoes: ["Sim, as questões vêm prontas", "Sim, a Ana elabora com os professores", "Sem provas", "Ainda não sei"],
           },
-          {
-            id: "apostilas",
-            label: "Teremos apostila e flashcards por tema, como no DICI?",
-            tipo: "r",
-            opcoes: ["Sim", "Não", "Ainda não sei"],
-          },
         ],
       },
       {
@@ -121,7 +126,6 @@ export const QUESTIONARIOS: Record<string, Questionario> = {
         perguntas: [
           { id: "lancamento", label: "Quando as vendas começam?", dica: "Data ou mês aproximado.", tipo: "t" },
           { id: "inicio", label: "Quando o curso começa?", tipo: "t" },
-          { id: "gravacoes", label: "Há datas previstas para as gravações?", tipo: "t" },
           { id: "preco", label: "Preço, parcelamento e número de vagas", dica: "Se já tiver uma ideia.", tipo: "a" },
           {
             id: "idiomas",
@@ -129,7 +133,6 @@ export const QUESTIONARIOS: Record<string, Questionario> = {
             tipo: "r",
             opcoes: ["Só português", "Português, espanhol e inglês, como o DICI", "Ainda não sei"],
           },
-          { id: "divulgacao", label: "Quem cuida da divulgação?", tipo: "r", opcoes: ["A Ana", "Outra pessoa", "Ainda não sei"] },
         ],
       },
       {
