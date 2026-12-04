@@ -33,30 +33,22 @@ export type Respostas = Record<string, string | string[]>;
 
 export const QUESTIONARIOS: Record<string, Questionario> = {
   "curso-celiaca": {
-    titulo: "Curso de Doença Celíaca na Gastroenterologia Pediátrica",
+    titulo: "Intestino em Foco",
     marca: "NU.V.E.M Ensino · planejamento de curso",
     intro:
-      'Dra. Vera, estas são as informações de que preciso para montar o curso e passar o orçamento. Pode responder aos poucos: o que ainda não estiver definido, marque "ainda não sei" ou deixe em branco.',
+      'Dra. Vera, obrigada pelas primeiras respostas! Atualizei o questionário com o programa do curso: o que já está definido aparece abaixo, e ficaram só as perguntas em aberto. O que ainda não souber, marque "ainda não sei" ou deixe em branco.',
     jaDefinido: [
-      "Plataforma: Google Meet, tanto para gravar as aulas quanto para as aulas ao vivo, se houver.",
-      "Apostila e flashcards por tema, como no DICI.",
+      "Programa proposto: 8 módulos e 60 h (40 h de aulas gravadas, 12 h de atividades orientadas e 8 h de avaliações).",
+      "Público: gastropediatras e alergologistas.",
+      "Só aulas gravadas, sem aulas ao vivo.",
+      "Liberação de março a junho de 2027, dois módulos por mês.",
+      "Uma avaliação on-line ao fim de cada módulo.",
+      "Gravação pelo Google Meet.",
+      "Apostila e flashcards por módulo, como no DICI.",
       "Acesso do aluno por 1 ano.",
       "Divulgação feita pela Ana.",
     ],
     secoes: [
-      {
-        titulo: "Aulas ao vivo",
-        perguntas: [
-          { id: "aoVivo", label: "Teremos aulas ao vivo?", dica: "Além das aulas gravadas.", tipo: "r", opcoes: ["Sim", "Não", "Ainda não sei"] },
-          {
-            id: "aoVivoQtd",
-            label: "Quantas e com que frequência?",
-            dica: "Por exemplo: uma por módulo, uma por mês.",
-            tipo: "t",
-            se: { id: "aoVivo", valores: ["Sim", "Ainda não sei"] },
-          },
-        ],
-      },
       {
         titulo: "Professores",
         perguntas: [
@@ -77,17 +69,14 @@ export const QUESTIONARIOS: Record<string, Questionario> = {
         ],
       },
       {
-        titulo: "Conteúdo",
+        titulo: "Aulas e atividades",
         perguntas: [
           {
-            id: "ementa",
-            label: "Já existe uma ementa ou lista de temas?",
-            tipo: "r",
-            opcoes: ["Sim, envio para a Ana", "Sim, escrevo abaixo", "Ainda não"],
+            id: "aulas",
+            label: "Em quantos vídeos se dividem as 40 h de aulas, mais ou menos?",
+            dica: "A gravação e a edição são orçadas por vídeo.",
+            tipo: "n",
           },
-          { id: "ementaTexto", label: "Ementa ou lista de temas", tipo: "a", se: { id: "ementa", valores: ["Sim, escrevo abaixo"] } },
-          { id: "modulos", label: "Quantos módulos, mais ou menos?", tipo: "n" },
-          { id: "aulas", label: "Quantas aulas gravadas, mais ou menos?", tipo: "n" },
           {
             id: "duracao",
             label: "Duração média de cada aula",
@@ -95,14 +84,22 @@ export const QUESTIONARIOS: Record<string, Questionario> = {
             opcoes: ["Até 20 min", "De 20 a 40 min", "De 40 a 60 min", "Mais de 60 min", "Ainda não sei"],
           },
           {
-            id: "publico",
-            label: "Para quem é o curso?",
-            dica: "Pode marcar mais de um.",
-            tipo: "c",
-            opcoes: ["Pediatras", "Gastropediatras", "Gastroenterologistas", "Nutricionistas", "Residentes", "Outros"],
+            id: "atividades",
+            label: "Como devem funcionar as atividades orientadas (12 h no programa)?",
+            dica: "Análise de casos e interpretação de exames.",
+            tipo: "r",
+            opcoes: [
+              "Caso clínico com perguntas de múltipla escolha e resposta comentada, corrigido pela plataforma",
+              "Caso clínico com resposta escrita, que o professor lê e comenta",
+              "Ainda não sei",
+            ],
           },
-          { id: "publicoOutros", label: "Quais outros?", tipo: "t", se: { id: "publico", valores: ["Outros"] } },
-          { id: "cargaHoraria", label: "Carga horária do certificado", dica: "Em horas.", tipo: "t" },
+          {
+            id: "atividadesQuem",
+            label: "Quem prepara os casos das atividades?",
+            tipo: "r",
+            opcoes: ["Os professores mandam prontos", "A Ana monta com os professores", "Ainda não sei"],
+          },
           {
             id: "slides",
             label: "Slides das aulas",
@@ -115,17 +112,15 @@ export const QUESTIONARIOS: Record<string, Questionario> = {
           },
           {
             id: "provas",
-            label: "Teremos provas, como no DICI?",
+            label: "Questões das 8 avaliações (uma por módulo)",
             tipo: "r",
             opcoes: ["Sim, as questões vêm prontas", "Sim, a Ana elabora com os professores", "Sem provas", "Ainda não sei"],
           },
         ],
       },
       {
-        titulo: "Lançamento e venda",
+        titulo: "Venda",
         perguntas: [
-          { id: "lancamento", label: "Quando as vendas começam?", dica: "Data ou mês aproximado.", tipo: "t" },
-          { id: "inicio", label: "Quando o curso começa?", tipo: "t" },
           { id: "preco", label: "Preço, parcelamento e número de vagas", dica: "Se já tiver uma ideia.", tipo: "a" },
           {
             id: "idiomas",

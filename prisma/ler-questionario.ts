@@ -33,6 +33,12 @@ const prisma = new PrismaClient({ adapter: new PrismaNeon({ connectionString: pr
         console.log(`  - ${p.label}: ${txt || "—"}`);
       }
     });
+    const ids = new Set(q.secoes.flatMap((s) => s.perguntas.map((p) => p.id)));
+    const antigas = Object.entries(r).filter(([id]) => !ids.has(id));
+    if (antigas.length) {
+      console.log("\nRespostas a perguntas que saíram do questionário");
+      for (const [id, v] of antigas) console.log(`  - ${id}: ${Array.isArray(v) ? v.join(", ") : v}`);
+    }
   }
   await prisma.$disconnect();
 })();
