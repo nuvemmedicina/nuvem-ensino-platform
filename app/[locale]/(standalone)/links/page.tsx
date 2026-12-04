@@ -6,6 +6,13 @@ import { Link } from "@/i18n/navigation";
 import { LIVE_DICI, liveDiciEncerrada } from "@/lib/live-dici";
 import { ofertaAtiva, rotuloDesconto } from "@/lib/ofertas";
 
+/** Aula ao vivo do teste respiratório: fica no destaque até terminar. */
+const RESPIRATORIO_AO_VIVO = {
+  courseSlug: "testes-respiratorios-h2-ch4-h2s-teorico-pratico",
+  dataLabel: "sábado, 12/12, das 8h às 13h",
+  fim: new Date("2026-12-12T13:00:00-03:00"),
+} as const;
+
 // O destaque da live some sozinho depois do horário dela.
 export const dynamic = "force-dynamic";
 
@@ -73,8 +80,12 @@ export default async function LinksPage() {
     .filter((c) => c.category === "HANDS_ON" || c.category === "HYBRID")
     .slice(0, 4);
 
-  // O DICI fica em destaque no topo; com a oferta, o selo mostra o desconto.
-  const cursoDestaque = dbCourses.find((c) => c.slug === LIVE_DICI.courseSlug);
+  // Até o fim da aula ao vivo, o teste respiratório fica em destaque no topo;
+  // depois, o DICI volta sozinho. Com a oferta, o selo mostra o desconto.
+  const respiratorioNoAr = new Date() < RESPIRATORIO_AO_VIVO.fim;
+  const slugDestaque = respiratorioNoAr ? RESPIRATORIO_AO_VIVO.courseSlug : LIVE_DICI.courseSlug;
+  const cursoDestaque = dbCourses.find((c) => c.slug === slugDestaque);
+  const destaqueRespiratorio = cursoDestaque?.slug === RESPIRATORIO_AO_VIVO.courseSlug;
   const oferta = cursoDestaque ? ofertaAtiva(cursoDestaque.slug) : null;
 
   const cursosOnline = dbCourses
@@ -108,7 +119,7 @@ export default async function LinksPage() {
 
         {cursoDestaque && (
           <NextLink
-            href={`/cursos/${cursoDestaque.slug}?utm_source=instagram&utm_medium=bio&utm_campaign=${oferta ? "black-november" : "links"}`}
+            href={`/cursos/${cursoDestaque.slug}?utm_source=instagram&utm_medium=bio&utm_campaign=${destaqueRespiratorio ? "respiratorio-ao-vivo" : oferta ? "black-november" : "links"}`}
             className="w-full mt-3 flex items-center justify-between gap-3 rounded-xl border-2 border-[#C9A84C] bg-[#F5EDD4] px-6 py-5 text-[#0E2B33] shadow-sm hover:shadow-md transition-all"
           >
             <span className="flex flex-col">
@@ -117,7 +128,9 @@ export default async function LinksPage() {
               </span>
               <span className="font-sans text-[16px] font-semibold mt-1 leading-snug">{cursoDestaque.title}</span>
               <span className="font-sans text-[13px] text-[#5B6B6E] mt-1">
-                Com a Dra. Vera Ângelo · aulas gravadas, no seu ritmo
+                {destaqueRespiratorio
+                  ? `Com a Dra. Vera Ângelo · ao vivo, ${RESPIRATORIO_AO_VIVO.dataLabel}`
+                  : "Com a Dra. Vera Ângelo · aulas gravadas, no seu ritmo"}
               </span>
             </span>
             <span className="text-[#B8973A]"><ArrowIcon /></span>
