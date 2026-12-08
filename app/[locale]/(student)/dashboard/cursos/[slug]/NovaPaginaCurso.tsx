@@ -669,7 +669,7 @@ export async function NovaPaginaCurso(props: NovaPaginaCursoProps) {
                       {props.referencias.map((r) => (
                         <li key={r.id} className="border-t border-border first:border-t-0">
                           <a
-                            href={r.fileUrl}
+                            href={`/api/references/${r.id}`}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="flex items-start gap-2 py-2.5 font-sans text-sm text-foreground hover:text-primary"
