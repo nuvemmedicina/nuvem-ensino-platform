@@ -531,7 +531,7 @@ export default function NovaTelaAula(props: Props) {
                         {props.referencias.map((r) => (
                           <li key={r.id}>
                             <a
-                              href={r.fileUrl}
+                              href={`/api/references/${r.id}`}
                               target="_blank"
                               rel="noopener noreferrer"
                               className="flex items-start gap-2 py-2 font-sans text-sm text-foreground hover:text-primary"
