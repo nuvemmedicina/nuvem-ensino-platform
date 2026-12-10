@@ -1141,15 +1141,43 @@
         "titulo": "Your progress",
         "conquistasContagem": "{feitas} of {total} achievements",
         "pontos": "Points",
+        "pontosValor": "{pontos} points",
+        "nivel": "Level {n}",
+        "nivelCurto": "Level",
+        "niveis": {
+          "1": "First steps",
+          "2": "Getting into rhythm",
+          "3": "Focus",
+          "4": "Deep dive",
+          "5": "Excellence",
+          "6": "Reference"
+        },
+        "faltamPontos": "{pontos} points to {nome}",
+        "nivelMaximo": "You reached the highest level.",
+        "comoGanhei": "How I earned these points",
         "ofensiva": "Streak",
-        "dias": "{count, plural, one {day} other {days}}",
-        "diasValor": "{count, plural, one {# day} other {# days}}",
+        "dias": "{count, plural, =1 {day} other {days}}",
+        "diasValor": "{count, plural, =1 {# day} other {# days}}",
+        "semana": "Last 7 days",
+        "hoje": "Today",
+        "diaComEstudo": "studied",
+        "diaSemEstudo": "no study",
+        "estudouHoje": "You already studied today. Come back tomorrow to grow your streak.",
         "manter": "Study today to keep your streak.",
-        "interrompida": "Your streak was broken — start again today.",
+        "interrompida": "Your streak was broken. Start again today.",
         "comecar": "Complete a lesson to get started.",
         "melhorSequencia": "Best streak",
         "diasEstudados": "Days studied",
         "conquistas": "Achievements",
+        "verConquistas": "See achievements",
+        "nova": "New",
+        "resgatar": "Claim",
+        "resgatarTodas": "Claim all",
+        "novasContagem": "{count} new",
+        "novasAviso": "{count, plural, =1 {You have a new achievement to claim} other {You have # new achievements to claim}}",
+        "degrau": "Level {n} of {total}",
+        "completa": "All levels",
+        "rumoA": "{valor} / {meta}",
         "itens": {
           "aulas": "Lessons completed",
           "sessoesFlashcards": "Flashcard sessions",
@@ -1161,33 +1189,41 @@
           "treino": "Questions mastered in practice"
         },
         "medalhas": {
-          "primeira-prova": {
-            "nome": "First achievement",
-            "descricao": "Passed a module exam"
+          "ofensiva": {
+            "nome": "Streak",
+            "meta": "{count, plural, =1 {# day in a row} other {# days in a row}}"
+          },
+          "assiduidade": {
+            "nome": "Consistency",
+            "meta": "{count, plural, =1 {# study day} other {# study days}}"
+          },
+          "aulas": {
+            "nome": "Lessons",
+            "meta": "{count, plural, =1 {# lesson completed} other {# lessons completed}}"
+          },
+          "provas": {
+            "nome": "Passed exams",
+            "meta": "{count, plural, =1 {# exam passed} other {# exams passed}}"
+          },
+          "flashcards": {
+            "nome": "Sharp memory",
+            "meta": "{count, plural, =1 {# card reviewed} other {# cards reviewed}}"
+          },
+          "certificados": {
+            "nome": "Certificates",
+            "meta": "{count, plural, =1 {# certificate} other {# certificates}}"
           },
           "de-primeira": {
             "nome": "First try",
-            "descricao": "Passed without needing a second attempt"
+            "descricao": "Passed an exam on the first attempt"
           },
           "sem-erro": {
             "nome": "Clean sheet",
             "descricao": "A whole exam without a single mistake"
-          },
-          "constante": {
-            "nome": "Consistency",
-            "descricao": "7 days in a row studying",
-            "detalhe": "best streak: {count, plural, one {# day} other {# days}}"
-          },
-          "curso-completo": {
-            "nome": "Course complete",
-            "descricao": "Passed all four course exams",
-            "detalhe": "{feitas} of 4"
-          },
-          "certificado": {
-            "nome": "Certificate in hand",
-            "descricao": "Completed a course and issued the certificate"
           }
-        }
+        },
+        "bloqueada": "Locked",
+        "conquistada": "Earned"
       },
       "nuvete": {
         "subtitulo": "AI study assistant",

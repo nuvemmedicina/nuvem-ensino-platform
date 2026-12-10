@@ -8,6 +8,9 @@ import { prisma } from "@/lib/prisma";
  * flashcards, certificados). A consequência prática é que as regras abaixo
  * podem mudar a qualquer momento sem corromper saldo de ninguém, não existe
  * risco de contar duas vezes, e quem já estudou entra com o que merece.
+ *
+ * A única coisa gravada é quais medalhas o aluno já abriu (MedalhaResgatada),
+ * para destacar as novas. Isso não dá nem tira ponto nenhum.
  */
 
 // ── Regras de pontuação ──────────────────────────────────────────────────────
@@ -40,7 +43,25 @@ function somaDias(dia: string, delta: number): string {
   return dt.toISOString().slice(0, 10);
 }
 
-export type Streak = { atual: number; recorde: number; diasAtivos: number; ultimoDia: string | null };
+/** Um dia da faixa semanal (os 7 círculos): `dia` em AAAA-MM-DD, fuso de Brasília. */
+export type DiaSemana = { dia: string; ativo: boolean; hoje: boolean };
+
+export type Streak = {
+  atual: number;
+  recorde: number;
+  diasAtivos: number;
+  ultimoDia: string | null;
+  /** Últimos 7 dias, do mais antigo a hoje. */
+  semana: DiaSemana[];
+};
+
+/** Os últimos 7 dias terminando hoje, marcando os que tiveram estudo. */
+function montarSemana(dias: Set<string>, hojeBR: string): DiaSemana[] {
+  return Array.from({ length: 7 }, (_, i) => {
+    const dia = somaDias(hojeBR, i - 6);
+    return { dia, ativo: dias.has(dia), hoje: i === 6 };
+  });
+}
 
 /**
  * Ofensiva a partir dos dias em que houve qualquer atividade.
@@ -50,10 +71,11 @@ export type Streak = { atual: number; recorde: number; diasAtivos: number; ultim
  * sequência no meio do dia.
  */
 export function calcularOfensiva(datas: Date[], hoje = new Date()): Streak {
-  if (datas.length === 0) return { atual: 0, recorde: 0, diasAtivos: 0, ultimoDia: null };
+  const hojeBR = diaBR(hoje);
+  if (datas.length === 0)
+    return { atual: 0, recorde: 0, diasAtivos: 0, ultimoDia: null, semana: montarSemana(new Set(), hojeBR) };
 
   const dias = [...new Set(datas.map(diaBR))].sort();
-  const hojeBR = diaBR(hoje);
   const ontemBR = somaDias(hojeBR, -1);
   const ultimo = dias[dias.length - 1];
 
@@ -79,16 +101,96 @@ export function calcularOfensiva(datas: Date[], hoje = new Date()): Streak {
     }
   }
 
-  return { atual, recorde, diasAtivos: dias.length, ultimoDia: ultimo };
+  return {
+    atual,
+    recorde,
+    diasAtivos: dias.length,
+    ultimoDia: ultimo,
+    semana: montarSemana(new Set(dias), hojeBR),
+  };
 }
 
-export type Medalha = {
-  id: string;
-  nome: string;
-  descricao: string;
-  conquistada: boolean;
-  detalhe?: string;
+// ── Níveis ───────────────────────────────────────────────────────────────────
+// Pontos mínimos de cada nível. Calibrado em 10/12/2026 com a atividade real:
+// metade dos alunos tinha até ~150 pontos e o mais ativo ~1.500, então os
+// primeiros níveis chegam rápido e os últimos ficam como meta de longo prazo.
+// Os nomes ficam nas traduções (novaArea.componentes.progresso.niveis).
+export const NIVEIS = [0, 100, 300, 700, 1500, 3000] as const;
+
+export type Nivel = {
+  /** 1 a NIVEIS.length */
+  numero: number;
+  minimo: number;
+  /** Pontos que abrem o próximo nível; null no último. */
+  proximo: number | null;
+  /** 0–100, quanto já andou dentro do nível atual. */
+  pct: number;
 };
+
+export function calcularNivel(xp: number): Nivel {
+  let i = 0;
+  while (i + 1 < NIVEIS.length && xp >= NIVEIS[i + 1]) i++;
+  const minimo = NIVEIS[i];
+  const proximo = i + 1 < NIVEIS.length ? NIVEIS[i + 1] : null;
+  const pct = proximo === null ? 100 : Math.round(((xp - minimo) / (proximo - minimo)) * 100);
+  return { numero: i + 1, minimo, proximo, pct };
+}
+
+// ── Medalhas em degraus ─────────────────────────────────────────────────────
+// Cada família de medalha tem metas crescentes (o "10 dias" com barrinha do
+// Google). Também calibradas em 10/12/2026: a maior sequência registrada era
+// de 7 dias e o aluno com mais aulas tinha 66. Medalha de degrau único é a
+// que se ganha de uma vez (aprovado de primeira, prova sem erro).
+export const MEDALHAS = {
+  ofensiva: [3, 7, 15, 30],        // melhor sequência de dias seguidos
+  assiduidade: [5, 15, 30, 60],    // total de dias com estudo (sem exigir dias seguidos)
+  aulas: [10, 25, 50, 100],        // aulas concluídas
+  provas: [1, 4, 8, 16],           // provas de módulo aprovadas
+  flashcards: [25, 100, 250, 500], // cards revisados
+  certificados: [1, 3, 5],         // certificados emitidos
+  "de-primeira": [1],              // aprovado na primeira tentativa
+  "sem-erro": [1],                 // prova inteira sem erro
+} as const satisfies Record<string, readonly number[]>;
+
+export type MedalhaId = keyof typeof MEDALHAS;
+
+export type Medalha = {
+  id: MedalhaId;
+  degraus: readonly number[];
+  /** Quanto o aluno já tem na métrica da medalha. */
+  valor: number;
+  /** Degraus alcançados (0 = ainda bloqueada). */
+  nivel: number;
+  /** Próxima meta, ou null se já completou todos os degraus. */
+  proximaMeta: number | null;
+  conquistada: boolean;
+  /** Degraus alcançados que o aluno ainda não abriu — destacados como novidade. */
+  aResgatar: number[];
+};
+
+/** Chave gravada em MedalhaResgatada: "<família>:<degrau>". */
+export const chaveMedalha = (id: string, degrau: number) => `${id}:${degrau}`;
+
+export function montarMedalha(id: MedalhaId, valor: number, resgatadas: Set<string>): Medalha {
+  const degraus = MEDALHAS[id];
+  const nivel = degraus.filter((meta) => valor >= meta).length;
+  const aResgatar: number[] = [];
+  for (let d = 1; d <= nivel; d++) if (!resgatadas.has(chaveMedalha(id, d))) aResgatar.push(d);
+  return {
+    id,
+    degraus,
+    valor,
+    nivel,
+    proximaMeta: nivel < degraus.length ? degraus[nivel] : null,
+    conquistada: nivel > 0,
+    aResgatar,
+  };
+}
+
+/** Todas as chaves que o aluno tem direito de resgatar hoje. */
+export function chavesConquistadas(medalhas: Medalha[]): string[] {
+  return medalhas.flatMap((m) => Array.from({ length: m.nivel }, (_, i) => chaveMedalha(m.id, i + 1)));
+}
 
 /** `chave` identifica a linha para a tradução (novaArea.componentes.progresso.itens). */
 export type PontosDetalhe = { chave: string; rotulo: string; quantidade: number; pontos: number };
@@ -98,13 +200,16 @@ export type EstatisticasAluno = {
   detalhe: PontosDetalhe[];
   ofensiva: Streak;
   medalhas: Medalha[];
+  nivel: Nivel;
+  /** Degraus de medalha conquistados e ainda não abertos. */
+  totalAResgatar: number;
   aulasConcluidas: number;
   provasAprovadas: number;
 };
 
 /** Estatísticas do aluno, calculadas do histórico. */
 export async function calcularEstatisticas(userId: string): Promise<EstatisticasAluno> {
-  const [progressos, sessoes, tentativas, certificados, treinosCertos, treinosTodos] = await Promise.all([
+  const [progressos, sessoes, tentativas, certificados, treinosCertos, treinosTodos, resgates] = await Promise.all([
     prisma.progress.findMany({
       where: { completed: true, enrollment: { userId } },
       select: { completedAt: true, updatedAt: true },
@@ -127,6 +232,7 @@ export async function calcularEstatisticas(userId: string): Promise<Estatisticas
     }),
     // Todas as respostas de treino, só pelas datas (para a ofensiva)
     prisma.moduleQuizPractice.findMany({ where: { userId }, select: { createdAt: true } }),
+    prisma.medalhaResgatada.findMany({ where: { userId }, select: { chave: true } }),
   ]);
 
   // ── Provas: aprovação conta uma vez por prova ──────────────────────────────
@@ -172,52 +278,26 @@ export async function calcularEstatisticas(userId: string): Promise<Estatisticas
   ].filter(Boolean);
   const ofensiva = calcularOfensiva(datas);
 
-  const medalhas: Medalha[] = [
-    {
-      id: "primeira-prova",
-      nome: "Primeira conquista",
-      descricao: "Aprovado em uma prova de módulo",
-      conquistada: aprovadas >= 1,
-    },
-    {
-      id: "de-primeira",
-      nome: "De primeira",
-      descricao: "Aprovado sem precisar de segunda tentativa",
-      conquistada: dePrimeira >= 1,
-    },
-    {
-      id: "sem-erro",
-      nome: "Gabarito limpo",
-      descricao: "Uma prova inteira sem nenhum erro",
-      conquistada: semErro >= 1,
-    },
-    {
-      id: "constante",
-      nome: "Constância",
-      descricao: "7 dias seguidos estudando",
-      conquistada: ofensiva.recorde >= 7,
-      detalhe: ofensiva.recorde > 0 ? `melhor sequência: ${ofensiva.recorde} dia(s)` : undefined,
-    },
-    {
-      id: "curso-completo",
-      nome: "Curso completo",
-      descricao: "Aprovado nas quatro provas do curso",
-      conquistada: aprovadas >= 4,
-      detalhe: aprovadas > 0 ? `${aprovadas} de 4` : undefined,
-    },
-    {
-      id: "certificado",
-      nome: "Certificado em mãos",
-      descricao: "Concluiu um curso e emitiu o certificado",
-      conquistada: certificados.length >= 1,
-    },
-  ];
+  const resgatadas = new Set(resgates.map((r) => r.chave));
+  const valores: Record<MedalhaId, number> = {
+    ofensiva: ofensiva.recorde,
+    assiduidade: ofensiva.diasAtivos,
+    aulas: progressos.length,
+    provas: aprovadas,
+    flashcards: cardsRevisados,
+    certificados: certificados.length,
+    "de-primeira": dePrimeira,
+    "sem-erro": semErro,
+  };
+  const medalhas = (Object.keys(MEDALHAS) as MedalhaId[]).map((id) => montarMedalha(id, valores[id], resgatadas));
 
   return {
     xp,
     detalhe,
     ofensiva,
     medalhas,
+    nivel: calcularNivel(xp),
+    totalAResgatar: medalhas.reduce((n, m) => n + m.aResgatar.length, 0),
     aulasConcluidas: progressos.length,
     provasAprovadas: aprovadas,
   };

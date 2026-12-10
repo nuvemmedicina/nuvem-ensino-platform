@@ -5,6 +5,8 @@ import { BookOpen, ExternalLink, Headphones, PlayCircle, Radio, Video } from "lu
 import { prisma } from "@/lib/prisma";
 import { traduzirItem, traduzirModulos } from "@/lib/i18n-content";
 import { FundoCartao } from "./FundoCartao";
+import { ResumoProgresso } from "./ResumoProgresso";
+import { calcularEstatisticas } from "@/lib/gamification";
 
 /**
  * Início da nova área do aluno (redesenho de outubro/2026).
@@ -170,6 +172,8 @@ export async function NovoInicio({ userId, nome, locale }: { userId: string; nom
   const h = Number(new Intl.DateTimeFormat("en-US", { hour: "numeric", hourCycle: "h23", timeZone: FUSO }).format(agora));
   const saudacao = h < 12 ? t("bomDia", { nome }) : h < 18 ? t("boaTarde", { nome }) : t("boaNoite", { nome });
 
+  const stats = await calcularEstatisticas(userId);
+
   const fmtHora = (d: Date) => new Intl.DateTimeFormat(dl, { hour: "2-digit", minute: "2-digit", timeZone: FUSO }).format(d);
 
   return (
@@ -286,6 +290,9 @@ export async function NovoInicio({ userId, nome, locale }: { userId: string; nom
         ) : (
           <p className="font-sans text-[15px] text-muted">{t("tudoConcluido")}</p>
         )}
+
+        {/* ── Seu progresso (nível, ofensiva, medalhas novas) ── */}
+        {(stats.xp > 0 || stats.ofensiva.diasAtivos > 0) && <ResumoProgresso stats={stats} />}
 
         <div className="grid gap-8 md:grid-cols-2 items-start">
           {/* ── Meus cursos ── */}

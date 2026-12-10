@@ -129,6 +129,7 @@ model User {
   flashcardSessions       FlashcardStudySession[]
   respiratoryGameProgress RespiratoryGameProgress?
   respiratoryGameAnswers  RespiratoryGameAnswer[]
+  medalhasResgatadas      MedalhaResgatada[]
 }
 
 model Account {
@@ -1066,6 +1067,21 @@ model FlashcardReview {
 // Porta o jogo de treino de interpretação de H₂/CH₄ (SIBO/IMO/intolerâncias)
 // feito por Rafael para o curso de Teste Respiratório. No site original o
 // progresso vive só no localStorage do navegador; aqui persiste por aluno.
+
+// Medalhas que o aluno já abriu ("resgatou") na página de Conquistas.
+// A medalha em si continua calculada do histórico (lib/gamification.ts);
+// aqui fica só a lembrança de que ele já viu, para destacar as novas.
+// `chave` = "<família>:<degrau>", por exemplo "aulas:2".
+model MedalhaResgatada {
+  id        String   @id @default(cuid())
+  userId    String
+  chave     String
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, chave])
+}
 
 model RespiratoryGameProgress {
   id               String   @id @default(cuid())

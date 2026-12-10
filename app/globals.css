@@ -2,7 +2,7 @@
 @config "../tailwind.config.ts";
 
 :root {
-  --background: #F0F0F0;
+  --background: #ECF3F3;
   --foreground: #00475E;
   --primary: #00475E;
   --primary-foreground: #FFFFFF;
@@ -31,8 +31,9 @@
   --color-canvas-light: var(--canvas-light);
   --color-canvas-card: var(--canvas-card);
   --color-canvas-border: var(--canvas-border);
-  --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-poppins), system-ui, sans-serif;
+  /* font-serif continua existindo nas classes, mas agora também é Poppins */
+  --font-serif: var(--font-poppins), system-ui, sans-serif;
 }
 
 body {
@@ -90,6 +91,24 @@ body {
 .animate-float  { animation: float-y 4s ease-in-out infinite; }
 .animate-dot    { animation: dot-pulse 2s ease-in-out infinite; }
 .animate-spin-slow { animation: spin-slow 12s linear infinite; }
+
+/* Medalha conquistada e ainda não aberta: brilho suave em volta */
+@keyframes medalha-brilho {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245,158,11,0.45); }
+  50%      { box-shadow: 0 0 0 8px rgba(245,158,11,0); }
+}
+.animate-medalha { animation: medalha-brilho 2.2s ease-in-out infinite; }
+/* Confetes em volta do selo: o anel gira devagar e cada peça pisca */
+@keyframes confete-orbita { to { transform: rotate(360deg); } }
+@keyframes confete-brilho {
+  0%, 100% { transform: scale(0.55); opacity: 0.55; }
+  50%      { transform: scale(1.15); opacity: 1; }
+}
+.animate-confete-orbita { animation: confete-orbita 14s linear infinite; }
+.animate-confete-brilho { animation: confete-brilho 1.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .animate-medalha, .animate-confete-orbita, .animate-confete-brilho { animation: none; }
+}
 
 .glow-accent {
   box-shadow: 0 0 24px rgba(203,228,230,0.25);
