@@ -62,7 +62,7 @@ export default async function CertificadosFacopPage({ searchParams }: { searchPa
               key={c.id}
               href={`/admin/certificados-facop?curso=${c.slug}`}
               aria-current={c.id === atual.id ? "page" : undefined}
-              className={`font-sans text-sm px-4 py-2 rounded-full border ${c.id === atual.id ? "bg-primary text-white border-primary" : "border-border text-foreground hover:border-primary/40"}`}
+              className={`text-sm text-left leading-snug px-4 py-2 rounded-xl border max-w-full ${c.id === atual.id ? "bg-primary text-white border-primary" : "border-border text-foreground hover:border-primary/40"}`}
             >
               {c.title}
             </Link>
