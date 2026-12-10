@@ -56,10 +56,11 @@ export function RankingSemanal({
 
       <RankingParticipar participa={participa} apelido={apelido} />
 
-      <div className={`grid gap-4 ${rankings.length > 1 ? "md:grid-cols-2" : ""}`}>
+      <div className={`grid grid-cols-1 gap-4 ${rankings.length > 1 ? "md:grid-cols-2" : ""}`}>
         {rankings.map((r) => (
-          <div key={r.courseId} className="flex flex-col gap-2">
-            <p className="font-sans text-xs font-semibold uppercase tracking-wider text-muted truncate">{r.curso}</p>
+          <div key={r.courseId} className="flex flex-col gap-2 min-w-0">
+            {/* O nome do curso quebra em até duas linhas; com truncate, o texto sem quebra alargava a coluna e empurrava a página para os lados no celular. */}
+            <p className="font-sans text-xs font-semibold uppercase tracking-wider text-muted line-clamp-2 break-words">{r.curso}</p>
             {r.top.length === 0 ? (
               <p className="font-sans text-sm text-muted py-4">{t("vazio")}</p>
             ) : (
