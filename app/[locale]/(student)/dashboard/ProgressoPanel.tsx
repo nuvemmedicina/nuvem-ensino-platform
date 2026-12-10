@@ -126,7 +126,7 @@ function CartaoMedalha({ m }: { m: Medalha }) {
       <div className="flex flex-col items-center">
         <SeloMedalha id={m.id} conquistada={m.conquistada} nova={nova} />
         <span
-          className="relative -mt-3 font-sans text-xs font-semibold px-3 py-1 rounded-full bg-surface border-[3px] whitespace-nowrap"
+          className="mt-2.5 font-sans text-xs font-semibold px-3 py-1 rounded-full bg-surface border-[3px] whitespace-nowrap"
           style={{ borderColor: m.conquistada ? cor : "var(--border)", color: m.conquistada ? "var(--foreground)" : "var(--muted)" }}
         >
           {etiqueta}

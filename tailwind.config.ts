@@ -26,7 +26,7 @@ const config: Config = {
           card: "#003D52",
           border: "#1A6880",
         },
-        background: "#F0F0F0",
+        background: "#ECF3F3",
         foreground: "#00475E",
         surface: "#FFFFFF",
         muted: "#54595F",
