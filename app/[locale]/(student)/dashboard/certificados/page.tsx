@@ -6,6 +6,10 @@ import { Award, ClipboardList, Download, ShieldCheck } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { calcularEstatisticas } from "@/lib/gamification";
 import { ProgressoPanel } from "../ProgressoPanel";
+import { saldoDePontos } from "@/lib/pontos";
+import { rankingsDoAluno, semanaAtual } from "@/lib/ranking";
+import { SaldoPontos } from "./SaldoPontos";
+import { RankingSemanal } from "./RankingSemanal";
 
 export default async function CertificadosPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -56,7 +60,15 @@ export default async function CertificadosPage({ params }: { params: Promise<{ l
 
   // Nova área do aluno: esta página vira "Conquistas", com pontos, sequência
   // de estudos e medalhas acima dos certificados.
-  const stats = await calcularEstatisticas(session.user.id);
+  const [stats, saldo, rankings, eu] = await Promise.all([
+    calcularEstatisticas(session.user.id),
+    saldoDePontos(session.user.id),
+    rankingsDoAluno(session.user.id),
+    prisma.user.findUnique({ where: { id: session.user.id }, select: { rankingAtivo: true, rankingApelido: true } }),
+  ]);
+  // Último dia da semana do ranking (domingo), no idioma da página.
+  const domingo = new Date(+semanaAtual().fim - 12 * 60 * 60 * 1000);
+  const fimSemana = new Intl.DateTimeFormat(dl, { weekday: "long", day: "numeric", month: "long", timeZone: "America/Sao_Paulo" }).format(domingo);
 
   return (
     <div className="-mx-6 -mt-6 lg:-mx-8 lg:-mt-8 min-h-screen bg-background">
@@ -89,6 +101,15 @@ export default async function CertificadosPage({ params }: { params: Promise<{ l
             <ProgressoPanel stats={stats} />
           </div>
         )}
+
+        {(saldo.saldo > 0 || stats.xp > 0) && <SaldoPontos saldo={saldo} />}
+
+        <RankingSemanal
+          rankings={rankings}
+          participa={!!eu?.rankingAtivo}
+          apelido={eu?.rankingApelido ?? null}
+          fimSemana={fimSemana}
+        />
 
         <section aria-labelledby="certificados" className="flex flex-col gap-3">
           <div>

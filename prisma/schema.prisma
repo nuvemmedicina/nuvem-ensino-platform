@@ -130,6 +130,9 @@ model User {
   respiratoryGameProgress RespiratoryGameProgress?
   respiratoryGameAnswers  RespiratoryGameAnswer[]
   medalhasResgatadas      MedalhaResgatada[]
+  /// Ranking semanal: só aparece quem ativou, e com o apelido escolhido.
+  rankingAtivo            Boolean   @default(false)
+  rankingApelido          String?
 }
 
 model Account {
@@ -504,6 +507,8 @@ model Payment {
   mpOrderId      String?
   asaasPaymentId String?
   couponId       String?
+  /// Pontos de Conquistas gastos nesta compra (50 pontos = 1%). Ver lib/pontos.ts.
+  pontosUsados   Int?
   receiptUrl     String?
   // Nota fiscal de serviço emitida pelo Asaas (lib/nfse.ts). nfseId é o id
   // da nota no Asaas (inv_...); o status acompanha os webhooks INVOICE_*.

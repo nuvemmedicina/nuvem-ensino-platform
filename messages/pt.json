@@ -228,7 +228,17 @@
     },
     "abroadNote": "Compra do exterior: não pedimos CPF nem endereço aqui. Na próxima tela, o pagamento seguro da Stripe pede o cartão e o endereço de cobrança. O valor é cobrado em reais (R$) e o seu banco converte para a sua moeda.",
     "abroadHint": "Mora fora do Brasil? Pague como compra do exterior, sem CPF.",
-    "payAbroad": "Continuar para o pagamento"
+    "payAbroad": "Continuar para o pagamento",
+    "pontos": {
+      "title": "Pontos de Conquistas",
+      "saldo": "Você tem {saldo} pontos, que valem até {pct}% de desconto.",
+      "usar": "Usar meus pontos nesta compra",
+      "quanto": "Quanto de desconto usar",
+      "escolha": "{pct}% de desconto usando {pontos} pontos. Sobram {resta}.",
+      "comCupom": "Os pontos não somam com cupom. Você já está usando um cupom nesta compra.",
+      "semCupom": "Você está usando pontos. Para usar um cupom, desmarque os pontos.",
+      "discount": "Desconto (pontos, {pct}%)"
+    }
   },
   "auth": {
     "login": {
@@ -1239,6 +1249,36 @@
         "enviar": "Enviar",
         "abrir": "Abrir Nuvete",
         "erro": "⚠️ Erro ao conectar. Tente novamente."
+      },
+      "pontos": {
+        "titulo": "Seus pontos viram desconto",
+        "regra": "A cada {pontos} pontos, 1% de desconto na compra de outro curso, até {teto}%.",
+        "saldo": "{saldo} pontos",
+        "proximo": "Faltam {faltam} pontos para {pct}% de desconto.",
+        "noTeto": "Você chegou ao desconto máximo de {teto}%.",
+        "vencendo": "{pontos} pontos vencem nos próximos 30 dias. Use antes que expirem.",
+        "detalhes": "Os pontos valem por 12 meses. Na compra, você escolhe quanto usar, e o desconto não soma com cupom. Flashcards contam até 50 pontos por dia. Nível e medalhas não mudam quando você usa pontos.",
+        "verCursos": "Ver cursos"
+      },
+      "ranking": {
+        "titulo": "Ranking da semana",
+        "subtitulo": "Pontos de estudo desta semana na sua turma. O placar recomeça depois de {dia}.",
+        "convite": "Quer aparecer no ranking? Escolha um apelido. Seu nome verdadeiro não aparece para os colegas.",
+        "apelido": "Apelido",
+        "apelidoPlaceholder": "Ex.: Dra. Gastro",
+        "entrar": "Participar",
+        "salvar": "Salvar",
+        "cancelar": "Cancelar",
+        "participando": "Você participa como “{apelido}”",
+        "trocarApelido": "Trocar apelido",
+        "sair": "Sair do ranking",
+        "privacidade": "Só entram pontos de estudo: aulas, provas aprovadas, flashcards e certificados. Notas nunca aparecem. Você pode sair quando quiser.",
+        "erroApelido": "Use de 2 a 20 letras, números, espaço, ponto ou hífen.",
+        "erro": "Não foi possível salvar. Tente de novo.",
+        "vazio": "Ninguém pontuou nesta semana ainda. Que tal ser o primeiro?",
+        "voce": "você",
+        "pts": "{pontos} pts",
+        "regras": "Mostramos os 10 primeiros de cada turma. Empates dividem a mesma posição."
       }
     },
     "listaCursos": {

@@ -18,13 +18,24 @@ import { createPasswordResetToken } from "@/lib/tokens";
 import { sendSetPasswordEmail } from "@/lib/email";
 import { sendAfterResponse } from "@/lib/emailBackground";
 import { APP_URL } from "@/lib/appUrl";
+import { saldoDePontos, PONTOS_POR_PCT, TETO_PCT } from "@/lib/pontos";
 
 export async function POST(req: Request) {
   const session = await auth();
   const {
     courseSlug, method, couponCode, installments, whatsapp, cpf, name, email,
     gaClientId, gaSessionId, gclid, fbp, fbc, utmSource, utmMedium, utmCampaign, endereco, modalidade: modalidadeBruta,
+    usarPontosPct,
   } = await req.json();
+
+  // Desconto pago com pontos de Conquistas (lib/pontos.ts): em % inteiros, até o teto.
+  const pontosPctPedido = Number.isInteger(usarPontosPct) ? Math.max(0, Math.min(TETO_PCT, usarPontosPct as number)) : 0;
+  if (pontosPctPedido > 0 && couponCode) {
+    return NextResponse.json({ error: "Use o cupom ou os pontos de Conquistas, não os dois juntos." }, { status: 400 });
+  }
+  if (pontosPctPedido > 0 && !session) {
+    return NextResponse.json({ error: "Entre na sua conta para usar os pontos." }, { status: 401 });
+  }
 
   // Cursos que perguntam presencial ou online (lib/modalidades.ts).
   const cfgModalidade = typeof courseSlug === "string" ? configModalidade(courseSlug) : null;
@@ -200,6 +211,21 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: e.message }, { status: e.status ?? 500 });
   }
 
+  // Pontos: o saldo é conferido aqui, na hora da cobrança. Nunca cobrar mais do
+  // que a tela mostrou: se o saldo não cobre mais o desconto escolhido, avisa.
+  let pontosUsados = 0;
+  if (pontosPctPedido > 0) {
+    const { pctDisponivel } = await saldoDePontos(userId, { ignorarMatricula: enrollment.id });
+    if (pctDisponivel < pontosPctPedido) {
+      return NextResponse.json(
+        { error: `Seu saldo de pontos agora cobre até ${pctDisponivel}% de desconto. Atualize a página e tente de novo.` },
+        { status: 409 },
+      );
+    }
+    pontosUsados = pontosPctPedido * PONTOS_POR_PCT;
+    finalPrice = Math.round(dbCourse.price * (1 - pontosPctPedido / 100) * 100) / 100;
+  }
+
   // Destino pós-pagamento: aluno logado vai direto pro curso; convidado precisa
   // antes criar a senha de acesso (e-mail disparado logo abaixo).
   const successUrl = session
@@ -239,6 +265,7 @@ export async function POST(req: Request) {
           status:       "PAID",
           amount:       0,
           couponId:     appliedCoupon?.id ?? null,
+          pontosUsados: pontosUsados || null,
         },
       }),
       ...(appliedCoupon ? [prisma.coupon.update({ where: { id: appliedCoupon.id }, data: { usesCount: { increment: 1 } } })] : []),
@@ -288,6 +315,7 @@ export async function POST(req: Request) {
         amount:        finalPrice,
         stripeIntentId: checkoutSession.payment_intent as string | undefined,
         couponId:      appliedCoupon?.id ?? null,
+        pontosUsados:  pontosUsados || null,
       },
     });
 
@@ -353,6 +381,7 @@ export async function POST(req: Request) {
           amount:        finalPrice,
           asaasPaymentId: payment.id,
           couponId:      appliedCoupon?.id ?? null,
+          pontosUsados:  pontosUsados || null,
           gaClientId:    typeof gaClientId === "string" ? gaClientId : null,
           gaSessionId:   typeof gaSessionId === "string" && /^\d{1,20}$/.test(gaSessionId) ? gaSessionId : null,
           gclid:         typeof gclid === "string" && gclid.length <= 300 ? gclid : null,
