@@ -38,6 +38,7 @@ export default async function AdminPagamentosPage() {
     nfseStatus: p.nfseStatus,
     nfseNumber: p.nfseNumber,
     nfsePdfUrl: p.nfsePdfUrl,
+    nfseMotivo: p.nfseMotivo,
     cupom: p.couponId ? (codigoCupom.get(p.couponId) ?? null) : null,
     pontosUsados: p.pontosUsados ?? 0,
     divergent:

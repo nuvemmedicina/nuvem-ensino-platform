@@ -88,12 +88,12 @@ export async function emitirNotaDoPagamento(
 
     await prisma.payment.update({
       where: { id: pagamento.id },
-      data: { nfseId: nota.id, nfseStatus: nota.status },
+      data: { nfseId: nota.id, nfseStatus: nota.status, nfseMotivo: null },
     });
   } catch (err) {
     const motivo = err instanceof Error ? err.message : String(err);
     console.error("[nfse] falha ao pedir a nota:", motivo);
-    await prisma.payment.update({ where: { id: pagamento.id }, data: { nfseStatus: "ERROR" } }).catch(() => {});
+    await prisma.payment.update({ where: { id: pagamento.id }, data: { nfseStatus: "ERROR", nfseMotivo: motivo.slice(0, 1000) } }).catch(() => {});
     await sendAlertaNotaFiscal({ aluno, curso, paymentId: pagamento.id, motivo });
   }
 }
@@ -120,6 +120,11 @@ export async function atualizarNotaPeloWebhook(event: string, invoice: InvoiceDo
       nfseStatus: invoice.status ?? event.replace("INVOICE_", ""),
       ...(invoice.number ? { nfseNumber: String(invoice.number) } : {}),
       ...(invoice.pdfUrl ? { nfsePdfUrl: invoice.pdfUrl } : {}),
+      // Guarda o motivo do erro para aparecer no painel; limpa quando a nota sai.
+      nfseMotivo:
+        event === "INVOICE_ERROR" || event === "INVOICE_CANCELLATION_DENIED"
+          ? (invoice.statusDescription ?? "O Asaas não informou o motivo.").slice(0, 1000)
+          : null,
     },
   });
 
