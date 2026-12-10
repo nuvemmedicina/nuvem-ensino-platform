@@ -126,20 +126,25 @@ export default async function RelatoriosPage({ params, searchParams }: Props) {
         </Suspense>
       </div>
 
-      {/* KPIs */}
-      <div className="grid grid-cols-3 gap-4 mb-6">
-        <div className="bg-surface border border-border rounded-2xl px-5 py-4">
-          <p className="font-sans text-xs text-muted uppercase tracking-wider mb-1">Inscritos</p>
-          <p className="font-serif text-2xl font-medium text-foreground">{totalInscritos}</p>
-        </div>
-        <div className="bg-surface border border-border rounded-2xl px-5 py-4">
-          <p className="font-sans text-xs text-muted uppercase tracking-wider mb-1">Receita confirmada</p>
-          <p className="font-serif text-2xl font-medium text-foreground">{fmtBRL.format(totalPago)}</p>
-        </div>
-        <div className="bg-surface border border-border rounded-2xl px-5 py-4">
-          <p className="font-sans text-xs text-muted uppercase tracking-wider mb-1">Receita total (com pendentes)</p>
-          <p className="font-serif text-2xl font-medium text-foreground">{fmtBRL.format(totalReceita)}</p>
-        </div>
+      {/* KPIs: um embaixo do outro no celular, para os valores não serem cortados */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-6">
+        {[
+          { rotulo: "Inscritos", valor: String(totalInscritos), destaque: false },
+          { rotulo: "Receita confirmada", valor: fmtBRL.format(totalPago), destaque: true },
+          { rotulo: "Receita total (com pendentes)", valor: fmtBRL.format(totalReceita), destaque: false },
+        ].map((k) => (
+          <div
+            key={k.rotulo}
+            className={`rounded-2xl px-5 py-4 flex items-baseline justify-between gap-3 sm:block border ${
+              k.destaque ? "bg-emerald-50 border-emerald-200" : "bg-surface border-border"
+            }`}
+          >
+            <p className="font-sans text-xs text-muted uppercase tracking-wider sm:mb-1">{k.rotulo}</p>
+            <p className={`font-sans text-xl sm:text-2xl font-semibold tabular-nums whitespace-nowrap ${k.destaque ? "text-emerald-700" : "text-foreground"}`}>
+              {k.valor}
+            </p>
+          </div>
+        ))}
       </div>
 
       {/* Tabela */}
@@ -148,7 +153,62 @@ export default async function RelatoriosPage({ params, searchParams }: Props) {
           <p className="font-sans text-sm text-muted">{t("none")}</p>
         </div>
       ) : (
-        <div className="bg-surface border border-border rounded-2xl overflow-hidden">
+        <>
+        {/* Celular: um cartão por inscrição, sem rolagem para os lados */}
+        <ul className="md:hidden flex flex-col gap-3">
+          {enrollments.map((enr) => {
+            const pay = enr.payments[0];
+            const method = pay?.method ?? "FREE";
+            const payStatus = pay?.status ?? "PENDING";
+            const couponCode = pay?.couponId ? (couponCodeById.get(pay.couponId) ?? null) : null;
+            return (
+              <li key={enr.id} className="bg-surface border border-border rounded-2xl p-4 flex flex-col gap-2">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="font-sans text-sm font-semibold text-foreground leading-tight">{enr.user.name ?? "—"}</p>
+                    <p className="font-sans text-xs text-muted truncate">{enr.user.email}</p>
+                    {enr.user.phone && (
+                      <a
+                        href={`https://wa.me/${toWhatsApp(enr.user.phone)}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-sans text-xs text-primary hover:underline"
+                      >
+                        {formatPhone(enr.user.phone)}
+                      </a>
+                    )}
+                  </div>
+                  <p className="font-sans text-base font-semibold text-foreground tabular-nums whitespace-nowrap">
+                    {fmtBRL.format(pay ? toNum(pay.amount) : 0)}
+                  </p>
+                </div>
+                <p className="font-sans text-xs text-muted line-clamp-2">{enr.course.title}</p>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="font-sans text-xs text-muted mr-1">{fmtDate.format(new Date(enr.enrolledAt))}</span>
+                  <span className={`font-sans text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full border ${payStatusColor[payStatus] ?? payStatusColor.PENDING}`}>
+                    {payStatusLabel[payStatus] ?? payStatus}
+                  </span>
+                  <span className={`font-sans text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full border ${methodColor[method] ?? methodColor.FREE}`}>
+                    {methodLabel[method] ?? method}
+                  </span>
+                  {couponCode && (
+                    <span className="font-sans text-[10px] font-semibold tracking-wider px-2 py-0.5 rounded-full border border-border text-foreground">
+                      {couponCode}
+                    </span>
+                  )}
+                </div>
+              </li>
+            );
+          })}
+          <li className="flex items-center justify-between px-1 pt-1 font-sans text-sm">
+            <span className="text-muted font-semibold">
+              {totalInscritos === 1 ? t("totalOne", { count: 1 }) : t("totalPlural", { count: totalInscritos })}
+            </span>
+            <span className="font-bold text-foreground tabular-nums">{fmtBRL.format(totalPago)}</span>
+          </li>
+        </ul>
+
+        <div className="hidden md:block bg-surface border border-border rounded-2xl overflow-hidden">
           {enrollments.length === 1000 && (
             <div className="px-5 py-2.5 bg-amber-500/10 border-b border-amber-500/20">
               <p className="font-sans text-xs text-amber-600">{t("limit1000")}</p>
@@ -222,7 +282,7 @@ export default async function RelatoriosPage({ params, searchParams }: Props) {
                       {/* Cupom */}
                       <td className="px-5 py-3.5 hidden sm:table-cell">
                         {couponCode ? (
-                          <span className="font-sans text-xs font-mono text-foreground">{couponCode}</span>
+                          <span className="font-sans text-xs font-semibold text-foreground">{couponCode}</span>
                         ) : (
                           <span className="font-sans text-xs text-muted">—</span>
                         )}
@@ -259,6 +319,7 @@ export default async function RelatoriosPage({ params, searchParams }: Props) {
             </table>
           </div>
         </div>
+        </>
       )}
     </div>
   );
