@@ -1141,15 +1141,43 @@
         "titulo": "Tu progreso",
         "conquistasContagem": "{feitas} de {total} logros",
         "pontos": "Puntos",
+        "pontosValor": "{pontos} puntos",
+        "nivel": "Nivel {n}",
+        "nivelCurto": "Nivel",
+        "niveis": {
+          "1": "Primeros pasos",
+          "2": "En ritmo",
+          "3": "Enfoque",
+          "4": "Profundización",
+          "5": "Excelencia",
+          "6": "Referencia"
+        },
+        "faltamPontos": "Faltan {pontos} puntos para {nome}",
+        "nivelMaximo": "Llegaste al nivel más alto.",
+        "comoGanhei": "Cómo gané estos puntos",
         "ofensiva": "Racha",
-        "dias": "{count, plural, one {día} other {días}}",
-        "diasValor": "{count, plural, one {# día} other {# días}}",
+        "dias": "{count, plural, =1 {día} other {días}}",
+        "diasValor": "{count, plural, =1 {# día} other {# días}}",
+        "semana": "Últimos 7 días",
+        "hoje": "Hoy",
+        "diaComEstudo": "estudió",
+        "diaSemEstudo": "sin estudio",
+        "estudouHoje": "Ya estudiaste hoy. Vuelve mañana para aumentar la racha.",
         "manter": "Estudia hoy para mantener la racha.",
-        "interrompida": "Tu racha se interrumpió: vuelve a empezar hoy.",
+        "interrompida": "Tu racha se interrumpió. Vuelve a empezar hoy.",
         "comecar": "Completa una clase para empezar.",
         "melhorSequencia": "Mejor racha",
-        "diasEstudados": "Días de estudio",
+        "diasEstudados": "Días estudiados",
         "conquistas": "Logros",
+        "verConquistas": "Ver logros",
+        "nova": "Nuevo",
+        "resgatar": "Reclamar",
+        "resgatarTodas": "Reclamar todos",
+        "novasContagem": "{count, plural, =1 {# nuevo} other {# nuevos}}",
+        "novasAviso": "{count, plural, =1 {Tienes un logro nuevo para reclamar} other {Tienes # logros nuevos para reclamar}}",
+        "degrau": "Nivel {n} de {total}",
+        "completa": "Todos los niveles",
+        "rumoA": "{valor} / {meta}",
         "itens": {
           "aulas": "Clases completadas",
           "sessoesFlashcards": "Sesiones de flashcards",
@@ -1161,31 +1189,37 @@
           "treino": "Preguntas dominadas en la práctica"
         },
         "medalhas": {
-          "primeira-prova": {
-            "nome": "Primer logro",
-            "descricao": "Aprobaste un examen de módulo"
+          "ofensiva": {
+            "nome": "Racha",
+            "meta": "{count, plural, =1 {# día seguido} other {# días seguidos}}"
+          },
+          "assiduidade": {
+            "nome": "Asiduidad",
+            "meta": "{count, plural, =1 {# día de estudio} other {# días de estudio}}"
+          },
+          "aulas": {
+            "nome": "Clases",
+            "meta": "{count, plural, =1 {# clase completada} other {# clases completadas}}"
+          },
+          "provas": {
+            "nome": "Aprobaciones",
+            "meta": "{count, plural, =1 {# examen aprobado} other {# exámenes aprobados}}"
+          },
+          "flashcards": {
+            "nome": "Memoria afilada",
+            "meta": "{count, plural, =1 {# tarjeta repasada} other {# tarjetas repasadas}}"
+          },
+          "certificados": {
+            "nome": "Certificados",
+            "meta": "{count, plural, =1 {# certificado} other {# certificados}}"
           },
           "de-primeira": {
             "nome": "A la primera",
-            "descricao": "Aprobaste sin necesitar un segundo intento"
+            "descricao": "Aprobado en un examen en el primer intento"
           },
           "sem-erro": {
-            "nome": "Respuestas perfectas",
+            "nome": "Sin errores",
             "descricao": "Un examen completo sin ningún error"
-          },
-          "constante": {
-            "nome": "Constancia",
-            "descricao": "7 días seguidos estudiando",
-            "detalhe": "mejor racha: {count, plural, one {# día} other {# días}}"
-          },
-          "curso-completo": {
-            "nome": "Curso completo",
-            "descricao": "Aprobaste los cuatro exámenes del curso",
-            "detalhe": "{feitas} de 4"
-          },
-          "certificado": {
-            "nome": "Certificado en mano",
-            "descricao": "Completaste un curso y emitiste el certificado"
           }
         }
       },

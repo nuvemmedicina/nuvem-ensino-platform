@@ -1141,15 +1141,43 @@
         "titulo": "Seu progresso",
         "conquistasContagem": "{feitas} de {total} conquistas",
         "pontos": "Pontos",
+        "pontosValor": "{pontos} pontos",
+        "nivel": "Nível {n}",
+        "nivelCurto": "Nível",
+        "niveis": {
+          "1": "Primeiros passos",
+          "2": "Em ritmo",
+          "3": "Foco",
+          "4": "Aprofundamento",
+          "5": "Excelência",
+          "6": "Referência"
+        },
+        "faltamPontos": "Faltam {pontos} pontos para {nome}",
+        "nivelMaximo": "Você chegou ao nível mais alto.",
+        "comoGanhei": "Como ganhei esses pontos",
         "ofensiva": "Ofensiva",
         "dias": "{count, plural, =1 {dia} other {dias}}",
         "diasValor": "{count, plural, =1 {# dia} other {# dias}}",
+        "semana": "Últimos 7 dias",
+        "hoje": "Hoje",
+        "diaComEstudo": "estudou",
+        "diaSemEstudo": "sem estudo",
+        "estudouHoje": "Você já estudou hoje. Volte amanhã para aumentar a sequência.",
         "manter": "Estude hoje para manter a sequência.",
-        "interrompida": "Sua sequência foi interrompida — recomece hoje.",
+        "interrompida": "Sua sequência foi interrompida. Recomece hoje.",
         "comecar": "Conclua uma aula para começar.",
         "melhorSequencia": "Melhor sequência",
         "diasEstudados": "Dias estudados",
         "conquistas": "Conquistas",
+        "verConquistas": "Ver conquistas",
+        "nova": "Nova",
+        "resgatar": "Resgatar",
+        "resgatarTodas": "Resgatar todas",
+        "novasContagem": "{count, plural, =1 {# nova} other {# novas}}",
+        "novasAviso": "{count, plural, =1 {Você tem uma conquista nova para resgatar} other {Você tem # conquistas novas para resgatar}}",
+        "degrau": "Nível {n} de {total}",
+        "completa": "Todos os níveis",
+        "rumoA": "{valor} / {meta}",
         "itens": {
           "aulas": "Aulas concluídas",
           "sessoesFlashcards": "Sessões de flashcards",
@@ -1161,31 +1189,37 @@
           "treino": "Questões dominadas no treino"
         },
         "medalhas": {
-          "primeira-prova": {
-            "nome": "Primeira conquista",
-            "descricao": "Aprovado em uma prova de módulo"
+          "ofensiva": {
+            "nome": "Sequência",
+            "meta": "{count, plural, =1 {# dia seguido} other {# dias seguidos}}"
+          },
+          "assiduidade": {
+            "nome": "Assiduidade",
+            "meta": "{count, plural, =1 {# dia de estudo} other {# dias de estudo}}"
+          },
+          "aulas": {
+            "nome": "Aulas",
+            "meta": "{count, plural, =1 {# aula concluída} other {# aulas concluídas}}"
+          },
+          "provas": {
+            "nome": "Aprovações",
+            "meta": "{count, plural, =1 {# prova aprovada} other {# provas aprovadas}}"
+          },
+          "flashcards": {
+            "nome": "Memória afiada",
+            "meta": "{count, plural, =1 {# card revisado} other {# cards revisados}}"
+          },
+          "certificados": {
+            "nome": "Certificados",
+            "meta": "{count, plural, =1 {# certificado} other {# certificados}}"
           },
           "de-primeira": {
             "nome": "De primeira",
-            "descricao": "Aprovado sem precisar de segunda tentativa"
+            "descricao": "Aprovado numa prova já na primeira tentativa"
           },
           "sem-erro": {
             "nome": "Gabarito limpo",
             "descricao": "Uma prova inteira sem nenhum erro"
-          },
-          "constante": {
-            "nome": "Constância",
-            "descricao": "7 dias seguidos estudando",
-            "detalhe": "melhor sequência: {count, plural, =1 {# dia} other {# dias}}"
-          },
-          "curso-completo": {
-            "nome": "Curso completo",
-            "descricao": "Aprovado nas quatro provas do curso",
-            "detalhe": "{feitas} de 4"
-          },
-          "certificado": {
-            "nome": "Certificado em mãos",
-            "descricao": "Concluiu um curso e emitiu o certificado"
           }
         }
       },

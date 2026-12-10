@@ -91,6 +91,16 @@ body {
 .animate-dot    { animation: dot-pulse 2s ease-in-out infinite; }
 .animate-spin-slow { animation: spin-slow 12s linear infinite; }
 
+/* Medalha conquistada e ainda não aberta: brilho suave em volta */
+@keyframes medalha-brilho {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245,158,11,0.45); }
+  50%      { box-shadow: 0 0 0 8px rgba(245,158,11,0); }
+}
+.animate-medalha { animation: medalha-brilho 2.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .animate-medalha { animation: none; }
+}
+
 .glow-accent {
   box-shadow: 0 0 24px rgba(203,228,230,0.25);
 }
