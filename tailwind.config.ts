@@ -35,6 +35,7 @@ const config: Config = {
       fontFamily: {
         sans: ["var(--font-poppins)", "system-ui", "sans-serif"],
         serif: ["var(--font-poppins)", "system-ui", "sans-serif"],
+        mono: ["var(--font-poppins)", "system-ui", "sans-serif"],
       },
     },
   },
