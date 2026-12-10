@@ -166,7 +166,7 @@ export default async function RelatoriosPage({ params, searchParams }: Props) {
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
                     <p className="font-sans text-sm font-semibold text-foreground leading-tight">{enr.user.name ?? "—"}</p>
-                    <p className="font-sans text-xs text-muted truncate">{enr.user.email}</p>
+                    <p className="font-sans text-xs text-muted break-all">{enr.user.email}</p>
                     {enr.user.phone && (
                       <a
                         href={`https://wa.me/${toWhatsApp(enr.user.phone)}`}

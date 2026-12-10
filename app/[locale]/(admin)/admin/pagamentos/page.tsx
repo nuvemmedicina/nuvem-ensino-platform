@@ -15,6 +15,13 @@ export default async function AdminPagamentosPage() {
     },
   });
 
+  // Código do cupom de cada pagamento (Payment.couponId não tem relação no schema).
+  const couponIds = [...new Set(payments.map((p) => p.couponId).filter((id): id is string => !!id))];
+  const cupons = couponIds.length
+    ? await prisma.coupon.findMany({ where: { id: { in: couponIds } }, select: { id: true, code: true } })
+    : [];
+  const codigoCupom = new Map(cupons.map((c) => [c.id, c.code]));
+
   const rows = payments.map((p) => ({
     id: p.id,
     asaasId: p.asaasPaymentId ?? null,
@@ -31,6 +38,8 @@ export default async function AdminPagamentosPage() {
     nfseStatus: p.nfseStatus,
     nfseNumber: p.nfseNumber,
     nfsePdfUrl: p.nfsePdfUrl,
+    cupom: p.couponId ? (codigoCupom.get(p.couponId) ?? null) : null,
+    pontosUsados: p.pontosUsados ?? 0,
     divergent:
       p.status === "PAID" &&
       p.enrollment.status !== "ACTIVE" &&
