@@ -1,20 +1,8 @@
-import {
-  Award,
-  CalendarCheck,
-  Check,
-  ClipboardCheck,
-  Flame,
-  Layers,
-  Lock,
-  PlayCircle,
-  Sparkles,
-  Star,
-  Target,
-  type LucideIcon,
-} from "lucide-react";
-import type { DiaSemana, EstatisticasAluno, Medalha, MedalhaId } from "@/lib/gamification";
+import { Award, Check, Flame, Star } from "lucide-react";
+import type { DiaSemana, EstatisticasAluno, Medalha } from "@/lib/gamification";
 import { useLocale, useTranslations } from "next-intl";
 import { BotaoResgatar } from "./BotaoResgatar";
+import { SeloMedalha, SeloNivel, corDaMedalha } from "./SelosGamificacao";
 
 /**
  * Bloco de progresso do aluno, no espírito do Google Skills e do Duolingo:
@@ -25,33 +13,6 @@ import { BotaoResgatar } from "./BotaoResgatar";
  * Só aparece quando já existe alguma atividade: antes disso seria uma tela
  * cheia de zeros, que desmotiva em vez de motivar.
  */
-
-const ICONES: Record<MedalhaId, LucideIcon> = {
-  ofensiva: Flame,
-  assiduidade: CalendarCheck,
-  aulas: PlayCircle,
-  provas: ClipboardCheck,
-  flashcards: Layers,
-  certificados: Award,
-  "de-primeira": Target,
-  "sem-erro": Sparkles,
-};
-
-/** Cor do selo conforme o degrau: bronze, prata, ouro, platina. */
-const CORES_DEGRAU = [
-  "bg-border/40 text-muted", // bloqueada
-  "bg-[#f4e4d4] text-[#8a5a2b]",
-  "bg-slate-200 text-slate-600",
-  "bg-amber-100 text-amber-700",
-  "bg-sky-100 text-sky-700",
-];
-
-function corDoSelo(m: Medalha) {
-  if (!m.conquistada) return CORES_DEGRAU[0];
-  // Medalha de degrau único já nasce dourada
-  if (m.degraus.length === 1) return CORES_DEGRAU[3];
-  return CORES_DEGRAU[Math.min(m.nivel, 4)];
-}
 
 function useNum() {
   const locale = useLocale();
@@ -136,30 +97,42 @@ export function BarraNivel({ stats }: { stats: EstatisticasAluno }) {
 function CartaoMedalha({ m }: { m: Medalha }) {
   const t = useTranslations("novaArea.componentes.progresso");
   const num = useNum();
-  const Icone = m.conquistada ? ICONES[m.id] : Lock;
   const nova = m.aResgatar.length > 0;
   const unico = m.degraus.length === 1;
+  const cor = corDaMedalha(m.id);
   const meta = m.proximaMeta ?? m.degraus[m.degraus.length - 1];
   const pct = m.proximaMeta === null ? 100 : Math.round((Math.min(m.valor, meta) / meta) * 100);
 
+  // Etiqueta embaixo do selo, como o "10 dias" do Google
+  const etiqueta = !m.conquistada
+    ? t("bloqueada")
+    : unico
+      ? t("conquistada")
+      : m.proximaMeta === null
+        ? t("completa")
+        : t("degrau", { n: m.nivel, total: m.degraus.length });
+
   return (
     <li
-      className={`relative bg-surface border rounded-2xl p-4 flex flex-col items-center text-center gap-2 ${
-        nova ? "border-amber-400" : "border-border"
+      className={`relative bg-surface border rounded-3xl px-4 pt-6 pb-5 flex flex-col items-center text-center gap-3 ${
+        nova ? "border-amber-400 shadow-[0_0_0_3px_rgba(245,158,11,0.15)]" : "border-border"
       }`}
     >
       {nova && (
-        <span className="absolute top-2.5 right-2.5 font-sans text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500 text-white">
+        <span className="absolute top-3 right-3 font-sans text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500 text-white">
           {t("nova")}
         </span>
       )}
-      <span
-        className={`w-16 h-16 rounded-full flex items-center justify-center mt-1 ${corDoSelo(m)} ${
-          nova ? "animate-medalha" : ""
-        }`}
-      >
-        <Icone className="w-7 h-7" aria-hidden="true" />
-      </span>
+      <div className="flex flex-col items-center">
+        <SeloMedalha id={m.id} conquistada={m.conquistada} nova={nova} />
+        <span
+          className="relative -mt-3 font-sans text-xs font-semibold px-3 py-1 rounded-full bg-surface border-[3px] whitespace-nowrap"
+          style={{ borderColor: m.conquistada ? cor : "var(--border)", color: m.conquistada ? "var(--foreground)" : "var(--muted)" }}
+        >
+          {etiqueta}
+        </span>
+      </div>
+
       <p className={`font-sans text-sm font-semibold leading-tight ${m.conquistada ? "text-foreground" : "text-muted"}`}>
         {t(`medalhas.${m.id}.nome`)}
       </p>
@@ -167,31 +140,19 @@ function CartaoMedalha({ m }: { m: Medalha }) {
       {unico ? (
         <p className="font-sans text-xs text-muted leading-snug">{t(`medalhas.${m.id}.descricao`)}</p>
       ) : (
-        <>
-          <p className="font-sans text-[11px] font-semibold uppercase tracking-wider text-muted">
-            {m.proximaMeta === null ? t("completa") : t("degrau", { n: m.nivel, total: m.degraus.length })}
-          </p>
-          <div className="w-full flex flex-col gap-1">
-            <div className="h-1.5 rounded-full bg-border/50 overflow-hidden">
-              <div
-                className={`h-full rounded-full ${m.proximaMeta === null ? "bg-amber-500" : "bg-primary"}`}
-                style={{ width: `${pct}%` }}
-              />
-            </div>
-            <p className="font-sans text-xs text-muted tabular-nums">
-              {m.proximaMeta === null
-                ? t(`medalhas.${m.id}.meta`, { count: m.valor })
-                : t("rumoA", { valor: num(m.valor), meta: t(`medalhas.${m.id}.meta`, { count: meta }) })}
-            </p>
+        <div className="w-full flex flex-col gap-1.5">
+          <div className="h-2 rounded-full bg-border/40 overflow-hidden">
+            <div className="h-full rounded-full" style={{ width: `${Math.max(pct, 2)}%`, background: cor }} />
           </div>
-        </>
-      )}
-
-      {nova && (
-        <div className="mt-1">
-          <BotaoResgatar id={m.id} rotulo={t("resgatar")} />
+          <p className="font-sans text-xs text-muted tabular-nums">
+            {m.proximaMeta === null
+              ? t(`medalhas.${m.id}.meta`, { count: m.valor })
+              : t("rumoA", { valor: num(m.valor), meta: t(`medalhas.${m.id}.meta`, { count: meta }) })}
+          </p>
         </div>
       )}
+
+      {nova && <BotaoResgatar id={m.id} rotulo={t("resgatar")} />}
     </li>
   );
 }
@@ -222,12 +183,7 @@ export function ProgressoPanel({ stats }: { stats: EstatisticasAluno }) {
             <span className="font-sans text-[10px] font-bold uppercase tracking-wider text-muted">{t("pontos")}</span>
           </div>
           <div className="flex items-center gap-4">
-            <span className="w-16 h-16 rounded-2xl bg-primary text-white flex flex-col items-center justify-center shrink-0">
-              <span className="font-sans text-[10px] font-semibold uppercase tracking-wider opacity-80 leading-none">
-                {t("nivelCurto")}
-              </span>
-              <span className="font-sans text-3xl font-bold leading-none tabular-nums mt-0.5">{stats.nivel.numero}</span>
-            </span>
+            <SeloNivel numero={stats.nivel.numero} tamanho={84} />
             <div className="flex-1 min-w-0">
               <BarraNivel stats={stats} />
             </div>

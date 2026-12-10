@@ -1221,7 +1221,9 @@
             "nome": "Gabarito limpo",
             "descricao": "Uma prova inteira sem nenhum erro"
           }
-        }
+        },
+        "bloqueada": "Bloqueada",
+        "conquistada": "Conquistada"
       },
       "nuvete": {
         "subtitulo": "Assistente de estudos IA",

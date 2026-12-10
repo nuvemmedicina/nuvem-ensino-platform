@@ -31,8 +31,9 @@
   --color-canvas-light: var(--canvas-light);
   --color-canvas-card: var(--canvas-card);
   --color-canvas-border: var(--canvas-border);
-  --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-poppins), system-ui, sans-serif;
+  /* font-serif continua existindo nas classes, mas agora também é Poppins */
+  --font-serif: var(--font-poppins), system-ui, sans-serif;
 }
 
 body {
@@ -97,8 +98,16 @@ body {
   50%      { box-shadow: 0 0 0 8px rgba(245,158,11,0); }
 }
 .animate-medalha { animation: medalha-brilho 2.2s ease-in-out infinite; }
+/* Confetes em volta do selo: o anel gira devagar e cada peça pisca */
+@keyframes confete-orbita { to { transform: rotate(360deg); } }
+@keyframes confete-brilho {
+  0%, 100% { transform: scale(0.55); opacity: 0.55; }
+  50%      { transform: scale(1.15); opacity: 1; }
+}
+.animate-confete-orbita { animation: confete-orbita 14s linear infinite; }
+.animate-confete-brilho { animation: confete-brilho 1.8s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) {
-  .animate-medalha { animation: none; }
+  .animate-medalha, .animate-confete-orbita, .animate-confete-brilho { animation: none; }
 }
 
 .glow-accent {

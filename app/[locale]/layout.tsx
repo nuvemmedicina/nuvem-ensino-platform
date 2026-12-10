@@ -1,5 +1,5 @@
 ﻿import type { Metadata } from "next";
-import { Cormorant_Garamond, Inter } from "next/font/google";
+import { Poppins } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -15,15 +15,12 @@ import "../globals.css";
 import { APP_URL } from "@/lib/appUrl";
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
 
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
+// Fonte única da plataforma (pedido da Ana em 10/12/2026): Poppins em tudo,
+// títulos e textos. Substituiu a dupla Cormorant Garamond + Inter.
+const poppins = Poppins({
+  variable: "--font-poppins",
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
-});
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
@@ -131,7 +128,7 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
-      className={`${cormorant.variable} ${inter.variable} h-full antialiased`}
+      className={`${poppins.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">

@@ -1221,7 +1221,9 @@
             "nome": "Sin errores",
             "descricao": "Un examen completo sin ningún error"
           }
-        }
+        },
+        "bloqueada": "Bloqueado",
+        "conquistada": "Conseguido"
       },
       "nuvete": {
         "subtitulo": "Asistente de estudio con IA",

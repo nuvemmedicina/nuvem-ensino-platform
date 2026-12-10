@@ -1221,7 +1221,9 @@
             "nome": "Clean sheet",
             "descricao": "A whole exam without a single mistake"
           }
-        }
+        },
+        "bloqueada": "Locked",
+        "conquistada": "Earned"
       },
       "nuvete": {
         "subtitulo": "AI study assistant",

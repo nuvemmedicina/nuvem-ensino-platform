@@ -3,6 +3,7 @@ import { Flame, Gift } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { EstatisticasAluno } from "@/lib/gamification";
 import { BarraNivel, FaixaSemana } from "./ProgressoPanel";
+import { SeloNivel } from "./SelosGamificacao";
 
 /**
  * Resumo do progresso na tela inicial: nível, ofensiva com a semana e o aviso
@@ -24,7 +25,12 @@ export function ResumoProgresso({ stats }: { stats: EstatisticasAluno }) {
       </div>
 
       <div className="bg-surface border border-border rounded-2xl p-5 grid gap-6 md:grid-cols-[1fr_auto_1.2fr] items-center">
-        <BarraNivel stats={stats} />
+        <div className="flex items-center gap-4">
+          <SeloNivel numero={stats.nivel.numero} tamanho={56} />
+          <div className="flex-1 min-w-0">
+            <BarraNivel stats={stats} />
+          </div>
+        </div>
 
         <div className="hidden md:block w-px self-stretch bg-border/60" aria-hidden="true" />
 
