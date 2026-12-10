@@ -10,6 +10,15 @@ async function requireAdmin() {
   if (!session?.user?.id || role !== "ADMIN") throw new Error("Não autorizado");
 }
 
+/**
+ * "Expira em 08/11" = vale até o fim do dia 08/11 no horário de Brasília.
+ * Antes gravava meia-noite UTC, e o cupom parava às 21h do dia anterior.
+ */
+function fimDoDia(data: string | null): Date | null {
+  if (!data) return null;
+  return /^\d{4}-\d{2}-\d{2}$/.test(data) ? new Date(`${data}T23:59:59-03:00`) : new Date(data);
+}
+
 export async function createCoupon(data: {
   code: string;
   discountPct: number | null;
@@ -30,7 +39,7 @@ export async function createCoupon(data: {
       discountPct:  data.discountPct  ?? null,
       discountFlat: data.discountFlat ?? null,
       maxUses:      data.maxUses      ?? null,
-      expiresAt:    data.expiresAt ? new Date(data.expiresAt) : null,
+      expiresAt:    fimDoDia(data.expiresAt),
       courseId:     data.courseId || null,
       active: true,
     },
@@ -63,7 +72,7 @@ export async function updateCoupon(
       discountPct:  data.discountPct  ?? null,
       discountFlat: data.discountFlat ?? null,
       maxUses:      data.maxUses      ?? null,
-      expiresAt:    data.expiresAt ? new Date(data.expiresAt) : null,
+      expiresAt:    fimDoDia(data.expiresAt),
       courseId:     data.courseId || null,
       active:       data.active,
     },
