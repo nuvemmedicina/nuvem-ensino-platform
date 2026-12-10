@@ -4,6 +4,7 @@ import { refresh } from "next/cache";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { calcularEstatisticas, chavesConquistadas } from "@/lib/gamification";
+import { validarApelido } from "@/lib/ranking";
 
 /**
  * Marca como abertas ("resgatadas") as medalhas que o aluno conquistou.
@@ -25,4 +26,25 @@ export async function resgatarMedalhas(id?: string) {
     skipDuplicates: true,
   });
   refresh();
+}
+
+/**
+ * Entra ou sai do ranking semanal. Para entrar, o apelido é obrigatório: o
+ * nome verdadeiro nunca aparece para os colegas.
+ */
+export async function salvarRanking(ativo: boolean, apelidoBruto?: string): Promise<{ erro?: string }> {
+  const session = await auth();
+  if (!session?.user?.id) return { erro: "sessao" };
+
+  if (!ativo) {
+    await prisma.user.update({ where: { id: session.user.id }, data: { rankingAtivo: false } });
+    refresh();
+    return {};
+  }
+
+  const apelido = validarApelido(apelidoBruto);
+  if (!apelido) return { erro: "apelido" };
+  await prisma.user.update({ where: { id: session.user.id }, data: { rankingAtivo: true, rankingApelido: apelido } });
+  refresh();
+  return {};
 }

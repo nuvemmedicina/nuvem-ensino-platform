@@ -228,7 +228,17 @@
     },
     "abroadNote": "Purchase from abroad: no CPF or address is required here. On the next screen, Stripe's secure checkout asks for your card and billing address. The amount is charged in Brazilian reais (R$) and your bank converts it to your currency.",
     "abroadHint": "Living outside Brazil? Pay as a purchase from abroad, no CPF needed.",
-    "payAbroad": "Continue to payment"
+    "payAbroad": "Continue to payment",
+    "pontos": {
+      "title": "Achievement points",
+      "saldo": "You have {saldo} points, worth up to {pct}% off.",
+      "usar": "Use my points on this purchase",
+      "quanto": "How much discount to use",
+      "escolha": "{pct}% off using {pontos} points. {resta} left.",
+      "comCupom": "Points can't be combined with a coupon. You're already using a coupon on this purchase.",
+      "semCupom": "You're using points. To use a coupon, untick the points.",
+      "discount": "Discount (points, {pct}%)"
+    }
   },
   "auth": {
     "login": {
@@ -1239,6 +1249,36 @@
         "enviar": "Send",
         "abrir": "Open Nuvete",
         "erro": "⚠️ Connection error. Please try again."
+      },
+      "pontos": {
+        "titulo": "Your points become a discount",
+        "regra": "Every {pontos} points give 1% off another course, up to {teto}%.",
+        "saldo": "{saldo} points",
+        "proximo": "{faltam} more points for {pct}% off.",
+        "noTeto": "You have reached the maximum discount of {teto}%.",
+        "vencendo": "{pontos} points expire in the next 30 days. Use them before they do.",
+        "detalhes": "Points are valid for 12 months. At checkout you choose how many to use, and the discount can't be combined with a coupon. Flashcards count up to 50 points a day. Your level and medals don't change when you use points.",
+        "verCursos": "See courses"
+      },
+      "ranking": {
+        "titulo": "This week's ranking",
+        "subtitulo": "Study points earned this week in your class. The board resets after {dia}.",
+        "convite": "Want to appear in the ranking? Pick a nickname. Your real name is never shown to classmates.",
+        "apelido": "Nickname",
+        "apelidoPlaceholder": "E.g. Dr. Gastro",
+        "entrar": "Join",
+        "salvar": "Save",
+        "cancelar": "Cancel",
+        "participando": "You're taking part as “{apelido}”",
+        "trocarApelido": "Change nickname",
+        "sair": "Leave the ranking",
+        "privacidade": "Only study points count: lessons, passed exams, flashcards and certificates. Grades are never shown. You can leave at any time.",
+        "erroApelido": "Use 2 to 20 letters, numbers, spaces, dots or hyphens.",
+        "erro": "Couldn't save. Please try again.",
+        "vazio": "Nobody has scored this week yet. Be the first?",
+        "voce": "you",
+        "pts": "{pontos} pts",
+        "regras": "We show the top 10 of each class. Ties share the same position."
       }
     },
     "listaCursos": {

@@ -6,6 +6,7 @@ import { localizedCourse } from "@/lib/i18n-content";
 import { LIVE_DICI_SLUG } from "@/lib/live-dici-promo";
 import { configModalidade } from "@/lib/modalidades";
 import { presenciaisOcupadas } from "@/lib/modalidadesVagas";
+import { saldoDePontos, PONTOS_POR_PCT } from "@/lib/pontos";
 import CheckoutClient from "./CheckoutClient";
 
 type Props = {
@@ -71,6 +72,18 @@ export default async function CheckoutPage({ params, searchParams }: Props) {
       })
     : null;
 
+  // Saldo de pontos de Conquistas para desconto (lib/pontos.ts). A cobrança
+  // pendente deste mesmo curso será substituída, então não segura pontos.
+  let pontos = null;
+  if (session) {
+    const pendente = await prisma.enrollment.findUnique({
+      where: { userId_courseId: { userId: session.user.id, courseId: course.id } },
+      select: { id: true },
+    });
+    const s = await saldoDePontos(session.user.id, { ignorarMatricula: pendente?.id });
+    pontos = { saldo: s.saldo, pctDisponivel: s.pctDisponivel, pontosPorPct: PONTOS_POR_PCT };
+  }
+
   // Presencial ou online: quantas vagas presenciais ainda há (a matrícula da própria pessoa não conta).
   const cfgModalidade = configModalidade(slug);
   const modalidade = cfgModalidade
@@ -88,6 +101,7 @@ export default async function CheckoutPage({ params, searchParams }: Props) {
   return (
     <CheckoutClient
       modalidade={modalidade}
+      pontos={pontos}
       slug={slug}
       courseName={lc.title}
       price={Number(course.price)}

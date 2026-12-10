@@ -2,7 +2,7 @@
 
 import { useState, useTransition, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
-import { CreditCard, QrCode, FileText, Loader2, Shield, CheckCircle, Zap, Copy, Check, X, Clock, Globe } from "lucide-react";
+import { CreditCard, QrCode, FileText, Loader2, Shield, CheckCircle, Zap, Copy, Check, X, Clock, Globe, Trophy } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { getGaClientId, getGaSessionId } from "@/lib/gaClientId";
 import { getFbClientId } from "@/lib/fbClientId";
@@ -60,6 +60,8 @@ type Props = {
   initialCoupon?: string;
   /** Cursos que perguntam presencial ou online (lib/modalidades.ts). */
   modalidade?: { local: string; vagasPresenciais: number; presenciaisRestantes: number } | null;
+  /** Saldo de pontos de Conquistas (lib/pontos.ts); null para convidado. */
+  pontos?: { saldo: number; pctDisponivel: number; pontosPorPct: number } | null;
 };
 
 export default function CheckoutClient({
@@ -76,6 +78,7 @@ export default function CheckoutClient({
   isGuest = false,
   initialCoupon = "",
   modalidade = null,
+  pontos = null,
 }: Props) {
   const t = useTranslations("checkout");
   const router = useRouter();
@@ -106,6 +109,8 @@ export default function CheckoutClient({
   const [buscandoCep, setBuscandoCep] = useState(false);
   const [escolhaModalidade, setEscolhaModalidade] = useState<Modalidade | null>(null);
   const [modalidadeError, setModalidadeError] = useState("");
+  // Desconto com pontos: começa desligado e, ligado, no máximo que o saldo paga.
+  const [pontosPct, setPontosPct] = useState(0);
 
   // Compra do exterior: sem CPF nem endereço brasileiro (a Stripe pede o de cobrança).
   const exterior = method === "stripe";
@@ -189,9 +194,12 @@ export default function CheckoutClient({
     document.getElementById("forma-pagamento")?.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 
+  // Cupom e pontos não somam: com um ligado, o outro fica bloqueado.
   const discount = couponApplied
     ? Math.round((price * (couponDiscountPct / 100) + couponDiscountFlat) * 100) / 100
-    : 0;
+    : pontosPct > 0
+      ? Math.round(price * (pontosPct / 100) * 100) / 100
+      : 0;
   const finalPrice = Math.max(0, Math.round((price - discount) * 100) / 100);
 
   const formatted = (v: number) =>
@@ -323,6 +331,7 @@ export default function CheckoutClient({
             courseSlug: slug,
             method,
             couponCode: couponApplied ? couponCode : undefined,
+            usarPontosPct: !couponApplied && pontosPct > 0 ? pontosPct : undefined,
             installments: method === "parcelado" ? installments : 1,
             modalidade: escolhaModalidade ?? undefined,
             whatsapp: whatsapp.trim() || undefined,
@@ -864,12 +873,62 @@ export default function CheckoutClient({
             )}
           </section>
 
+          {/* Pontos de Conquistas */}
+          {pontos && pontos.pctDisponivel > 0 && (
+            <section className="bg-surface border border-border rounded-2xl p-6">
+              <h2 className="font-sans text-sm font-semibold text-foreground mb-1 flex items-center gap-2">
+                <Trophy className="w-4 h-4 text-amber-500" />
+                {t("pontos.title")}
+              </h2>
+              <p className="font-sans text-xs text-muted mb-4">
+                {t("pontos.saldo", { saldo: pontos.saldo, pct: pontos.pctDisponivel })}
+              </p>
+              {couponApplied ? (
+                <p className="font-sans text-xs text-muted">{t("pontos.comCupom")}</p>
+              ) : (
+                <div className="flex flex-col gap-3">
+                  <label className="flex items-center gap-3 font-sans text-sm text-foreground cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={pontosPct > 0}
+                      onChange={(e) => setPontosPct(e.target.checked ? pontos.pctDisponivel : 0)}
+                      className="w-4 h-4 accent-primary"
+                    />
+                    {t("pontos.usar")}
+                  </label>
+                  {pontosPct > 0 && (
+                    <div className="flex flex-col gap-1.5">
+                      <input
+                        type="range"
+                        min={1}
+                        max={pontos.pctDisponivel}
+                        value={pontosPct}
+                        onChange={(e) => setPontosPct(Number(e.target.value))}
+                        aria-label={t("pontos.quanto")}
+                        className="w-full accent-primary"
+                      />
+                      <p className="font-sans text-xs text-foreground">
+                        {t("pontos.escolha", {
+                          pct: pontosPct,
+                          pontos: pontosPct * pontos.pontosPorPct,
+                          resta: pontos.saldo - pontosPct * pontos.pontosPorPct,
+                        })}
+                      </p>
+                    </div>
+                  )}
+                </div>
+              )}
+            </section>
+          )}
+
           {/* Cupom */}
           <section className="bg-surface border border-border rounded-2xl p-6">
             <h2 className="font-sans text-sm font-semibold text-foreground mb-4">
               {t("couponTitle")}
             </h2>
-            {couponApplied ? (
+            {pontosPct > 0 && !couponApplied ? (
+              <p className="font-sans text-xs text-muted">{t("pontos.semCupom")}</p>
+            ) : couponApplied ? (
               <div className="flex items-center gap-2 text-green-600 font-sans text-sm">
                 <CheckCircle className="w-4 h-4" />
                 Cupom aplicado, {couponDiscountPct > 0
@@ -915,7 +974,7 @@ export default function CheckoutClient({
               </div>
               {discount > 0 && (
                 <div className="flex justify-between text-green-600">
-                  <span>{t("discount")}</span>
+                  <span>{couponApplied ? t("discount") : t("pontos.discount", { pct: pontosPct })}</span>
                   <span>− {formatted(discount)}</span>
                 </div>
               )}
