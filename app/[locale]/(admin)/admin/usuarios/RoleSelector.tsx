@@ -55,7 +55,7 @@ export function RoleSelector({
   if (isSelf) {
     // Can't change own role — show static badge
     return (
-      <span className={`font-sans text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full border ${roleColors[role]}`}>
+      <span className={`text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full border ${roleColors[role]}`}>
         {roleLabels[role]}
       </span>
     );
@@ -66,14 +66,14 @@ export function RoleSelector({
       <button
         onClick={() => setOpen((v) => !v)}
         disabled={isPending}
-        className={`inline-flex items-center gap-1 font-sans text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full border transition-opacity ${roleColors[role]} ${isPending ? "opacity-50" : "hover:opacity-80"}`}
+        className={`inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full border transition-opacity ${roleColors[role]} ${isPending ? "opacity-50" : "hover:opacity-80"}`}
       >
         {isPending ? "…" : roleLabels[role]}
-        <ChevronDown className="w-2.5 h-2.5" />
+        <ChevronDown className="w-3 h-3" />
       </button>
 
       {open && (
-        <div className="absolute left-0 top-full mt-1 z-[9999] bg-surface border border-border rounded-xl shadow-lg overflow-hidden min-w-[110px]">
+        <div className="absolute right-0 top-full mt-1 z-[9999] bg-surface border border-border rounded-xl shadow-lg overflow-hidden min-w-[130px]">
           {(["STUDENT", "INSTRUCTOR", "EDITOR", "ADMIN"] as Role[]).map((r) => (
             <button
               key={r}

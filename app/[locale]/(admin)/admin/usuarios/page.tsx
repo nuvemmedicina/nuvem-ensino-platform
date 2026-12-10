@@ -4,15 +4,17 @@ import { CabecalhoAdmin } from "@/components/admin/CabecalhoAdmin";
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/auth";
 import { UserFilters } from "./UserFilters";
-import { UserEditRow } from "./UserEditRow";
+import { UserList } from "./UserEditRow";
 import { getTranslations } from "next-intl/server";
 
 type Role = "STUDENT" | "INSTRUCTOR" | "EDITOR" | "ADMIN";
 
 type Props = {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ q?: string; role?: string }>;
+  searchParams: Promise<{ q?: string; role?: string; acesso?: string }>;
 };
+
+const LIMITE = 200;
 
 export default async function AdminUsuariosPage({ params, searchParams }: Props) {
   const { locale } = await params;
@@ -20,28 +22,35 @@ export default async function AdminUsuariosPage({ params, searchParams }: Props)
   const dateLocale = locale === "en" ? "en-US" : locale === "es" ? "es-ES" : "pt-BR";
   const fmt = new Intl.DateTimeFormat(dateLocale, { day: "2-digit", month: "2-digit", year: "numeric" });
 
-  const { q = "", role = "ALL" } = await searchParams;
+  const { q = "", role = "ALL", acesso = "" } = await searchParams;
+  const busca = q.trim();
+  const semAcesso = acesso === "sem";
+  // Sem senha e sem login social = conta criada mas inacessível
+  const filtroSemAcesso = { passwordHash: null, accounts: { none: {} } };
 
   const where = {
-    ...(q && {
+    ...(busca && {
       OR: [
-        { name:  { contains: q, mode: "insensitive" as const } },
-        { email: { contains: q, mode: "insensitive" as const } },
+        { name:  { contains: busca, mode: "insensitive" as const } },
+        { email: { contains: busca, mode: "insensitive" as const } },
+        { phone: { contains: busca, mode: "insensitive" as const } },
       ],
     }),
-    ...(role && role !== "ALL" && { role: role as Role }),
+    ...(!semAcesso && role && role !== "ALL" && { role: role as Role }),
+    ...(semAcesso && filtroSemAcesso),
   };
 
   const session = await auth();
   const selfId = session?.user?.id ?? "";
 
-  const [users, totals] = await Promise.all([
+  const [users, totals, totalSemAcesso] = await Promise.all([
     prisma.user.findMany({
       where,
       select: {
         id:            true,
         name:          true,
         email:         true,
+        phone:         true,
         role:          true,
         emailVerified: true,
         createdAt:     true,
@@ -50,99 +59,62 @@ export default async function AdminUsuariosPage({ params, searchParams }: Props)
         _count: { select: { enrollments: true } },
       },
       orderBy: { createdAt: "desc" },
-      take: 200,
+      take: LIMITE,
     }),
     prisma.user.groupBy({
       by: ["role"],
       _count: { _all: true },
     }),
+    prisma.user.count({ where: filtroSemAcesso }),
   ]);
 
-  const totalAll       = totals.reduce((s, t) => s + t._count._all, 0);
-  const totalStudents  = totals.find((t) => t.role === "STUDENT")?._count._all ?? 0;
-  const totalInst      = totals.find((t) => t.role === "INSTRUCTOR")?._count._all ?? 0;
+  const porPapel = (r: Role) => totals.find((tot) => tot.role === r)?._count._all ?? 0;
+  const contagens = {
+    ALL:        totals.reduce((s, tot) => s + tot._count._all, 0),
+    STUDENT:    porPapel("STUDENT"),
+    INSTRUCTOR: porPapel("INSTRUCTOR"),
+    EDITOR:     porPapel("EDITOR"),
+    ADMIN:      porPapel("ADMIN"),
+    SEM_ACESSO: totalSemAcesso,
+  };
+  const filtrado = !!busca || role !== "ALL" || semAcesso;
+
+  const lista = users.map((u) => ({
+    id:            u.id,
+    name:          u.name,
+    email:         u.email,
+    phone:         u.phone,
+    role:          u.role as Role,
+    emailVerified: !!u.emailVerified,
+    hasAccess:     !!u.passwordHash || u.accounts.length > 0,
+    google:        u.accounts.some((a) => a.provider === "google"),
+    _count:        u._count,
+    isSelf:        u.id === selfId,
+    cadastro:      fmt.format(new Date(u.createdAt)),
+  }));
 
   return (
-    <div>
-      {/* Cabeçalho */}
+    <div className="flex flex-col gap-5">
       <CabecalhoAdmin
         titulo={t("title")}
-        subtitulo={
-          users.length === 200
-            ? t("limit200")
-            : `${users.length === 1 ? t("countOne", { count: 1 }) : t("countPlural", { count: users.length })}${q || role !== "ALL" ? t("found") : t("registered")}`
-        }
+        subtitulo={`${contagens.ALL} ${contagens.ALL === 1 ? "usuário cadastrado" : "usuários cadastrados"}`}
         icone={UsersIcon}
       />
-      <div className="flex justify-end mb-6">
-        <Suspense fallback={null}>
-          <UserFilters />
-        </Suspense>
-      </div>
 
-      {/* Cards de resumo (só quando não há filtro ativo) */}
-      {!q && role === "ALL" && (
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
-          {[
-            { label: t("totalLabel"),       value: totalAll },
-            { label: t("studentsLabel"),    value: totalStudents },
-            { label: t("instructorsLabel"), value: totalInst },
-            { label: t("adminsLabel"),      value: totals.find((tot) => tot.role === "ADMIN")?._count._all ?? 0 },
-          ].map(({ label, value }) => (
-            <div key={label} className="bg-surface border border-border rounded-2xl px-5 py-4">
-              <p className="font-sans text-2xl font-semibold text-foreground">{value}</p>
-              <p className="font-sans text-xs text-muted mt-0.5">{label}</p>
-            </div>
-          ))}
-        </div>
-      )}
+      <Suspense fallback={null}>
+        <UserFilters contagens={contagens} />
+      </Suspense>
 
-      {/* Tabela */}
+      <p className="text-xs text-muted">
+        {users.length === LIMITE
+          ? t("limit200")
+          : `${users.length === 1 ? t("countOne", { count: 1 }) : t("countPlural", { count: users.length })}${filtrado ? t("found") : t("registered")}`}
+      </p>
+
       {users.length === 0 ? (
-        <p className="font-sans text-sm text-muted">{t("none")}</p>
+        <div className="bg-white rounded-2xl border border-border text-center text-muted py-12 px-4 text-sm">{t("none")}</div>
       ) : (
-        <div className="bg-surface border border-border rounded-2xl overflow-hidden">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="border-b border-border bg-background">
-                <th className="px-5 py-3 text-left font-sans text-xs font-semibold text-muted uppercase tracking-wider">
-                  {t("colUser")}
-                </th>
-                <th className="px-5 py-3 text-left font-sans text-xs font-semibold text-muted uppercase tracking-wider">
-                  {t("colType")}
-                </th>
-                <th className="px-5 py-3 text-left font-sans text-xs font-semibold text-muted uppercase tracking-wider hidden sm:table-cell">
-                  {t("colEmailVerified")}
-                </th>
-                <th className="px-5 py-3 text-left font-sans text-xs font-semibold text-muted uppercase tracking-wider hidden md:table-cell">
-                  {t("colEnrollments")}
-                </th>
-                <th className="px-5 py-3 text-left font-sans text-xs font-semibold text-muted uppercase tracking-wider hidden lg:table-cell">
-                  {t("colRegistered")}
-                </th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-border">
-              {users.map((u) => (
-                <UserEditRow
-                  key={u.id}
-                  user={{
-                    id:            u.id,
-                    name:          u.name,
-                    email:         u.email,
-                    role:          u.role as Role,
-                    emailVerified: !!u.emailVerified,
-                    // Sem senha e sem login social = conta criada mas inacessível
-                    hasAccess:     !!u.passwordHash || u.accounts.length > 0,
-                    _count:        u._count,
-                  }}
-                  isSelf={u.id === selfId}
-                  dateFormatted={fmt.format(new Date(u.createdAt))}
-                />
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <UserList users={lista} />
       )}
     </div>
   );
