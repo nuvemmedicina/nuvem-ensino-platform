@@ -53,7 +53,7 @@ export default async function CuponsPage() {
         ]}
       />
 
-      <CouponManager initialCoupons={serialized} cursos={cursos} />
+      <CouponManager coupons={serialized} cursos={cursos} agora={new Date().toISOString()} />
     </div>
   );
 }
