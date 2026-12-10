@@ -21,6 +21,7 @@ type Row = {
   nfseStatus: string | null;
   nfseNumber: string | null;
   nfsePdfUrl: string | null;
+  nfseMotivo: string | null;
   cupom: string | null;
   pontosUsados: number;
 };
@@ -48,7 +49,14 @@ function NotaFiscal({ r }: { r: Row }) {
   }
   if (!r.nfseStatus) return <span className="text-xs text-muted">—</span>;
   const erro = r.nfseStatus === "ERROR" || r.nfseStatus === "CANCELLATION_DENIED";
-  return <span className={`text-xs ${erro ? "text-red-600 font-semibold" : "text-muted"}`}>NF {NFSE_LABEL[r.nfseStatus] ?? r.nfseStatus}</span>;
+  const rotulo = <span className={`text-xs ${erro ? "text-red-600 font-semibold" : "text-muted"}`}>NF {NFSE_LABEL[r.nfseStatus] ?? r.nfseStatus}</span>;
+  if (!erro || !r.nfseMotivo) return rotulo;
+  return (
+    <span className="inline-flex flex-col items-end md:items-start max-w-[16rem]" title={r.nfseMotivo}>
+      {rotulo}
+      <span className="text-[11px] leading-tight text-red-600/90 line-clamp-2 text-right md:text-left">{r.nfseMotivo}</span>
+    </span>
+  );
 }
 
 const fmtBRL = (v: number) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });

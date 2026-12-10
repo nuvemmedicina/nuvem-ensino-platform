@@ -516,6 +516,8 @@ model Payment {
   nfseStatus     String?
   nfseNumber     String?
   nfsePdfUrl     String?
+  /// Motivo do último erro da nota (statusDescription do Asaas), para o /admin/pagamentos.
+  nfseMotivo     String?
   // Client ID do GA4 (cookie _ga), só existe quando a pessoa aceitou o
   // cookie de analytics no navegador. Usado para mandar o evento de compra
   // pro GA4 pelo servidor quando o pagamento é confirmado (ver
