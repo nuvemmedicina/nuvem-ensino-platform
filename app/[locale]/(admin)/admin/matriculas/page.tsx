@@ -20,7 +20,7 @@ export default async function AdminMatriculasPage({
         user:   { select: { name: true, email: true, phone: true } },
         course: { select: { id: true, title: true, slug: true, totalSeats: true } },
         _count: { select: { attendances: { where: { status: { in: ["PRESENT", "LATE"] } } } } },
-        payments: { select: { id: true, status: true, method: true, amount: true, couponId: true }, orderBy: { createdAt: "desc" }, take: 1 },
+        payments: { select: { id: true, status: true, method: true, amount: true, couponId: true, pontosUsados: true }, orderBy: { createdAt: "desc" }, take: 1 },
         certificate: { select: { id: true } },
       },
       orderBy: { enrolledAt: "desc" },
@@ -41,7 +41,11 @@ export default async function AdminMatriculasPage({
   const couponCodeById = new Map(coupons.map((c) => [c.id, c.code]));
 
   const serialized = enrollments.map((e) => ({
-    ...e,
+    id: e.id,
+    status: e.status,
+    user: e.user,
+    course: e.course,
+    _count: e._count,
     courseId: e.course.id,
     enrolledAt: e.enrolledAt.toISOString(),
     temCertificado: !!e.certificate,
@@ -51,6 +55,7 @@ export default async function AdminMatriculasPage({
           method: e.payments[0].method,
           amount: Number(e.payments[0].amount),
           couponCode: e.payments[0].couponId ? (couponCodeById.get(e.payments[0].couponId) ?? null) : null,
+          pontosUsados: e.payments[0].pontosUsados ?? null,
         }
       : null,
   }));
