@@ -1,7 +1,8 @@
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/auth";
 import { redirect } from "next/navigation";
-import LiveSessionForm from "./LiveSessionForm";
+import { Radio } from "lucide-react";
+import { CabecalhoAdmin } from "@/components/admin/CabecalhoAdmin";
 import LiveSessionList from "./LiveSessionList";
 import { getTranslations } from "next-intl/server";
 
@@ -28,24 +29,21 @@ export default async function AulasAoVivoPage({
     }),
   ]);
 
-  return (
-    <div className="max-w-5xl mx-auto">
-      <div className="mb-8">
-        <h1 className="font-serif text-2xl font-medium text-foreground">{t("title")}</h1>
-        <p className="font-sans text-sm text-muted mt-1">{t("subtitle")}</p>
-      </div>
+  const agora = new Date();
+  const passadas = liveSessions.filter((s) => s.endAt <= agora);
 
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
-        <div className="lg:col-span-2">
-          <div className="bg-surface border border-border rounded-2xl p-6">
-            <h2 className="font-sans text-sm font-semibold text-foreground mb-5">{t("newSession")}</h2>
-            <LiveSessionForm courses={courses} />
-          </div>
-        </div>
-        <div className="lg:col-span-3">
-          <LiveSessionList sessions={liveSessions} />
-        </div>
-      </div>
+  return (
+    <div className="max-w-5xl flex flex-col gap-5">
+      <CabecalhoAdmin
+        titulo={t("title")}
+        subtitulo={t("subtitle")}
+        icone={Radio}
+        destaques={[
+          { rotulo: "próximas", valor: liveSessions.length - passadas.length, tom: "ok" },
+          { rotulo: "realizadas", valor: passadas.length },
+        ]}
+      />
+      <LiveSessionList sessions={liveSessions} courses={courses} agora={agora.toISOString()} />
     </div>
   );
 }

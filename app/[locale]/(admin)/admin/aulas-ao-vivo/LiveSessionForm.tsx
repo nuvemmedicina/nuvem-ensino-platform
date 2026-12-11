@@ -7,19 +7,30 @@ import { LiveSessionImageUpload } from "./LiveSessionImageUpload";
 type Course = { id: string; title: string; slug: string };
 
 const inputClass =
-  "w-full px-3 py-2 rounded-lg border border-border bg-background text-sm text-foreground placeholder:text-muted/50 focus:outline-none focus:border-primary/50";
+  "w-full min-w-0 px-3 py-2 rounded-lg border border-border bg-white text-sm text-foreground placeholder:text-muted/50 focus:outline-none focus:border-primary/50";
 const labelClass =
-  "block font-sans text-xs font-semibold text-muted mb-1";
+  "block text-[11px] font-semibold text-muted uppercase tracking-wider mb-1";
 
-export default function LiveSessionForm({ courses }: { courses: Course[] }) {
+export default function LiveSessionForm({ courses, onCriada }: { courses: Course[]; onCriada?: () => void }) {
   const formRef = useRef<HTMLFormElement>(null);
   const [thumbnailUrl, setThumbnailUrl] = useState("");
+  const [salvando, setSalvando] = useState(false);
+  const [erro, setErro] = useState("");
 
   async function handleSubmit(formData: FormData) {
     formData.set("thumbnailUrl", thumbnailUrl);
-    await createLiveSession(formData);
-    formRef.current?.reset();
-    setThumbnailUrl("");
+    setSalvando(true);
+    setErro("");
+    try {
+      await createLiveSession(formData);
+      formRef.current?.reset();
+      setThumbnailUrl("");
+      onCriada?.();
+    } catch (e) {
+      setErro(e instanceof Error ? e.message : "Não foi possível criar a sessão.");
+    } finally {
+      setSalvando(false);
+    }
   }
 
   return (
@@ -44,19 +55,20 @@ export default function LiveSessionForm({ courses }: { courses: Course[] }) {
         <textarea name="description" rows={2} className={`${inputClass} resize-none`} />
       </div>
 
-      <div>
-        <label className={labelClass}>Data</label>
-        <input name="date" type="date" required className={inputClass} />
-      </div>
-
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div>
-          <label className={labelClass}>Hora início (Horário de Brasília)</label>
-          <input name="startTime" type="time" required className={inputClass} />
+          <label className={labelClass}>Data</label>
+          <input name="date" type="date" required className={inputClass} />
         </div>
-        <div>
-          <label className={labelClass}>Hora fim (Horário de Brasília)</label>
-          <input name="endTime" type="time" required className={inputClass} />
+        <div className="grid grid-cols-2 gap-3 sm:col-span-2">
+          <div>
+            <label className={labelClass}>Início (Brasília)</label>
+            <input name="startTime" type="time" required className={inputClass} />
+          </div>
+          <div>
+            <label className={labelClass}>Fim (Brasília)</label>
+            <input name="endTime" type="time" required className={inputClass} />
+          </div>
         </div>
       </div>
 
@@ -75,8 +87,14 @@ export default function LiveSessionForm({ courses }: { courses: Course[] }) {
         <LiveSessionImageUpload value={thumbnailUrl} onChange={setThumbnailUrl} />
       </div>
 
-      <button type="submit" className="w-full font-sans text-sm font-semibold px-4 py-2.5 rounded-xl bg-primary text-white hover:bg-primary-dark transition-colors mt-1">
-        Criar sessão
+      {erro && <p className="text-xs text-red-600">{erro}</p>}
+
+      <button
+        type="submit"
+        disabled={salvando}
+        className="w-full sm:w-auto sm:self-start text-sm font-semibold px-6 py-2.5 rounded-xl bg-primary text-white hover:bg-primary-dark disabled:opacity-60 transition-colors mt-1"
+      >
+        {salvando ? "Criando…" : "Criar sessão"}
       </button>
     </form>
   );
