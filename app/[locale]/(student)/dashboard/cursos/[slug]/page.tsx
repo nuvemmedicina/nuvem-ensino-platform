@@ -11,6 +11,9 @@ const DICI_WHATSAPP_GROUP_URL = "https://chat.whatsapp.com/Bu30QwD28QP2FJbYW8wMd
 const RESPIRATORY_GAME_COURSE_SLUGS = [
   "teste-respiratorio-de-hidrogenio-e-metano",
   "testes-respiratorios-h2-ch4-h2s-outubro",
+  // Ao vivo de 12/12/2026 e a gravação que vem depois (pedido da Ana, 11/12/2026).
+  "testes-respiratorios-h2-ch4-h2s-teorico-pratico",
+  "testes-respiratorios-h2-ch4-h2s-gravado",
 ];
 
 type Props = {
