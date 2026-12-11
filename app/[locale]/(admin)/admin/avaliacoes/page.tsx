@@ -8,14 +8,14 @@ export const dynamic = "force-dynamic";
 
 type Props = {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ courseId?: string }>;
+  searchParams: Promise<{ courseId?: string; aba?: string }>;
 };
 
 const MATRICULA_VALIDA = ["ACTIVE", "COMPLETED"] as const;
 
 export default async function AvaliacoesPage({ params, searchParams }: Props) {
   const { locale } = await params;
-  const { courseId } = await searchParams;
+  const { courseId, aba } = await searchParams;
   const fmtDate = new Intl.DateTimeFormat(locale === "en" ? "en-US" : locale === "es" ? "es-ES" : "pt-BR", {
     day: "2-digit", month: "2-digit", year: "numeric",
   });
@@ -179,6 +179,7 @@ export default async function AvaliacoesPage({ params, searchParams }: Props) {
     <AvaliacoesView
       cursos={cursos}
       courseId={courseId}
+      aba={aba}
       resumo={resumo}
       porCurso={porCurso}
       porDocente={porDocente}
