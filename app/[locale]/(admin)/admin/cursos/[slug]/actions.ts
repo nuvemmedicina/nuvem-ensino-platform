@@ -5,6 +5,7 @@ import { revalidarCursoPublico } from "@/lib/revalidar-publico";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
+import { garantirAcessoTotal } from "@/lib/acessoTotal";
 
 async function requireAdmin() {
   const session = await auth();
@@ -513,6 +514,8 @@ export async function duplicateCourse(courseId: string) {
       },
     },
   });
+
+  await garantirAcessoTotal(prisma, duplicate.id);
 
   revalidatePath("/admin/cursos");
   redirect(`/admin/cursos/${duplicate.slug}`);

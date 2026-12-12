@@ -1,5 +1,6 @@
 import type { Prisma } from "@/app/generated/prisma/client";
 import { prisma } from "@/lib/prisma";
+import { semAcessoTotal } from "@/lib/acessoTotal";
 
 /**
  * Vagas de curso com limite (Course.totalSeats).
@@ -25,6 +26,7 @@ export function vagasOcupadas(db: Db, courseId: string, exceto?: { userId: strin
     where: {
       courseId,
       status: { in: [...STATUS_QUE_OCUPAM_VAGA] },
+      ...semAcessoTotal, // a Dra. Vera não ocupa vaga
       ...(exceto ? { userId: { not: exceto.userId } } : {}),
     },
   });

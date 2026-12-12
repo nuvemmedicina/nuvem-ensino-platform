@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
+import { garantirAcessoTotal } from "@/lib/acessoTotal";
 
 async function requireAdmin() {
   const session = await auth();
@@ -67,6 +68,7 @@ export async function createCourse(formData: FormData) {
   });
 
   await enrollInstructorInCourse(course.id, instructorId);
+  await garantirAcessoTotal(prisma, course.id);
 
   revalidatePath("/admin/cursos");
   redirect(`/admin/cursos/${slug}`);
