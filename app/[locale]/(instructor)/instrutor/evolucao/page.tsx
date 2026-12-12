@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
+import { semAcessoTotal } from "@/lib/acessoTotal";
 import { calcularDominioPorTema } from "@/lib/gamification";
 import { TrendingUp, Users, GraduationCap, Target, AlertTriangle, CheckCircle2, CalendarClock } from "lucide-react";
 import { cursosDoInstrutor } from "@/lib/instructorAccess";
@@ -44,7 +45,7 @@ export default async function EvolucaoAlunosPage({ params, searchParams }: Props
     where: cursosDoInstrutor(instructor.id),
     select: {
       id: true, title: true, slug: true, startDate: true, startDateLabel: true,
-      _count: { select: { enrollments: true } },
+      _count: { select: { enrollments: { where: semAcessoTotal } } },
     },
     orderBy: { createdAt: "desc" },
   });

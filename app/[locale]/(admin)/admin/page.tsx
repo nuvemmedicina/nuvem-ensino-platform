@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { semAcessoTotal } from "@/lib/acessoTotal";
 import { CabecalhoAdmin } from "@/components/admin/CabecalhoAdmin";
 import { TrendingUp, TrendingDown, Minus, DollarSign, Users, BookOpen, Zap, Radio, Calendar, MapPin, LayoutDashboard } from "lucide-react";
 import { getTranslations } from "next-intl/server";
@@ -72,7 +73,7 @@ export default async function AdminOverviewPage({
     prisma.payment.aggregate({ _sum: { amount: true }, where: { status: "PAID" } }),
     prisma.payment.aggregate({ _sum: { amount: true }, where: { status: "PAID", paidAt: { gte: startThisMonth } } }),
     prisma.payment.aggregate({ _sum: { amount: true }, where: { status: "PAID", paidAt: { gte: startLastMonth, lte: endLastMonth } } }),
-    prisma.enrollment.count({ where: { status: "ACTIVE" } }),
+    prisma.enrollment.count({ where: { status: "ACTIVE", ...semAcessoTotal } }),
     prisma.user.count({ where: { role: "STUDENT", createdAt: { gte: start30DaysAgo } } }),
     prisma.user.count({ where: { role: "STUDENT", createdAt: { gte: start60DaysAgo, lt: start30DaysAgo } } }),
     prisma.payment.count({ where: { status: "PAID" } }),
@@ -84,9 +85,9 @@ export default async function AdminOverviewPage({
       select: {
         title: true,
         slug: true,
-        _count: { select: { enrollments: { where: { status: { in: ["ACTIVE", "COMPLETED"] } } } } },
+        _count: { select: { enrollments: { where: { status: { in: ["ACTIVE", "COMPLETED"] }, ...semAcessoTotal } } } },
         enrollments: {
-          where: { status: { in: ["ACTIVE", "COMPLETED"] } },
+          where: { status: { in: ["ACTIVE", "COMPLETED"] }, ...semAcessoTotal },
           select: { payments: { select: { amount: true, status: true }, take: 1, orderBy: { createdAt: "desc" } } },
         },
       },
@@ -94,7 +95,7 @@ export default async function AdminOverviewPage({
       take: 5,
     }),
     prisma.enrollment.findMany({
-      where: { status: { in: ["ACTIVE", "COMPLETED"] } },
+      where: { status: { in: ["ACTIVE", "COMPLETED"] }, ...semAcessoTotal },
       select: {
         enrolledAt: true,
         user:   { select: { name: true, email: true } },
@@ -114,7 +115,7 @@ export default async function AdminOverviewPage({
         course: {
           select: {
             title: true,
-            _count: { select: { enrollments: { where: { status: "ACTIVE" } } } },
+            _count: { select: { enrollments: { where: { status: "ACTIVE", ...semAcessoTotal } } } },
           },
         },
       },

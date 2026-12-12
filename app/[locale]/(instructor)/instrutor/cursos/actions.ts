@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
+import { garantirAcessoTotal } from "@/lib/acessoTotal";
 
 async function requireInstructor() {
   const session = await auth();
@@ -41,7 +42,7 @@ export async function createCourse(formData: FormData) {
     slug = `${baseSlug}-${counter++}`;
   }
 
-  await prisma.course.create({
+  const novo = await prisma.course.create({
     data: {
       title,
       slug,
@@ -53,6 +54,7 @@ export async function createCourse(formData: FormData) {
       description: "",
     },
   });
+  await garantirAcessoTotal(prisma, novo.id);
 
   revalidatePath("/instrutor/cursos");
   redirect(`/instrutor/cursos/${slug}`);

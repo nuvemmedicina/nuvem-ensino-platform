@@ -1,5 +1,6 @@
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
+import { semAcessoTotal } from "@/lib/acessoTotal";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
@@ -34,7 +35,7 @@ export default async function InstructorCursosPage({
     where: cursosDoInstrutor(instructor.id),
     include: {
       modules: { include: { lessons: { select: { id: true } } } },
-      _count: { select: { enrollments: true } },
+      _count: { select: { enrollments: { where: semAcessoTotal } } },
     },
     orderBy: { createdAt: "desc" },
   });
