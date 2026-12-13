@@ -2,7 +2,22 @@ export const dynamic = "force-dynamic";
 
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ChevronLeft, Users, BarChart2 } from "lucide-react";
+import {
+  BarChart2,
+  BookOpen,
+  ChevronLeft,
+  ClipboardCheck,
+  ExternalLink,
+  Eye,
+  FileText,
+  Info,
+  Languages,
+  Megaphone,
+  PlayCircle,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
+import { CabecalhoAdmin, botaoCabecalho, botaoCabecalhoSecundario } from "@/components/admin/CabecalhoAdmin";
 import { prisma } from "@/lib/prisma";
 import {
   updateCourse,
@@ -26,22 +41,22 @@ type Props = {
 // o DICI chegava a 23 telas de rolagem e mais de 5.700 campos de formulário,
 // e cada "Salvar" remontava tudo.
 const ABAS = [
-  { id: "informacoes", rotulo: "Informações" },
-  { id: "venda", rotulo: "Página de venda" },
-  { id: "conteudo", rotulo: "Conteúdo" },
-  { id: "provas", rotulo: "Provas" },
-  { id: "materiais", rotulo: "Materiais" },
-  { id: "traducoes", rotulo: "Traduções" },
-] as const;
+  { id: "informacoes", rotulo: "Informações", icone: Info },
+  { id: "venda", rotulo: "Página de venda", icone: Megaphone },
+  { id: "conteudo", rotulo: "Conteúdo e vídeos", icone: PlayCircle },
+  { id: "provas", rotulo: "Provas", icone: ClipboardCheck },
+  { id: "materiais", rotulo: "Materiais", icone: FileText },
+  { id: "traducoes", rotulo: "Traduções", icone: Languages },
+] as const satisfies readonly { id: string; rotulo: string; icone: LucideIcon }[];
 type Aba = (typeof ABAS)[number]["id"];
+
+const SITUACAO: Record<string, string> = { PUBLISHED: "Disponível", DRAFT: "Rascunho", ARCHIVED: "Arquivado" };
 
 const inputClass =
   "w-full px-3 py-2 rounded-lg border border-border bg-background text-sm text-foreground placeholder:text-muted/50 focus:outline-none focus:border-primary/50";
 const labelClass = "block font-sans text-xs font-semibold text-muted uppercase tracking-wider mb-1.5";
 const btnPrimary =
-  "font-sans text-sm font-semibold px-4 py-2 rounded-lg bg-primary text-white hover:bg-primary-dark transition-colors";
-const btnGhost =
-  "font-sans text-xs font-semibold px-3 py-1.5 rounded-lg border border-border text-muted hover:border-primary/40 hover:text-foreground transition-colors";
+  "inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-full bg-primary text-white font-sans text-sm font-semibold shadow-sm hover:bg-primary/90 transition-colors";
 
 export default async function AdminCursoEditPage({ params, searchParams }: Props) {
   const { slug } = await params;
@@ -112,55 +127,94 @@ export default async function AdminCursoEditPage({ params, searchParams }: Props
   const updateCourseTranslationsAction = updateCourseTranslations.bind(null, course.id, slug);
   const updateCourseCoInstructorAction = updateCourseCoInstructor.bind(null, course.id, slug);
 
+  // Números do cabeçalho, tirados do conteúdo já carregado.
+  const totalAulas = course.modules.reduce((s, m) => s + m.topics.reduce((ts, t) => ts + t.lessons.length, 0), 0);
+  const aulasSemVideo = course.modules.reduce(
+    (s, m) =>
+      s + m.topics.reduce((ts, t) => ts + t.lessons.filter((l) => !l.muxPlaybackId && !l.muxAssetId && !l.videoUrl).length, 0),
+    0,
+  );
+  const contagemAba: Partial<Record<Aba, number>> = {
+    conteudo: totalAulas,
+    materiais: courseReferences.length,
+  };
+
   return (
-    <div className={aba === "conteudo" || aba === "provas" ? "max-w-6xl" : "max-w-3xl"}>
-      {/* Breadcrumb */}
+    <div className="max-w-6xl flex flex-col gap-5">
       <Link
         href="/admin/cursos"
-        className="inline-flex items-center gap-1.5 font-sans text-sm text-muted hover:text-foreground transition-colors mb-6"
+        className="inline-flex items-center gap-1.5 self-start min-h-[40px] px-4 rounded-full border border-border bg-white font-sans text-sm font-semibold text-foreground hover:border-primary/40 hover:text-primary transition-colors"
       >
-        <ChevronLeft className="w-4 h-4" />
-        Cursos
+        <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+        Voltar para cursos
       </Link>
 
-      <div className="flex items-start justify-between gap-4 mb-8">
-        <h1 className="font-serif text-2xl font-medium text-foreground line-clamp-2">
-          {course.title}
-        </h1>
-        <div className="flex items-center gap-2 shrink-0">
-          <Link
-            href={`/admin/cursos/${slug}/relatorio`}
-            className="inline-flex items-center gap-1.5 font-sans text-xs font-semibold px-3 py-2 rounded-lg border border-border text-muted hover:border-primary/40 hover:text-foreground transition-colors"
-          >
-            <BarChart2 className="w-3.5 h-3.5" />
-            Relatório de provas
-          </Link>
-          <Link
-            href={`/admin/cursos/${slug}/inscritos`}
-            className="inline-flex items-center gap-1.5 font-sans text-xs font-semibold px-3 py-2 rounded-lg border border-border text-muted hover:border-primary/40 hover:text-foreground transition-colors"
-          >
-            <Users className="w-3.5 h-3.5" />
-            Ver inscritos
-          </Link>
-        </div>
-      </div>
+      <CabecalhoAdmin
+        titulo={course.title}
+        icone={BookOpen}
+        subtitulo={SITUACAO[course.status] ?? course.status}
+        destaques={[
+          { rotulo: course.modules.length === 1 ? "módulo" : "módulos", valor: course.modules.length },
+          { rotulo: totalAulas === 1 ? "aula" : "aulas", valor: totalAulas },
+          ...(aulasSemVideo > 0
+            ? [{ rotulo: aulasSemVideo === 1 ? "aula sem vídeo" : "aulas sem vídeo", valor: aulasSemVideo, tom: "alerta" as const }]
+            : []),
+        ]}
+        acoes={
+          <>
+            <Link href={`/dashboard/cursos/${slug}`} target="_blank" className={botaoCabecalho}>
+              <Eye className="w-4 h-4" aria-hidden="true" />
+              Ver como aluno
+            </Link>
+            <Link href={`/cursos/${slug}`} target="_blank" className={botaoCabecalhoSecundario}>
+              <ExternalLink className="w-4 h-4" aria-hidden="true" />
+              Página pública
+            </Link>
+            <Link href={`/admin/cursos/${slug}/inscritos`} className={botaoCabecalhoSecundario}>
+              <Users className="w-4 h-4" aria-hidden="true" />
+              Inscritos
+            </Link>
+            <Link href={`/admin/cursos/${slug}/relatorio`} className={botaoCabecalhoSecundario}>
+              <BarChart2 className="w-4 h-4" aria-hidden="true" />
+              Relatório de provas
+            </Link>
+          </>
+        }
+      />
 
-      <nav aria-label="Seções do curso" className="flex flex-wrap gap-1 border-b border-border mb-6 -mt-2">
-        {ABAS.map((a) => (
-          <Link
-            key={a.id}
-            href={`/admin/cursos/${slug}?aba=${a.id}`}
-            scroll={false}
-            aria-current={aba === a.id ? "page" : undefined}
-            className={`font-sans text-sm px-4 py-2.5 -mb-px border-b-2 transition-colors ${
-              aba === a.id ? "border-primary text-primary font-semibold" : "border-transparent text-muted hover:text-foreground"
-            }`}
-          >
-            {a.rotulo}
-          </Link>
-        ))}
+      {/* Abas em forma de botão, no padrão das listas do admin */}
+      <nav aria-label="Seções do curso" className="flex flex-wrap gap-2">
+        {ABAS.map((a) => {
+          const ativa = aba === a.id;
+          const Icone = a.icone;
+          const n = contagemAba[a.id];
+          return (
+            <Link
+              key={a.id}
+              href={`/admin/cursos/${slug}?aba=${a.id}`}
+              scroll={false}
+              aria-current={ativa ? "page" : undefined}
+              className={`inline-flex items-center gap-2 min-h-[44px] px-4 rounded-xl font-sans text-sm font-semibold transition-colors ${
+                ativa
+                  ? "bg-primary text-white shadow-sm"
+                  : "bg-white border border-border text-foreground hover:border-primary/40 hover:text-primary"
+              }`}
+            >
+              <Icone className="w-4 h-4" aria-hidden="true" />
+              {a.rotulo}
+              {n !== undefined && (
+                <span
+                  className={`tabular-nums text-xs px-1.5 py-0.5 rounded-full ${ativa ? "bg-white/20 text-white" : "bg-background text-muted"}`}
+                >
+                  {n}
+                </span>
+              )}
+            </Link>
+          );
+        })}
       </nav>
 
+      <div className={aba === "conteudo" || aba === "provas" ? "" : "max-w-3xl"}>
       {/* ── Dados do curso ── */}
       {aba === "informacoes" && (
       <section className="bg-surface border border-border rounded-2xl p-6 mb-6">
@@ -628,22 +682,6 @@ export default async function AdminCursoEditPage({ params, searchParams }: Props
       </section>
       )}
 
-      {/* Link para ver o curso público */}
-      <div className="flex gap-3">
-        <Link
-          href={`/cursos/${slug}`}
-          target="_blank"
-          className={btnGhost}
-        >
-          Ver página pública ↗
-        </Link>
-        <Link
-          href={`/dashboard/cursos/${slug}`}
-          target="_blank"
-          className={btnGhost}
-        >
-          Ver player ↗
-        </Link>
       </div>
     </div>
   );

@@ -83,12 +83,12 @@ export function ApostilaUploader({ moduleId, courseSlug, currentUrl, updateActio
           type="button"
           onClick={() => inputRef.current?.click()}
           disabled={busy}
-          className="w-full flex items-center justify-center gap-2 border border-dashed border-border rounded-lg px-4 py-3 font-sans text-xs text-muted hover:border-primary/50 hover:text-primary hover:bg-primary/5 transition-all disabled:opacity-40"
+          className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-full border border-primary/30 bg-white font-sans text-sm font-semibold text-primary hover:bg-primary/5 hover:border-primary/60 transition-colors disabled:opacity-40"
         >
           {busy ? (
-            <><Loader2 className="w-3.5 h-3.5 animate-spin" /> Enviando...</>
+            <><Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" /> Enviando…</>
           ) : (
-            <><Upload className="w-3.5 h-3.5" /> Fazer upload do PDF</>
+            <><Upload className="w-4 h-4" aria-hidden="true" /> Enviar apostila em PDF</>
           )}
         </button>
       )}

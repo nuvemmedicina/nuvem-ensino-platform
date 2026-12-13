@@ -44,7 +44,7 @@ export function ModuleInstructorSelector({
             key={inst.id}
             type="button"
             onClick={() => toggle(inst.id)}
-            className={`font-sans text-[11px] font-semibold px-2.5 py-1 rounded-full border transition-colors ${
+            className={`inline-flex items-center min-h-[36px] font-sans text-xs font-semibold px-3.5 rounded-full border transition-colors ${
               isOn
                 ? "bg-primary text-white border-primary"
                 : "border-border text-muted hover:border-primary/40 hover:text-foreground"
@@ -58,9 +58,9 @@ export function ModuleInstructorSelector({
         type="button"
         onClick={save}
         disabled={isPending}
-        className="font-sans text-[11px] font-semibold px-2.5 py-1 rounded-full border border-border text-muted hover:text-foreground transition-colors disabled:opacity-50"
+        className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-4 rounded-full border border-border bg-white font-sans text-sm font-semibold text-foreground hover:border-primary/40 hover:text-primary transition-colors disabled:opacity-50"
       >
-        {isPending ? <Loader2 className="w-3 h-3 animate-spin inline" /> : saved ? <Check className="w-3 h-3 inline text-green-500" /> : "Salvar"}
+        {isPending ? <Loader2 className="w-4 h-4 animate-spin inline" /> : saved ? <Check className="w-4 h-4 inline text-green-700" /> : "Salvar docentes"}
       </button>
     </div>
   );
