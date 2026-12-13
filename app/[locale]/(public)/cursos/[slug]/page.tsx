@@ -25,6 +25,7 @@ import { APP_URL } from "@/lib/appUrl";
 import { ORG_ID, breadcrumbJsonLd, jsonLdGraph, personId } from "@/lib/seo";
 import { moduleColor } from "@/lib/moduleColors";
 import { mostraNumeroDeVagas } from "@/lib/vagasExibicao";
+import { IMAGEM_PREVIA_POR_CURSO } from "@/lib/imagemPrevia";
 type Props = {
   params: Promise<{ slug: string; locale: string }>;
 };
@@ -64,7 +65,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Capa recomprimida em JPG 1200×630 (app/api/og/curso): o WhatsApp não mostra
   // imagem pesada, e as capas originais passam de 1 MB.
   const versaoCapa = course.thumbnailUrl?.split("/").pop()?.split(".")[0];
-  const ogImage = course.thumbnailUrl
+  const fotoPropria = IMAGEM_PREVIA_POR_CURSO[slug];
+  const ogImage = fotoPropria
+    ? { url: fotoPropria, width: 1200, height: 630, alt: lc.title, type: "image/jpeg" }
+    : course.thumbnailUrl
     ? { url: `/api/og/curso/${slug}?v=${versaoCapa}`, width: 1200, height: 630, alt: lc.title, type: "image/jpeg" }
     : { url: `/cursos/${slug}/opengraph-image`, width: 1200, height: 630, alt: lc.title };
 

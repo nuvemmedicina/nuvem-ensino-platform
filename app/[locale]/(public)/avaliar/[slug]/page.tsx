@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { prisma } from "@/lib/prisma";
 import { localizedCourse } from "@/lib/i18n-content";
+import { IMAGEM_PREVIA_POR_CURSO } from "@/lib/imagemPrevia";
 
 /**
  * Prévia do link de avaliação do curso.
@@ -19,10 +20,6 @@ type Props = { params: Promise<{ slug: string; locale: string }> };
 
 export const revalidate = 3600;
 
-// Foto própria da prévia, quando houver; sem ela, vale a capa do curso.
-const IMAGEM_POR_CURSO: Record<string, string> = {
-  "testes-respiratorios-h2-ch4-h2s-teorico-pratico": "/og/avaliacao-testes-respiratorios.jpg",
-};
 
 async function buscarCurso(slug: string) {
   return prisma.course.findFirst({
@@ -48,7 +45,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const titulo = t("titulo", { curso: nomeDoCurso(curso, locale) });
   const descricao = t("descricao");
-  const imagem = IMAGEM_POR_CURSO[slug] ?? curso.thumbnailUrl ?? undefined;
+  const imagem = IMAGEM_PREVIA_POR_CURSO[slug] ?? curso.thumbnailUrl ?? undefined;
 
   return {
     title: titulo,
@@ -80,7 +77,7 @@ export default async function PreviaAvaliacao({ params }: Props) {
   const t = await getTranslations({ locale, namespace: "previaAvaliacao" });
 
   const nome = nomeDoCurso(curso, locale);
-  const fotoPropria = IMAGEM_POR_CURSO[slug];
+  const fotoPropria = IMAGEM_PREVIA_POR_CURSO[slug];
   const imagem = fotoPropria ?? curso.thumbnailUrl;
 
   return (
