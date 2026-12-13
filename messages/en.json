@@ -1567,5 +1567,13 @@
         "avisoBotao": "Fill in now"
       }
     }
+  },
+  "previaAvaliacao": {
+    "titulo": "Review the course {curso}",
+    "descricao": "Tell us how it went. It takes a few minutes and helps NU.V.E.M Ensino make every class even better.",
+    "chamada": "Your review",
+    "botao": "Sign in and review",
+    "aviso": "You sign in to your student area to answer.",
+    "imagemAlt": "Breath test being performed with the HealthGo analyser"
   }
 }

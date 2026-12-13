@@ -1567,5 +1567,13 @@
         "avisoBotao": "Preencher agora"
       }
     }
+  },
+  "previaAvaliacao": {
+    "titulo": "Avalie o curso {curso}",
+    "descricao": "Conte como foi sua experiência. Leva poucos minutos e ajuda a NU.V.E.M Ensino a deixar cada aula ainda melhor.",
+    "chamada": "Sua avaliação",
+    "botao": "Entrar e avaliar",
+    "aviso": "Você entra na sua área do aluno para responder.",
+    "imagemAlt": "Teste respiratório sendo realizado com o equipamento HealthGo"
   }
 }

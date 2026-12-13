@@ -1567,5 +1567,13 @@
         "avisoBotao": "Completar ahora"
       }
     }
+  },
+  "previaAvaliacao": {
+    "titulo": "Evalúe el curso {curso}",
+    "descricao": "Cuéntenos cómo fue su experiencia. Toma pocos minutos y ayuda a NU.V.E.M Ensino a mejorar aún más cada clase.",
+    "chamada": "Su evaluación",
+    "botao": "Entrar y evaluar",
+    "aviso": "Usted entra en su área del alumno para responder.",
+    "imagemAlt": "Prueba de aliento realizada con el equipo HealthGo"
   }
 }

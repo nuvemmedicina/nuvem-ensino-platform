@@ -30,6 +30,10 @@ const authRoutes = [
   "/olvide-contrasena",
 ];
 
+// Robôs que leem um link para montar a prévia (título, descrição e imagem).
+const ROBO_DE_PREVIA =
+  /WhatsApp|facebookexternalhit|Facebot|TelegramBot|Twitterbot|LinkedInBot|Slackbot|Discordbot|SkypeUriPreview|Pinterest/i;
+
 export async function proxy(req: NextRequest) {
   // 1. Let next-intl handle locale detection / prefix redirects first
   const intlResponse = handleIntl(req);
@@ -51,6 +55,18 @@ export async function proxy(req: NextRequest) {
     const session = await auth();
 
     if (isProtected && !session) {
+      // Robô de prévia de link (WhatsApp etc.) abrindo o link da avaliação:
+      // em vez da tela de login, recebe /avaliar/[slug], que tem título,
+      // descrição e imagem próprios. O endereço do link não muda.
+      const avaliacao = strippedPath.match(/^\/dashboard\/cursos\/([^/]+)\/avaliacao\/?$/);
+      if (avaliacao && ROBO_DE_PREVIA.test(req.headers.get("user-agent") ?? "")) {
+        const locale = pathname.match(/^\/(en|es)(?=\/|$)/)?.[1] ?? "pt";
+        const url = req.nextUrl.clone();
+        url.pathname = `/${locale}/avaliar/${avaliacao[1]}`;
+        url.search = "";
+        return NextResponse.rewrite(url);
+      }
+
       const url = req.nextUrl.clone();
       url.pathname = "/entrar";
       url.searchParams.set("callbackUrl", pathname);
