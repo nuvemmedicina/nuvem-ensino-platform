@@ -24,6 +24,12 @@ export async function GET(
     }
   }
 
+  // Material guardado no Vercel Blob (público, endereço com sufixo aleatório):
+  // não há o que assinar, é só mandar para o arquivo.
+  if (new URL(ref.fileUrl).hostname.endsWith(".public.blob.vercel-storage.com")) {
+    return NextResponse.redirect(ref.fileUrl);
+  }
+
   const key = r2KeyFromPublicUrl(ref.fileUrl);
   const downloadUrl = await getR2DownloadUrl(key);
   return NextResponse.redirect(downloadUrl);
