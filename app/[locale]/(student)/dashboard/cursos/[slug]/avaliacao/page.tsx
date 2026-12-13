@@ -21,7 +21,7 @@ export default async function AvaliacaoPage({ params }: Props) {
 
   const course = await prisma.course.findFirst({
     where: { slug },
-    select: { id: true, title: true, titleEs: true, titleEn: true, showCertificationSeals: true },
+    select: { id: true, title: true, titleEs: true, titleEn: true },
   });
   if (!course) notFound();
 
@@ -191,18 +191,6 @@ export default async function AvaliacaoPage({ params }: Props) {
             </a>
           </div>
         </div>
-      </div>
-
-      {/* ── Selos ── */}
-      {/* O selo do MEC só vale para os cursos com certificado da FACOP. */}
-      <div className="mt-8 flex justify-center">
-        {course.showCertificationSeals ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src="/selos-mec-iso.svg" alt={t("selosAlt")} className="h-24 opacity-80" />
-        ) : (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src="/selo-iso-9001-azul.png" alt={t("seloIsoAlt")} width={96} height={96} className="h-24 w-24" />
-        )}
       </div>
     </div>
   );
