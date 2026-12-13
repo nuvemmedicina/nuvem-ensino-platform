@@ -61,8 +61,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     lc.shortDesc ??
     `Curso ${lc.title}: ${course.hours}h de formação teórico-prática. NU.V.E.M Ensino, certificação ISO 9001.`;
 
+  // Capa recomprimida em JPG 1200×630 (app/api/og/curso): o WhatsApp não mostra
+  // imagem pesada, e as capas originais passam de 1 MB.
+  const versaoCapa = course.thumbnailUrl?.split("/").pop()?.split(".")[0];
   const ogImage = course.thumbnailUrl
-    ? { url: course.thumbnailUrl, width: 1200, height: 630, alt: lc.title }
+    ? { url: `/api/og/curso/${slug}?v=${versaoCapa}`, width: 1200, height: 630, alt: lc.title, type: "image/jpeg" }
     : { url: `/cursos/${slug}/opengraph-image`, width: 1200, height: 630, alt: lc.title };
 
   const canonicalPt = `/cursos/${slug}`;
@@ -84,6 +87,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     openGraph: {
       type: "website",
+      siteName: "NU.V.E.M Ensino",
       title: lc.title,
       description,
       url: canonical,
