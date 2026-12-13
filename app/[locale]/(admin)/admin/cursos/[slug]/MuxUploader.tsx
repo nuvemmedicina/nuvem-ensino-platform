@@ -93,16 +93,20 @@ export function MuxUploader({ lessonId }: Props) {
 
   return (
     <div className="mt-2">
-      {/* Drop zone */}
+      {/* Botão de envio */}
       {state.status === "idle" && (
-        <button
-          type="button"
-          onClick={() => inputRef.current?.click()}
-          className="w-full flex flex-col items-center gap-2 py-4 border-2 border-dashed border-border rounded-lg hover:border-primary/50 hover:bg-primary/5 transition-colors text-muted cursor-pointer"
-        >
-          <Upload className="w-5 h-5" />
-          <span className="font-sans text-xs">Clique para enviar vídeo via Mux</span>
-          <span className="font-sans text-[10px] text-muted/60">MP4, MOV, MKV · qualquer tamanho</span>
+        <div className="flex flex-col items-start gap-2">
+          <button
+            type="button"
+            onClick={() => inputRef.current?.click()}
+            className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-full bg-primary text-white font-sans text-sm font-semibold shadow-sm hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors"
+          >
+            <Upload className="w-4 h-4" aria-hidden="true" />
+            Escolher vídeo e enviar
+          </button>
+          <p className="font-sans text-xs text-muted">
+            MP4, MOV ou MKV, de qualquer tamanho. Arquivos grandes demoram: deixe esta aba aberta até chegar a 100%.
+          </p>
           <input
             ref={inputRef}
             type="file"
@@ -111,19 +115,20 @@ export function MuxUploader({ lessonId }: Props) {
             onChange={(e) => {
               const file = e.target.files?.[0];
               if (file) handleFile(file);
+              e.target.value = "";
             }}
           />
-        </button>
+        </div>
       )}
 
       {/* Uploading */}
       {state.status === "uploading" && (
         <div className="flex flex-col gap-2 py-3">
           <div className="flex items-center justify-between">
-            <span className="font-sans text-xs text-muted">Enviando para Mux…</span>
-            <span className="font-sans text-xs font-semibold text-primary">{state.progress}%</span>
+            <span className="font-sans text-sm text-foreground">Enviando o vídeo… não feche esta aba</span>
+            <span className="font-sans text-sm font-semibold text-primary tabular-nums">{state.progress}%</span>
           </div>
-          <div className="w-full h-1.5 bg-border rounded-full overflow-hidden">
+          <div className="w-full h-2.5 bg-border rounded-full overflow-hidden" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={state.progress} aria-label="Envio do vídeo">
             <div
               className="h-full bg-primary rounded-full transition-all duration-300"
               style={{ width: `${state.progress}%` }}
@@ -153,16 +158,17 @@ export function MuxUploader({ lessonId }: Props) {
       {/* Error */}
       {state.status === "error" && (
         <div className="flex items-center justify-between gap-2 py-3">
-          <div className="flex items-center gap-2 text-red-500">
+          <div className="flex items-center gap-2 text-red-700">
             <AlertCircle className="w-4 h-4 shrink-0" />
-            <span className="font-sans text-xs">{state.message}</span>
+            <span className="font-sans text-sm">{state.message}</span>
           </div>
           <button
             type="button"
             onClick={() => setState({ status: "idle" })}
-            className="text-muted hover:text-foreground"
+            className="inline-flex items-center gap-1.5 min-h-[40px] px-4 rounded-full border border-border bg-white font-sans text-sm font-semibold text-foreground hover:border-primary/40"
           >
-            <X className="w-4 h-4" />
+            <X className="w-4 h-4" aria-hidden="true" />
+            Tentar de novo
           </button>
         </div>
       )}

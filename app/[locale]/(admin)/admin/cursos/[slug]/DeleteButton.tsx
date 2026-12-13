@@ -9,9 +9,11 @@ interface Props {
   className?: string;
   /** Nome do botão para leitores de tela e dica ao passar o mouse. */
   rotulo?: string;
+  /** Mostra o rótulo escrito ao lado da lixeira, e não só o ícone. */
+  comTexto?: boolean;
 }
 
-export function DeleteButton({ action, confirm: confirmMsg, className, rotulo = "Excluir" }: Props) {
+export function DeleteButton({ action, confirm: confirmMsg, className, rotulo = "Excluir", comTexto = false }: Props) {
   const [pending, startTransition] = useTransition();
 
   return (
@@ -19,7 +21,7 @@ export function DeleteButton({ action, confirm: confirmMsg, className, rotulo = 
       type="button"
       disabled={pending}
       className={className}
-      aria-label={rotulo}
+      aria-label={comTexto ? undefined : rotulo}
       title={rotulo}
       onClick={() => {
         if (!window.confirm(confirmMsg)) return;
@@ -27,6 +29,7 @@ export function DeleteButton({ action, confirm: confirmMsg, className, rotulo = 
       }}
     >
       <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
+      {comTexto && <span>{rotulo}</span>}
     </button>
   );
 }

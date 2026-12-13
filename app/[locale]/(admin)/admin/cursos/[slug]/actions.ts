@@ -208,14 +208,17 @@ export async function createModule(courseId: string, courseSlug: string, formDat
   await requireAdmin();
   const existing = await prisma.module.findMany({ where: { courseId }, select: { order: true } });
   const maxOrder = existing.reduce((m, r) => Math.max(m, r.order), 0);
-  await prisma.module.create({
+  const novo = await prisma.module.create({
     data: {
       courseId,
       title: formData.get("title") as string,
       order: maxOrder + 1,
     },
+    select: { id: true },
   });
   revalidatePath(`/admin/cursos/${courseSlug}`);
+  // Abre o módulo recém-criado, onde fica o próximo passo (criar o tema).
+  redirect(`/admin/cursos/${courseSlug}?aba=conteudo&item=modulo:${novo.id}`);
 }
 
 export async function createLesson(moduleId: string, courseSlug: string, formData: FormData) {
@@ -239,14 +242,17 @@ export async function createTopic(moduleId: string, courseSlug: string, formData
   await requireAdmin();
   const existing = await prisma.topic.findMany({ where: { moduleId }, select: { order: true } });
   const maxOrder = existing.reduce((m, r) => Math.max(m, r.order), 0);
-  await prisma.topic.create({
+  const novo = await prisma.topic.create({
     data: {
       moduleId,
       title: formData.get("title") as string,
       order: maxOrder + 1,
     },
+    select: { id: true },
   });
   revalidatePath(`/admin/cursos/${courseSlug}`);
+  // Abre o tema recém-criado, onde fica o próximo passo (criar a aula).
+  redirect(`/admin/cursos/${courseSlug}?aba=conteudo&item=tema:${novo.id}`);
 }
 
 export async function updateTopic(topicId: string, courseSlug: string, formData: FormData) {
@@ -273,7 +279,7 @@ export async function createLessonUnderTopic(
   await requireAdmin();
   const existing = await prisma.lesson.findMany({ where: { topicId }, select: { order: true } });
   const maxOrder = existing.reduce((m, r) => Math.max(m, r.order), 0);
-  await prisma.lesson.create({
+  const nova = await prisma.lesson.create({
     data: {
       moduleId,
       topicId,
@@ -282,8 +288,11 @@ export async function createLessonUnderTopic(
       order:    maxOrder + 1,
       type:     "VIDEO",
     },
+    select: { id: true },
   });
   revalidatePath(`/admin/cursos/${courseSlug}`);
+  // Abre a aula recém-criada, já com o envio do vídeo no topo.
+  redirect(`/admin/cursos/${courseSlug}?aba=conteudo&item=aula:${nova.id}`);
 }
 
 export async function deleteLesson(lessonId: string, courseSlug: string) {
