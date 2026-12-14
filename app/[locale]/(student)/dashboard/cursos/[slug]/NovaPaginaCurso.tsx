@@ -237,8 +237,10 @@ export async function NovaPaginaCurso(props: NovaPaginaCursoProps) {
     course.modules.find((m) => liberado(m, agora))?.id;
 
   const abaClasse = (ativa: boolean) =>
-    `font-sans text-[15px] px-5 min-h-[46px] inline-flex items-center rounded-t-xl transition-colors ${
-      ativa ? "bg-background text-canvas font-semibold" : "text-white/70 hover:text-white"
+    `font-sans text-[15px] px-4 sm:px-5 min-h-[46px] inline-flex items-center border transition-colors ${
+      ativa
+        ? "rounded-t-xl border-transparent bg-background text-canvas font-semibold"
+        : "rounded-xl border-white/25 bg-white/[0.04] text-white/80 hover:border-white/45 hover:bg-white/[0.08] hover:text-white"
     }`;
 
   return (
@@ -319,7 +321,7 @@ export async function NovaPaginaCurso(props: NovaPaginaCursoProps) {
               ))}
           </div>
 
-          <nav aria-label={t("secoes")} className="flex flex-wrap gap-1 mt-3 -mb-px">
+          <nav aria-label={t("secoes")} className="flex flex-wrap gap-1.5 mt-3 -mb-px">
             {ABAS.map((a) => (
               <Link key={a} href={linkAba(a)} scroll={false} aria-current={aba === a ? "page" : undefined} className={abaClasse(aba === a)}>
                 {t(`abas.${a}`)}
