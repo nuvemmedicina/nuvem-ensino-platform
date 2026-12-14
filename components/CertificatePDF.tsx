@@ -8,6 +8,7 @@
   Image,
 } from "@react-pdf/renderer";
 import path from "path";
+import * as fontkit from "fontkit";
 
 // ── Fontes ──────────────────────────────────────────────────────────────────
 Font.register({
@@ -18,10 +19,29 @@ Font.register({
   ],
 });
 
-Font.register({
-  family: "GreatVibes",
-  src: path.join(process.cwd(), "public", "fonts", "GreatVibes-Regular.ttf"),
-});
+const GREAT_VIBES = path.join(process.cwd(), "public", "fonts", "GreatVibes-Regular.ttf");
+Font.register({ family: "GreatVibes", src: GREAT_VIBES });
+
+// ── Tamanho do nome ─────────────────────────────────────────────────────────
+// O nome cabe numa linha só, na largura do traço dourado: nomes curtos ficam
+// em 44 pt e os longos diminuem até 24 pt. Só abaixo disso quebra a linha.
+const NOME_MAX = 44;
+const NOME_MIN = 24;
+// Coluna esquerda: 65% da página A4 deitada (841,89 pt) menos o recuo
+// (48 + 28); o traço tem 90% disso. Folga de 3% para não encostar na borda.
+const LARGURA_NOME = (841.89 * 0.65 - 76) * 0.9 * 0.97;
+let fonteNome: fontkit.Font | null = null;
+function tamanhoDoNome(nome: string): number {
+  try {
+    fonteNome ??= fontkit.openSync(GREAT_VIBES) as fontkit.Font;
+    const unidades = fonteNome.layout(nome).glyphs.reduce((t, g) => t + g.advanceWidth, 0);
+    const larguraEm1pt = unidades / fonteNome.unitsPerEm;
+    if (larguraEm1pt <= 0) return NOME_MAX;
+    return Math.max(NOME_MIN, Math.min(NOME_MAX, Math.floor((LARGURA_NOME / larguraEm1pt) * 2) / 2));
+  } catch {
+    return nome.length > 22 ? 36 : NOME_MAX;
+  }
+}
 
 // Sem hifenização automática: ela partia palavras em português no meio
 // ("inter-pretação") ao justificar o texto.
@@ -85,7 +105,7 @@ const s = StyleSheet.create({
 
   studentName: {
     fontFamily: "GreatVibes",
-    fontSize: 54,
+    fontSize: NOME_MAX,
     color: C.dark,
     marginBottom: 4,
   },
@@ -312,7 +332,7 @@ export function CertificatePDF({
               {"ESTE CERTIFICADO É ORGULHOSAMENTE\nAPRESENTADO A"}
             </Text>
 
-            <Text style={s.studentName}>{studentName}</Text>
+            <Text style={[s.studentName, { fontSize: tamanhoDoNome(studentName) }]}>{studentName}</Text>
             <View style={s.nameUnderline} />
 
             {/* Texto principal: mesma largura do traço dourado, justificado */}
