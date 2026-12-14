@@ -208,7 +208,7 @@ const s = StyleSheet.create({
     flexDirection: "column",
     alignItems: "center",
     justifyContent: "space-between",
-    paddingTop: 30,
+    paddingTop: 38,
     paddingBottom: 40,
     paddingRight: 30,
     paddingLeft: 10,
@@ -239,7 +239,6 @@ type Props = {
   instructorSignature?: string;
   directorSignature?: string;
   isInstructorDirector?: boolean;
-  isoSeal?: string;
   logoUri?: string;
   backgroundUri?: string;
 };
@@ -271,7 +270,6 @@ export function CertificatePDF({
   instructorSignature,
   directorSignature,
   isInstructorDirector,
-  isoSeal,
   logoUri,
   backgroundUri,
 }: Props) {
@@ -404,27 +402,11 @@ export function CertificatePDF({
             {/* Linha divisória vertical dourada */}
             <View style={s.divider} />
 
-            {/* Selo ISO 9001 */}
-            {isoSeal ? (
-              <Image
-                src={isoSeal}
-                style={{ width: 80, height: 80, objectFit: "contain" }}
-              />
-            ) : (
-              <View style={{
-                width: 80, height: 80, borderRadius: 40,
-                backgroundColor: C.gold, alignItems: "center", justifyContent: "center",
-              }}>
-                <Text style={{ fontFamily: "Helvetica", fontWeight: "bold", fontSize: 14, color: "#fff" }}>ISO</Text>
-                <Text style={{ fontFamily: "Helvetica", fontWeight: "bold", fontSize: 12, color: "#fff" }}>9001</Text>
-              </View>
-            )}
-
             {/* Logo oficial */}
             {logoUri ? (
               <Image
                 src={logoUri}
-                style={{ width: 130, height: 90, objectFit: "contain" }}
+                style={{ width: 170, height: 118, objectFit: "contain" }}
               />
             ) : (
               <View style={{ alignItems: "center" }}>

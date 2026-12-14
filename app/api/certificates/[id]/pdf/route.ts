@@ -102,14 +102,6 @@ export async function GET(req: NextRequest, { params }: Props) {
   const VERA_INSTRUCTOR_ID = "cmp5k8bwg0004lk8nx8hx1kb1";
   const isInstructorDirector = cert.enrollment.course.instructor?.id === VERA_INSTRUCTOR_ID;
 
-  // ── Selo ISO 9001 ────────────────────────────────────────────────────────
-  const isoSeal =
-    loadPublicImage("selo-iso-9001.png") ||
-    loadPublicImage("selo-iso-9001.jpg") ||
-    loadPublicImage("selo-iso9001.png") ||
-    loadPublicImage("selo-iso9001.jpg") ||
-    undefined;
-
   // ── Logo oficial ─────────────────────────────────────────────────────────
   const logoUri =
     loadPublicImage("logo.png") ||
@@ -151,7 +143,6 @@ export async function GET(req: NextRequest, { params }: Props) {
       instructorSignature,
       directorSignature,
       isInstructorDirector,
-      isoSeal,
       logoUri,
       backgroundUri,
     })
