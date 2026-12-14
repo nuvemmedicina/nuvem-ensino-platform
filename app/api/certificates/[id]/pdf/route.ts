@@ -116,6 +116,9 @@ export async function GET(req: NextRequest, { params }: Props) {
     loadPublicImage("logo.svg") ||
     undefined;
 
+  // ── Fundo padrão (public/fundos/certificado.png) ─────────────────────────
+  const backgroundUri = loadPublicImage("fundos/certificado.png") || undefined;
+
   // ── QR Code — aponta para /verificar com o código do certificado ─────────
   const codeDisplay = cert.code.slice(0, 16).toUpperCase();
   const verifyUrl = `${APP_URL}/verificar?codigo=${codeDisplay}`;
@@ -126,7 +129,7 @@ export async function GET(req: NextRequest, { params }: Props) {
       margin: 1,
       color: {
         dark: "#00475e",   // teal (igual à paleta do certificado)
-        light: "#f5f3ec",  // offwhite (fundo do certificado)
+        light: "#ffffff00", // transparente, para não fazer caixa sobre o fundo
       },
     });
   } catch {
@@ -150,6 +153,7 @@ export async function GET(req: NextRequest, { params }: Props) {
       isInstructorDirector,
       isoSeal,
       logoUri,
+      backgroundUri,
     })
   );
 

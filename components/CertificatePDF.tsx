@@ -44,14 +44,13 @@ const s = StyleSheet.create({
     flexDirection: "column",
   },
 
-  // Barra dourada no topo esquerdo
-  topGoldAccent: {
+  // Fundo padrão da NU.V.E.M Ensino (degradê névoa, nuvem e faixa dourada)
+  background: {
     position: "absolute",
     top: 0,
     left: 0,
-    width: 200,
-    height: 3.5,
-    backgroundColor: C.gold,
+    width: 842,
+    height: 596,
   },
 
   // Layout principal: duas colunas
@@ -66,7 +65,7 @@ const s = StyleSheet.create({
     paddingLeft: 48,
     paddingRight: 28,
     paddingTop: 38,
-    paddingBottom: 28,
+    paddingBottom: 36,
     flexDirection: "column",
   },
 
@@ -200,6 +199,7 @@ const s = StyleSheet.create({
     fontWeight: "bold",
     fontSize: 6.5,
     color: C.offwhite,
+    opacity: 0,
   },
 
   // ── Coluna direita ───────────────────────────────────────────────────────
@@ -209,7 +209,7 @@ const s = StyleSheet.create({
     alignItems: "center",
     justifyContent: "space-between",
     paddingTop: 30,
-    paddingBottom: 30,
+    paddingBottom: 40,
     paddingRight: 30,
     paddingLeft: 10,
   },
@@ -241,6 +241,7 @@ type Props = {
   isInstructorDirector?: boolean;
   isoSeal?: string;
   logoUri?: string;
+  backgroundUri?: string;
 };
 
 function formatDate(date: Date): string {
@@ -249,6 +250,12 @@ function formatDate(date: Date): string {
     month: "long",
     year: "numeric",
   }).format(new Date(date));
+}
+
+// A Helvetica do PDF não tem os números subscritos (H₂, CH₄): eles saíam
+// quebrados e a vírgula seguinte encavalava no texto. Usa números normais.
+function semSubscrito(texto: string): string {
+  return texto.replace(/[\u2080-\u2089]/g, (c) => String(c.charCodeAt(0) - 0x2080));
 }
 
 // ── Componente principal ─────────────────────────────────────────────────────
@@ -266,7 +273,10 @@ export function CertificatePDF({
   isInstructorDirector,
   isoSeal,
   logoUri,
+  backgroundUri,
 }: Props) {
+  courseTitle = semSubscrito(courseTitle);
+  courseDescription = courseDescription && semSubscrito(courseDescription);
   const dateStr = formatDate(issueDate);
   const description =
     courseDescription ||
@@ -282,8 +292,8 @@ export function CertificatePDF({
     >
       <Page size="A4" orientation="landscape" style={s.page}>
 
-        {/* Acento dourado no topo esquerdo */}
-        <View style={s.topGoldAccent} />
+        {/* Fundo padrão */}
+        {backgroundUri && <Image src={backgroundUri} style={s.background} fixed />}
 
         <View style={s.mainRow}>
 
