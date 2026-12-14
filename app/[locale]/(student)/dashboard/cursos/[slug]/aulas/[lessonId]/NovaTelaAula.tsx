@@ -8,7 +8,6 @@ import MuxPlayer from "@mux/mux-player-react";
 import { Award, BookOpen, Check, ChevronLeft, FileDown, Link2, ListVideo, PlayCircle, X } from "lucide-react";
 import { saveNote } from "../../noteActions";
 import QuizPanel from "../../QuizPanel";
-import CommentSection from "../../CommentSection";
 import { LessonFeedbackBar } from "./LessonFeedbackBar";
 import { ConviteAvaliacao } from "./ConviteAvaliacao";
 
@@ -60,7 +59,7 @@ type Props = {
   jaAvaliouCurso: boolean;
 };
 
-const ABAS = ["resumo", "materiais", "anotacoes", "discussao"] as const;
+const ABAS = ["resumo", "materiais", "anotacoes"] as const;
 type Aba = (typeof ABAS)[number];
 
 function bloqueado(m: Modulo) {
@@ -568,14 +567,6 @@ export default function NovaTelaAula(props: Props) {
                 </div>
               )}
 
-              {aba === "discussao" && (
-                <CommentSection
-                  lessonId={currentLessonId}
-                  currentUserId={props.currentUserId}
-                  currentUserRole={props.currentUserRole}
-                  currentUserName={props.currentUserName}
-                />
-              )}
             </div>
           </section>
         </main>
