@@ -23,6 +23,10 @@ Font.register({
   src: path.join(process.cwd(), "public", "fonts", "GreatVibes-Regular.ttf"),
 });
 
+// Sem hifenização automática: ela partia palavras em português no meio
+// ("inter-pretação") ao justificar o texto.
+Font.registerHyphenationCallback((word) => [word]);
+
 // ── Paleta ───────────────────────────────────────────────────────────────────
 const C = {
   teal:     "#00475e",
@@ -91,6 +95,12 @@ const s = StyleSheet.create({
     height: 1.5,
     backgroundColor: C.gold,
     marginBottom: 18,
+  },
+
+  // Largura do traço dourado: o texto começa e termina junto com ele
+  textBlock: {
+    width: "90%",
+    textAlign: "justify",
   },
 
   bodyNormal: {
@@ -305,8 +315,8 @@ export function CertificatePDF({
             <Text style={s.studentName}>{studentName}</Text>
             <View style={s.nameUnderline} />
 
-            {/* Texto principal */}
-            <View>
+            {/* Texto principal: mesma largura do traço dourado, justificado */}
+            <View style={s.textBlock}>
               <Text style={s.bodyNormal}>
                 {"que concluiu com sucesso o "}
                 <Text style={s.bodyBold}>{courseTitle}</Text>
@@ -317,7 +327,7 @@ export function CertificatePDF({
             </View>
 
             {/* Descrição */}
-            <Text style={s.descText}>{description}</Text>
+            <Text style={[s.descText, s.textBlock]}>{description}</Text>
 
             {/* ── RODAPÉ ──────────────────────────────────────────── */}
             <View style={s.footer}>
