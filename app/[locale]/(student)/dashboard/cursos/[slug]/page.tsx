@@ -167,7 +167,7 @@ export default async function CourseOverviewPage({ params, searchParams }: Props
     prisma.courseReference.findMany({
       where: { courseId: course.id },
       orderBy: { order: "asc" },
-      select: { id: true, title: true, fileUrl: true },
+      select: { id: true, title: true, fileUrl: true, apostila: true },
     }),
     // Inclui a aula que já começou e ainda não terminou
     prisma.liveSession.findFirst({

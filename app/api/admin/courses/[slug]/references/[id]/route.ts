@@ -9,6 +9,23 @@ async function requireAdmin() {
   return session?.user?.id && (role === "ADMIN" || role === "INSTRUCTOR" || role === "EDITOR");
 }
 
+// Muda o arquivo de coluna na aba Materiais: apostila/material ou artigo.
+export async function PATCH(
+  req: NextRequest,
+  { params }: { params: Promise<{ slug: string; id: string }> },
+) {
+  if (!await requireAdmin()) return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
+  const { slug, id } = await params;
+  const body = await req.json().catch(() => null);
+  if (typeof body?.apostila !== "boolean") return NextResponse.json({ error: "Dados inválidos" }, { status: 400 });
+  const { count } = await prisma.courseReference.updateMany({
+    where: { id, course: { slug } },
+    data: { apostila: body.apostila },
+  });
+  if (count === 0) return NextResponse.json({ error: "Não encontrado" }, { status: 404 });
+  return NextResponse.json({ ok: true });
+}
+
 export async function DELETE(
   _req: NextRequest,
   { params }: { params: Promise<{ slug: string; id: string }> },

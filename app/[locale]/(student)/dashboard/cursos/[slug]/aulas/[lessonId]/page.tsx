@@ -207,7 +207,7 @@ export default async function LessonPage({ params }: Props) {
       currentUserId={session.user.id}
       currentUserRole={role}
       currentUserName={session.user.name ?? null}
-      referencias={courseReferences.map((r) => ({ id: r.id, title: r.title, fileUrl: r.fileUrl }))}
+      referencias={courseReferences.map((r) => ({ id: r.id, title: r.title, fileUrl: r.fileUrl, apostila: r.apostila }))}
       feedbackAtual={feedbackAtual}
       jaAvaliouCurso={!!avaliacao}
     />

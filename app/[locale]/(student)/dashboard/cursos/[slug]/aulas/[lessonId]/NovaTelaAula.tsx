@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import MuxPlayer from "@mux/mux-player-react";
 import { Award, BookOpen, Check, ChevronLeft, FileDown, Link2, ListVideo, PlayCircle, X } from "lucide-react";
+import { tipoDoArquivo } from "@/lib/tipoDoArquivo";
 import { saveNote } from "../../noteActions";
 import QuizPanel from "../../QuizPanel";
 import { LessonFeedbackBar } from "./LessonFeedbackBar";
@@ -54,7 +55,7 @@ type Props = {
   currentUserId: string;
   currentUserRole: string;
   currentUserName: string | null;
-  referencias: { id: string; title: string; fileUrl: string }[];
+  referencias: { id: string; title: string; fileUrl: string; apostila: boolean }[];
   feedbackAtual: { useful: boolean; suggestion: string | null } | null;
   jaAvaliouCurso: boolean;
 };
@@ -113,6 +114,8 @@ export default function NovaTelaAula(props: Props) {
   const proxima = idx >= 0 && idx < liberadas.length - 1 ? liberadas[idx + 1] : null;
   const modulo = modules.find((m) => m.topics.some((tp) => tp.lessons.some((a) => a.id === currentLessonId)));
   const topico = modulo?.topics.find((tp) => tp.lessons.some((a) => a.id === currentLessonId));
+  const materiais = props.referencias.filter((r) => r.apostila);
+  const artigos = props.referencias.filter((r) => !r.apostila);
 
   // Mesmo número da página do curso: todas as aulas, inclusive as de módulos
   // ainda fechados, porque é esse total que vale para o certificado.
@@ -521,13 +524,29 @@ export default function NovaTelaAula(props: Props) {
                       </a>
                     </li>
                   )}
-                  {props.referencias.length > 0 && (
+                  {materiais.map((r) => (
+                    <li key={r.id} className="border-b border-border">
+                      <a
+                        href={`/api/references/${r.id}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-between gap-3 py-3 hover:text-primary"
+                      >
+                        <span className="flex items-center gap-2.5 font-sans text-[15px] text-foreground">
+                          <FileDown className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
+                          {r.title}
+                        </span>
+                        <span className="font-sans text-xs font-semibold text-primary shrink-0">{tipoDoArquivo(r.fileUrl)}</span>
+                      </a>
+                    </li>
+                  ))}
+                  {artigos.length > 0 && (
                     <li className="pt-4">
                       <p className="font-sans text-sm font-semibold text-foreground mb-1">
-                        {t("referencias")} · {props.referencias.length}
+                        {t("referencias")} · {artigos.length}
                       </p>
                       <ul>
-                        {props.referencias.map((r) => (
+                        {artigos.map((r) => (
                           <li key={r.id}>
                             <a
                               href={`/api/references/${r.id}`}
