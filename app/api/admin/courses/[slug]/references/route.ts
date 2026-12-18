@@ -25,6 +25,7 @@ const createSchema = z.object({
   title: z.string().min(1),
   fileUrl: z.string().url(),
   fileSize: z.number().int().optional(),
+  apostila: z.boolean().optional(),
 });
 
 export async function POST(req: NextRequest, { params }: { params: Promise<{ slug: string }> }) {

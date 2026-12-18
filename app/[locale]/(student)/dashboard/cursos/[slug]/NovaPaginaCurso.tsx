@@ -21,6 +21,7 @@ import {
   Video,
 } from "lucide-react";
 import { moduleColor } from "@/lib/moduleColors";
+import { tipoDoArquivo } from "@/lib/tipoDoArquivo";
 import { ModuleQuizPanel } from "./ModuleQuizPanel";
 import { TreinoPanel } from "./TreinoPanel";
 import { DominioTemas } from "./DominioTemas";
@@ -105,7 +106,7 @@ export type NovaPaginaCursoProps = {
   aoVivo: { title: string; startAt: Date; endAt: Date; meetUrl: string | null; calendarUrl: string } | null;
   dominioTemas: Parameters<typeof DominioTemas>[0]["temas"];
   certificadoId: string | null;
-  referencias: { id: string; title: string; fileUrl: string }[];
+  referencias: { id: string; title: string; fileUrl: string; apostila: boolean }[];
   whatsappUrl: string | null;
   temJogo: boolean;
 };
@@ -164,6 +165,7 @@ export async function NovaPaginaCurso(props: NovaPaginaCursoProps) {
 
   // ── Números do curso ──
   const todasAulas = course.modules.flatMap((m) => m.topics.flatMap((tp) => tp.lessons));
+  const artigos = props.referencias.filter((r) => !r.apostila);
   const totalAulas = todasAulas.length;
   const aulasFeitas = todasAulas.filter((a) => progressMap[a.id]).length;
   const pct = totalAulas ? Math.round((aulasFeitas / totalAulas) * 100) : 0;
@@ -636,7 +638,8 @@ export async function NovaPaginaCurso(props: NovaPaginaCursoProps) {
                   const apostilas = course.modules.flatMap((m) =>
                     liberado(m, agora) ? m.topics.filter((tp) => tp.apostilaUrl).map((tp) => ({ m, tp })) : [],
                   );
-                  if (apostilas.length === 0) return <p className="font-sans text-sm text-muted">{t("materiais.apostilasVazio")}</p>;
+                  const materiais = props.referencias.filter((r) => r.apostila);
+                  if (apostilas.length + materiais.length === 0) return <p className="font-sans text-sm text-muted">{t("materiais.apostilasVazio")}</p>;
                   return (
                     <ul>
                       {apostilas.map(({ m, tp }) => (
@@ -655,20 +658,33 @@ export async function NovaPaginaCurso(props: NovaPaginaCursoProps) {
                           </a>
                         </li>
                       ))}
+                      {materiais.map((r) => (
+                        <li key={r.id} className="border-t border-border first:border-t-0">
+                          <a
+                            href={`/api/references/${r.id}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center justify-between gap-3 py-3 hover:text-primary"
+                          >
+                            <span className="font-sans text-[15px] text-foreground">{r.title}</span>
+                            <span className="font-sans text-xs font-semibold text-primary shrink-0">{tipoDoArquivo(r.fileUrl)}</span>
+                          </a>
+                        </li>
+                      ))}
                     </ul>
                   );
                 })()}
               </section>
 
               <div className="flex flex-col gap-4">
-                {props.referencias.length > 0 && (
+                {artigos.length > 0 && (
                   <section className="bg-surface border border-border rounded-2xl p-5">
                     <h2 className="font-sans text-lg font-semibold text-foreground">
-                      {t("materiais.referencias")} · {props.referencias.length}
+                      {t("materiais.referencias")} · {artigos.length}
                     </h2>
                     <p className="font-sans text-sm text-muted mb-2">{t("materiais.referenciasTexto")}</p>
                     <ul>
-                      {props.referencias.map((r) => (
+                      {artigos.map((r) => (
                         <li key={r.id} className="border-t border-border first:border-t-0">
                           <a
                             href={`/api/references/${r.id}`}

@@ -288,6 +288,8 @@ model CourseReference {
   fileUrl   String
   fileSize  Int? // bytes
   order     Int      @default(0)
+  // true = apostila, slides ou modelo do curso (coluna Apostilas); false = artigo (Referências científicas)
+  apostila  Boolean  @default(false)
   createdAt DateTime @default(now())
 
   course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
