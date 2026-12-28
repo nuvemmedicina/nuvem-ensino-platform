@@ -743,14 +743,24 @@
 .pg-curta .pg-topo { margin: 0; }
 .lv { background: linear-gradient(180deg, #fff calc(100% - 240px), var(--claro)); padding-top: 28px; padding-bottom: 36px; }
 .lv h2 { font-size: clamp(24px, 2.2vw, 28px); }
-.lv ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 36px; margin: 24px 0 64px; }
-.lv li { display: flex; gap: 18px; }
-.lv li img, .lv-lancamento img { flex: none; width: 128px; height: auto; align-self: start; aspect-ratio: 7 / 10; object-fit: cover; border-radius: 8px; box-shadow: 0 0 0 1px rgb(0 71 94 / 0.1), 0 16px 26px -16px rgb(0 42 56 / 0.55); }
-.lv li > div { display: flex; flex-direction: column; align-items: start; min-width: 0; }
-.lv h3 { font-size: 18px; font-weight: 500; line-height: 1.35; overflow-wrap: break-word; }
-.lv li p { margin-top: 6px; font-size: 16px; line-height: 1.45; }
-.lv .ab-botao { margin-top: 14px; min-height: 45px; padding: 0 14px; font-size: 15px; white-space: nowrap; }
+.lv ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 24px; margin: 24px 0 64px; }
+/* O texto tem a altura da capa: o título começa no topo e o botão termina na base */
+.lv li { --capa: 144px; display: flex; gap: 16px; }
+.lv li img { width: var(--capa); }
+.lv-lancamento img { width: 128px; }
+.lv li img, .lv-lancamento img { flex: none; height: auto; align-self: start; aspect-ratio: 7 / 10; object-fit: cover; border-radius: 8px; box-shadow: 0 0 0 1px rgb(0 71 94 / 0.1), 0 16px 26px -16px rgb(0 42 56 / 0.55); }
+.lv li > div { display: flex; flex-direction: column; align-items: start; align-self: start; min-width: 0; min-height: calc(var(--capa) * 10 / 7); }
+.lv h3 { font-size: 16px; font-weight: 500; line-height: 1.25; overflow-wrap: break-word; }
+.lv li p { margin-top: 4px; font-size: 15px; line-height: 1.3; }
+.lv li :is(h3, p):nth-last-child(2) { margin-bottom: 7px; }
+.lv .ab-botao { position: relative; margin-top: auto; min-height: 37px; padding: 0 13px; font-size: 15px; white-space: nowrap; }
+/* A área de toque é maior que o desenho do botão */
+.lv .ab-botao::after { content: ""; position: absolute; inset: -5px 0; }
 :is(.lv, .lv-lancamento) .ab-botao svg { width: 17px; height: 17px; margin-left: 8px; flex: none; }
+@media (max-width: 1319.98px) {
+  .lv ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+  .lv li:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+}
 .lv .lv-aviso { max-width: 78ch; font-size: 16px; }
 .lv-lancamento { background: #fff; padding: 0 0 36px; }
 .lv-lancamento .in-caixa { display: flex; align-items: center; gap: 36px; padding: 32px 40px; border-radius: 32px; border: 1px solid #fff; background: linear-gradient(155deg, #fff, rgb(203 228 230 / 0.6)); box-shadow: 0 0 0 1px rgb(0 71 94 / 0.1), 0 28px 50px -34px rgb(0 42 56 / 0.5); }
@@ -809,6 +819,8 @@
 .ct-grade .ct-dado { font-size: 20px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
 .ct-grade .ct-dado + p { margin: 8px 0 18px; font-size: 16px; }
 .ct-grade address { font-style: normal; font-size: 16px; line-height: 1.55; margin-top: 4px; }
+.ct-grade address a { display: inline-block; transition: color 0.2s; }
+.ct-grade address a:hover { color: #0b7a94; }
 .ct-lugar { display: flex; flex-direction: column; padding: 8px; }
 .ct-lugar iframe { flex: 1; display: block; width: 100%; min-height: 300px; border: 0; border-radius: 19px; background: var(--agua); }
 .ct-lugar > div { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 18px; padding: 20px 18px 16px; }
@@ -835,8 +847,6 @@
   .it-lista .in-foto { grid-row: 1 / span 3; }
   .it-texto { grid-column: 2; grid-row: auto; }
   .it-mais > :first-child { margin-top: 0 !important; }
-  .lv ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
-  .lv li:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
   .sb-porque ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sb-numeros dl { grid-template-columns: repeat(3, auto); }
 }
@@ -864,7 +874,7 @@
   .it-quem p { font-size: 16px; }
   .it-quem .in-registro { font-size: 15px; }
   .lv ul { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-bottom: 48px; }
-  .lv li img { width: 112px; }
+  .lv li { --capa: 126px; }
   .lv-lancamento .in-caixa { flex-direction: column; align-items: start; gap: 22px; padding: 24px 22px; }
   .sb-fundadoras { gap: 14px; }
   .sb-iso { padding: 24px 22px; }
@@ -899,9 +909,7 @@
   .it-quem p, .sb-docentes ul li:nth-child(n) p, .sb-fundadoras { font-size: 15px; }
   .sb-docentes ul li:nth-child(n) { gap: 14px; }
   .sb-docentes ul li:nth-child(n) .in-foto { width: 88px; }
-  .lv li { gap: 14px; }
-  .lv li img { width: 84px; }
-  .lv h3 { font-size: 16px; }
+  .lv li { --capa: 104px; gap: 14px; }
   .lv .ab-botao { padding: 0 10px; font-size: 15px; white-space: normal; text-align: center; }
   .in-convite .ab-botao { padding: 0 10px; }
   .in-convite .in-caixa { padding: 24px 16px; }
@@ -914,7 +922,7 @@
 .site-publico > .rp::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 33px; background: var(--claro); border-radius: 0 0 32px 32px; }
 .rp ul { list-style: none; margin: 0; padding: 0; }
 .rp a { display: inline-block; padding: 6px 0; transition: color 0.2s; }
-.rp a:hover { color: #fff; text-decoration: underline; text-underline-offset: 5px; }
+.rp a:hover { color: #7fcfda; }
 .rp a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 4px; }
 .rp h2 { margin-bottom: 8px; font-size: 17px; font-weight: 600; color: #fff; }
 .rp h3 { margin-top: 12px; font-size: 15px; font-weight: 600; color: var(--agua); }
