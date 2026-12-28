@@ -80,6 +80,13 @@ export default async function Rodape({ locale, cursos }: { locale: string; curso
                 </li>
               ))}
             </ul>
+            <div className="rp-iso">
+              <Image src="/selo-iso-9001-azul.png" alt="" width={60} height={60} />
+              <p>
+                {t("iso.title")}
+                <span>{t("iso.subtitle")}</span>
+              </p>
+            </div>
           </div>
 
           <div className="rp-cursos">
@@ -117,13 +124,6 @@ export default async function Rodape({ locale, cursos }: { locale: string; curso
               <li><Link href="/privacidade">{t("links.privacy")}</Link></li>
               <li><Link href="/termos">{t("links.terms")}</Link></li>
             </ul>
-            <div className="rp-iso">
-              <Image src="/selo-iso-9001-azul.png" alt="" width={48} height={48} />
-              <p>
-                {t("iso.title")}
-                <span>{t("iso.subtitle")}</span>
-              </p>
-            </div>
           </div>
         </div>
 

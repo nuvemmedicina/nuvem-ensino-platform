@@ -184,7 +184,7 @@
     top: max(12px, env(safe-area-inset-top)); left: 16px; right: 16px;
     max-width: 720px; margin-inline: auto; padding: 6px; border-radius: 28px;
   }
-  .mn-vidro { -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); background-color: rgb(240 247 247 / 0.84); }
+  .mn-vidro { -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); background-color: rgb(244 249 249 / 0.95); }
   .mn[data-aberto="true"] .mn-vidro { background-color: rgb(244 249 249 / 0.97); }
   .mn-topo { justify-content: space-between; padding-left: 12px; }
   .mn-botao {
@@ -925,7 +925,11 @@
 .rp-redes a { display: grid; place-items: center; width: 45px; height: 45px; padding: 0; border-radius: 15px; border: 1px solid rgb(203 228 230 / 0.35); }
 .rp-redes a:hover { background: rgb(203 228 230 / 0.14); }
 .rp-redes svg { width: 20px; height: 20px; }
-.rp-iso { display: flex; align-items: center; gap: 12px; margin-top: 20px; font-size: 15px; line-height: 1.4; }
+/* Um fio separa um curso do outro: vários nomes ocupam duas linhas */
+.rp-cursos li + li { border-top: 1px solid rgb(203 228 230 / 0.16); }
+.rp-cursos li a { display: block; padding: 9px 0; line-height: 1.4; }
+.rp-cursos > div + div { margin-top: 18px; }
+.rp-iso { display: flex; align-items: center; gap: 14px; margin-top: 22px; font-size: 15px; line-height: 1.4; }
 .rp-iso p { font-weight: 600; color: #fff; }
 .rp-iso span { display: block; font-weight: 400; color: #dcecee; }
 .rp-legal { margin-top: 40px; padding-top: 20px; border-top: 1px solid rgb(203 228 230 / 0.22); font-size: 15px; color: #b9d0d3; }
@@ -934,7 +938,19 @@
 .rp-legal a { display: inline-flex; align-items: center; gap: 10px; margin-top: 10px; min-height: 45px; }
 .rp-legal img { height: 18px; width: auto; }
 @media (max-width: 999.98px) { .rp-colunas { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 639.98px) { .rp-colunas { gap: 30px 20px; } .rp-marca, .rp-cursos { grid-column: 1 / -1; } .rp-iso { flex-direction: column; align-items: start; } .rp { padding-bottom: 24px; } }
+@media (max-width: 639.98px) {
+  .rp { padding-bottom: 24px; }
+  .rp-colunas { gap: 36px 20px; }
+  .rp-marca, .rp-cursos { grid-column: 1 / -1; }
+  .rp-marca > p { max-width: none; }
+  .rp-iso { padding: 14px 16px; border-radius: 20px; background: rgb(203 228 230 / 0.09); }
+  /* Cada modalidade no seu quadro */
+  .rp-cursos h2 { margin-bottom: 12px; }
+  .rp-cursos > div { padding: 14px 16px 6px; border-radius: 20px; background: rgb(203 228 230 / 0.09); }
+  .rp-cursos > div + div { margin-top: 12px; }
+  .rp-cursos h3 { margin: 0 0 4px; }
+  .rp-cursos li a { padding: 12px 0; }
+}
 
 @media (min-width: 1240px) {
   .in-caixa, .rp-caixa { width: min(1200px, 100% - 252px); }
