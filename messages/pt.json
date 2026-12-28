@@ -6,7 +6,18 @@
     "nuchemMedicina": "NU.V.E.M Medicina",
     "signIn": "Entrar",
     "openMenu": "Abrir menu",
-    "books": "Livros"
+    "books": "Livros",
+    "home": "Início",
+    "instructors": "Instrutores",
+    "menu": "Menu",
+    "close": "Fechar",
+    "closeMenu": "Fechar menu",
+    "main": "Principal",
+    "language": "Idioma",
+    "online": "Online",
+    "inPerson": "Presencial",
+    "allCourses": "Ver todos os cursos",
+    "newTab": "abre em nova aba"
   },
   "footer": {
     "description": "Plataforma de formação médica com excelência em ensino clínico para profissionais de saúde.",
@@ -43,6 +54,12 @@
     }
   },
   "home": {
+    "opening": {
+      "cloud1": "A prática clínica vira conhecimento.",
+      "cloud2": "O conhecimento volta para a prática.",
+      "pause": "Pausar animação",
+      "resume": "Continuar animação"
+    },
     "hero": {
       "badge": "Plataforma de Formação Médica",
       "title": "Formação Médica Nacional e Internacional de",
@@ -87,6 +104,7 @@
       "explore": "Explorar cursos"
     },
     "featured": {
+      "free": "Gratuito",
       "title": "Cursos em Destaque",
       "subtitle": "Formações de alto impacto para a sua prática clínica",
       "viewAll": "Ver todos",
@@ -97,7 +115,9 @@
       "badge": "Corpo docente",
       "title": "Corpo docente com atuação clínica",
       "subtitle": "Médicos e fisioterapeutas com formação de alto nível e atuação clínica ativa nas suas especialidades",
-      "viewProfiles": "Ver perfil completo dos instrutores"
+      "viewProfiles": "Ver perfil completo dos instrutores",
+      "previous": "Instrutores anteriores",
+      "next": "Próximos instrutores"
     },
     "cta": {
       "title": "Pronto para evoluir na sua carreira?",
@@ -143,6 +163,15 @@
     }
   },
   "coursePage": {
+    "share": "Compartilhar",
+    "linkCopied": "Link copiado!",
+    "breadcrumb": "Você está em",
+    "priceOnline": "Acesso completo ao curso",
+    "priceInPerson": "Por pessoa, inclui todos os módulos",
+    "askWhatsapp": "Tirar dúvidas no WhatsApp",
+    "buyPartner": "Comprar no site parceiro",
+    "partnerNotice": "Você será redirecionado para a plataforma parceira.",
+    "enrolledOnly": "Acesso exclusivo para aluno matriculado",
     "enroll": "Matricular-se",
     "hours": "horas",
     "category": {
@@ -699,7 +728,10 @@
     "analyticsDesc": "Ajudam a entender como o site é usado, para melhorar a experiência.",
     "marketingTitle": "Cookies de publicidade",
     "marketingDesc": "Usados para mostrar anúncios mais relevantes em outros sites, sem identificar quem você é.",
-    "save": "Salvar preferências"
+    "save": "Salvar preferências",
+    "short": "Usamos cookies de medição e de publicidade.",
+    "accept": "Aceitar",
+    "choose": "Escolher"
   },
   "privacy": {
     "title": "Política de Privacidade",
