@@ -1,6 +1,8 @@
 import { setRequestLocale } from "next-intl/server";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import Menu from "@/components/site/Menu";
+import Rodape from "@/components/site/Rodape";
+import { cursosDoMenu } from "@/lib/cursosDoMenu";
+import "@/components/site/site.css";
 
 export default async function PublicLayout({
   children,
@@ -15,12 +17,13 @@ export default async function PublicLayout({
   // deixam de sair do cache.
   const { locale } = await params;
   setRequestLocale(locale);
+  const cursos = await cursosDoMenu(locale);
 
   return (
-    <div className="flex flex-col min-h-full bg-background">
-      <Header />
+    <div className="site-publico flex flex-col min-h-full bg-background">
+      <Menu cursos={cursos} />
       <main className="flex-1">{children}</main>
-      <Footer locale={locale} />
+      <Rodape locale={locale} cursos={cursos} />
     </div>
   );
 }

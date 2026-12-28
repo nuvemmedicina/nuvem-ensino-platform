@@ -6,7 +6,18 @@
     "nuchemMedicina": "NU.V.E.M Medicine",
     "signIn": "Sign In",
     "openMenu": "Open menu",
-    "books": "Books"
+    "books": "Books",
+    "home": "Home",
+    "instructors": "Instructors",
+    "menu": "Menu",
+    "close": "Close",
+    "closeMenu": "Close menu",
+    "main": "Main",
+    "language": "Language",
+    "online": "Online",
+    "inPerson": "In person",
+    "allCourses": "View all courses",
+    "newTab": "opens in a new tab"
   },
   "footer": {
     "description": "Medical education platform with excellence in clinical training for healthcare professionals.",
@@ -43,6 +54,12 @@
     }
   },
   "home": {
+    "opening": {
+      "cloud1": "Clinical practice becomes knowledge.",
+      "cloud2": "Knowledge returns to practice.",
+      "pause": "Pause animation",
+      "resume": "Resume animation"
+    },
     "hero": {
       "badge": "Medical Education Platform",
       "title": "National and International Medical Training of",
@@ -87,6 +104,7 @@
       "explore": "Explore courses"
     },
     "featured": {
+      "free": "Free",
       "title": "Featured Courses",
       "subtitle": "High-impact training for your clinical practice",
       "viewAll": "View all",
@@ -97,7 +115,9 @@
       "badge": "Faculty",
       "title": "Faculty with active clinical practice",
       "subtitle": "Physicians and physiotherapists with high-level training and active clinical practice in their specialties",
-      "viewProfiles": "View instructor full profiles"
+      "viewProfiles": "View instructor full profiles",
+      "previous": "Previous instructors",
+      "next": "Next instructors"
     },
     "cta": {
       "title": "Ready to advance your career?",
@@ -143,6 +163,15 @@
     }
   },
   "coursePage": {
+    "share": "Share",
+    "linkCopied": "Link copied!",
+    "breadcrumb": "You are in",
+    "priceOnline": "Full access to the course",
+    "priceInPerson": "Per person, all modules included",
+    "askWhatsapp": "Ask on WhatsApp",
+    "buyPartner": "Buy on partner site",
+    "partnerNotice": "You will be redirected to a partner platform.",
+    "enrolledOnly": "Exclusive access for enrolled students",
     "enroll": "Enroll",
     "hours": "hours",
     "category": {
@@ -699,7 +728,10 @@
     "analyticsDesc": "Help us understand how the site is used, to improve the experience.",
     "marketingTitle": "Advertising cookies",
     "marketingDesc": "Used to show more relevant ads on other sites, without identifying who you are.",
-    "save": "Save preferences"
+    "save": "Save preferences",
+    "short": "We use analytics and advertising cookies.",
+    "accept": "Accept",
+    "choose": "Choose"
   },
   "privacy": {
     "title": "Privacy Policy",

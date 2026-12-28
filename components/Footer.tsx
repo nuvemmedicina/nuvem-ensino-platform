@@ -185,7 +185,7 @@ export default async function Footer({ locale }: { locale: string }) {
             {/* Selo ISO 9001 */}
             <div className="flex items-center gap-3">
               <Image
-                src="/selo-iso-9001.png"
+                src="/selo-iso-9001-azul.png"
                 alt={t("iso.title")}
                 width={56}
                 height={56}

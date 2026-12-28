@@ -2,6 +2,7 @@
 import { prisma } from "@/lib/prisma";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { localizedCourse } from "@/lib/i18n-content";
+import { ofertaDoCartao } from "@/lib/oferta-do-cartao";
 import CatalogoCursos, { type CursoCatalogo } from "./CatalogoCursos";
 
 // Página guardada em cache e refeita no máximo a cada 5 minutos; os filtros
@@ -59,6 +60,7 @@ export default async function CursosPage({
       slug: course.slug,
       category: course.category,
       price: Number(course.price),
+      oferta: ofertaDoCartao(course, locale),
       hours: course.hours,
       totalSeats: course.totalSeats,
       reservedSeats: course.reservedSeats,
@@ -73,12 +75,12 @@ export default async function CursosPage({
     };
   });
 
-  // Data for filter options
-  const allTags = await prisma.tag.findMany({ orderBy: { name: "asc" } });
-  const allInstructors = await prisma.instructor.findMany({
-    include: { user: true },
-    orderBy: { user: { name: "asc" } },
-  });
+  // Só o que tem curso publicado: ninguém filtra e cai numa lista vazia
+  const porNome = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name, "pt-BR");
+  const tags = [...new Map(cursos.flatMap((c) => c.tags).map((tag) => [tag.slug, tag])).values()].sort(porNome);
+  const instrutores = [
+    ...new Map(cursos.map((c) => [c.instructorSlug, { slug: c.instructorSlug, name: c.instructorName ?? c.instructorSlug }])).values(),
+  ].sort(porNome);
 
   const coursesBase =
     locale === "en" ? "/en/courses" : locale === "es" ? "/es/cursos" : "/cursos";
@@ -86,8 +88,8 @@ export default async function CursosPage({
   return (
     <CatalogoCursos
       cursos={cursos}
-      tags={allTags.map((t) => ({ slug: t.slug, name: t.name }))}
-      instrutores={allInstructors.map((i) => ({ slug: i.slug, name: i.user.name ?? i.slug }))}
+      tags={tags}
+      instrutores={instrutores}
       coursesBase={coursesBase}
     />
   );

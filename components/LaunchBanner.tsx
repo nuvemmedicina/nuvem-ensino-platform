@@ -22,44 +22,22 @@ function launchIsActive(): boolean {
   return Date.now() < LAUNCH_BOOK.until.getTime();
 }
 
-export async function LaunchBanner({
-  locale,
-  className = "",
-}: {
-  locale: string;
-  className?: string;
-}) {
+export async function LaunchBanner({ locale }: { locale: string }) {
   if (!launchIsActive()) return null;
   const t = await getTranslations({ locale, namespace: "books" });
   const book = LAUNCH_BOOK;
 
   return (
-    <section className={`max-w-5xl w-full mx-auto px-4 ${className}`}>
-      <div className="bg-accent/40 border border-border rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-6 sm:gap-8">
-        <div className="relative w-32 sm:w-36 shrink-0 rounded-lg overflow-hidden shadow-md" style={{ aspectRatio: "1403/2000" }}>
-          <Image
-            src={book.cover}
-            alt={t("coverAlt", { title: book.coverTitle })}
-            fill
-            className="object-cover"
-            sizes="144px"
-          />
-        </div>
-        <div className="flex-1 text-center sm:text-left">
-          <span className="font-sans text-xs font-semibold tracking-[0.25em] uppercase text-primary/70 mb-2 block">
-            {t("launch.badge")}
-          </span>
-          <h2 className="font-serif text-2xl sm:text-3xl font-medium text-foreground leading-snug">
-            {book.title}
-          </h2>
-          <p className="font-sans text-sm text-muted mt-2">{t("launch.byline")}</p>
-          <BuyBookLink
-            href={book.href}
-            title={book.title}
-            className="mt-5 inline-flex items-center justify-center gap-2 font-sans text-sm font-semibold px-6 py-2.5 rounded-full bg-primary text-primary-foreground hover:bg-primary-dark transition-colors"
-          >
+    <section className="in-parte lv-lancamento">
+      <div className="in-caixa">
+        <Image src={book.cover} alt={t("coverAlt", { title: book.coverTitle })} width={210} height={300} sizes="160px" />
+        <div>
+          <p className="in-selo">{t("launch.badge")}</p>
+          <h2>{book.title}</h2>
+          <p>{t("launch.byline")}</p>
+          <BuyBookLink href={book.href} title={book.title} className="ab-botao ab-botao-cheio">
             {t("launch.button")}
-            <ExternalLink className="w-4 h-4" />
+            <ExternalLink aria-hidden="true" />
           </BuyBookLink>
         </div>
       </div>
