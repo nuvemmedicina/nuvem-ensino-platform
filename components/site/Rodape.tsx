@@ -2,6 +2,7 @@ import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { CursoDoMenu } from "@/lib/cursosDoMenu";
+import { MAPA_URL } from "@/lib/mapa";
 
 /**
  * Rodapé das páginas públicas. As telas de compra continuam com
@@ -54,6 +55,7 @@ const junto = (texto: string) => texto.replace(/(CNPJ|CRM-MG|RQE|CFM n[°º]) /g
 
 export default async function Rodape({ locale, cursos }: { locale: string; cursos: CursoDoMenu[] }) {
   const t = await getTranslations({ locale, namespace: "footer" });
+  const mapa = (await getTranslations({ locale, namespace: "contact" }))("directions");
   const grupos = [
     { nome: t("categories.handsOn"), lista: cursos.filter((c) => !c.online) },
     { nome: t("categories.online"), lista: cursos.filter((c) => c.online) },
@@ -71,7 +73,7 @@ export default async function Rodape({ locale, cursos }: { locale: string; curso
             <p>
               <a href="mailto:cursos@nuvemensino.com.br">cursos@nuvemensino.com.br</a>
               <a href="tel:+5531972291029">(31) 97229-1029</a>
-              <span>Belo Horizonte, MG</span>
+              <a href={MAPA_URL} target="_blank" rel="noopener noreferrer" aria-label={`Belo Horizonte, MG: ${mapa}`}>Belo Horizonte, MG</a>
             </p>
             <ul className="rp-redes">
               {REDES.map((r) => (

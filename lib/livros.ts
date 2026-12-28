@@ -45,7 +45,7 @@ export const books: Book[] = [
     solo: false,
   },
   {
-    title: "Métodos Diagnósticos em Doenças Funcionais e Motilidade Digestiva do Núcleo de Fisiologia Gastrintes",
+    title: "Métodos Diagnósticos em Doenças Funcionais e Motilidade Digestiva do Núcleo de Fisiologia Gastrintestinal",
     coauthors: ["Paulo José Pereira de Campos Carvalho", "Nayara Salgado Carvalho"],
     href: "https://rubio.com.br/livro/c58906/9786588340844/metodos-diagnosticos-em-doencas-funcionais-e-motilidade-digestiva-do-nucleo-de-fisiologia-gastrintes.html",
     cover: "/books/metodos-diagnosticos-doencas-funcionais.jpg",

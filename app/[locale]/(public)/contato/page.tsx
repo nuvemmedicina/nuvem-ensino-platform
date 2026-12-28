@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { MAPA_URL } from "@/lib/mapa";
 
 const EMAIL = "cursos@nuvemensino.com.br";
 const WHATSAPP_URL = "https://wa.me/5531972291029";
 const WHATSAPP_NUMERO = "(31) 97229-1029";
-const MAPA_URL = "https://maps.app.goo.gl/Dvt9VvnELGjihfkU7";
 const MAPA_EMBED =
   "https://www.google.com/maps?q=Cl%C3%ADnica+NU.V.E.M+Medicina+BH,+R.+Cear%C3%A1,+600+-+Santa+Efig%C3%AAnia,+Belo+Horizonte+-+MG&z=16&output=embed";
 
@@ -108,11 +108,13 @@ export default async function ContatoPage({
                   <h2>{t("locationLabel")}</h2>
                   <p className="ct-dado">{t("locationPlace")}</p>
                   <address>
-                    {t("addressLine1")}
-                    <br />
-                    {t("addressLine2")}
-                    <br />
-                    {t("addressLine3")}
+                    <a href={MAPA_URL} target="_blank" rel="noopener noreferrer">
+                      {t("addressLine1")}
+                      <br />
+                      {t("addressLine2")}
+                      <br />
+                      {t("addressLine3")}
+                    </a>
                   </address>
                 </div>
                 <a href={MAPA_URL} target="_blank" rel="noopener noreferrer" className="ab-botao">

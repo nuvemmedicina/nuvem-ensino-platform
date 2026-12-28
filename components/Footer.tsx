@@ -3,6 +3,7 @@ import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { Link as LocaleLink } from "@/i18n/navigation";
 import { prisma } from "@/lib/prisma";
+import { MAPA_URL } from "@/lib/mapa";
 
 const socialLinks = [
   {
@@ -179,7 +180,9 @@ export default async function Footer({ locale }: { locale: string }) {
               <a href="tel:+5531972291029" className="hover:text-white transition-colors">
                 (31) 97229-1029
               </a>
-              <span>Belo Horizonte, MG</span>
+              <a href={MAPA_URL} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
+                Belo Horizonte, MG
+              </a>
             </div>
 
             {/* Selo ISO 9001 */}
