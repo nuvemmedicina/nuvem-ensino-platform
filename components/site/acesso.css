@@ -1,0 +1,114 @@
+/* Páginas de acesso: entrar, criar conta e senha.
+   Só entra no layout de (auth). As regras de .ac-cartao valem para os
+   formulários de todas elas, para ficarem com a mesma cara. */
+
+.ac {
+  --petroleo: #00475e;
+  --profundo: #002a38;
+  --agua: #cbe4e6;
+  flex: 1; min-height: 100vh; min-height: 100svh;
+  display: grid; grid-template-rows: auto 1fr auto;
+  color: var(--petroleo);
+  background: #ecf3f3; /* a mesma cor do fundo do vídeo da nuvem */
+}
+.ac :focus-visible { outline: 2px solid var(--petroleo); outline-offset: 3px; }
+
+.ac-topo, .ac-conjunto { width: min(1200px, 100% - 40px); margin-inline: auto; }
+.ac-topo { padding-top: 20px; }
+.ac-logo { display: inline-block; border-radius: 12px; }
+.ac-logo img { height: 54px; width: auto; }
+
+.ac-conjunto { display: grid; align-items: center; justify-items: center; padding: 20px 0; }
+.ac-desenho { display: none; }
+.ac-frase { margin-top: 6px; text-align: center; font-size: 21px; font-weight: 500; line-height: 1.5; }
+.ac-frase span { display: block; }
+.ac-pe span { white-space: nowrap; }
+.ac-pe { padding: 0 20px 20px; text-align: center; font-size: 15px; color: rgb(0 71 94 / 0.8); }
+
+/* ── O cartão de vidro ── */
+.ac-cartao {
+  width: 100%; max-width: 468px; padding: 28px 22px; border-radius: 28px;
+  border: 1px solid #fff;
+  background: linear-gradient(155deg, #fff, rgb(255 255 255 / 0.55) 45%, rgb(255 255 255 / 0.85));
+  box-shadow:
+    inset 0 -12px 22px -16px rgb(0 71 94 / 0.14),
+    0 0 0 1px rgb(0 71 94 / 0.08),
+    0 30px 60px -32px rgb(0 42 56 / 0.4);
+}
+.ac-cartao h1 { font-size: 33px; font-weight: 400; line-height: 1.2; letter-spacing: -0.02em; color: var(--petroleo); text-wrap: balance; }
+.ac-cartao p { font-size: 16px; line-height: 1.5; color: rgb(0 71 94 / 0.88); }
+.ac-cartao h1 + p { margin: 6px 0 24px; }
+.ac-cartao label { font-size: 15px; font-weight: 500; color: var(--petroleo); }
+.ac-cartao label ~ a { font-size: 15px; font-weight: 500; text-underline-offset: 4px; }
+.ac-cartao a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.ac-cartao input {
+  min-height: 52px; border-radius: 16px; font-size: 16px; color: var(--profundo); background: #fff;
+  border: 1px solid rgb(0 71 94 / 0.5);
+}
+.ac-cartao input::placeholder { color: rgb(0 71 94 / 0.66); }
+.ac-cartao input:hover { border-color: var(--petroleo); }
+.ac-cartao input:focus { outline: none; border-color: var(--petroleo); box-shadow: 0 0 0 3px var(--agua); }
+
+/* Mostrar a senha: área de toque de 46 px */
+.ac-cartao input ~ button {
+  right: 4px; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; color: var(--petroleo); cursor: pointer;
+}
+.ac-cartao input ~ button svg { width: 20px; height: 20px; }
+.ac-cartao input ~ button:hover { background: rgb(203 228 230 / 0.5); }
+
+/* Google e o botão principal */
+.ac-cartao button.w-full {
+  min-height: 52px; border-radius: 26px; font-size: 16px; cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.ac-cartao button[type="button"].w-full { background: #fff; border-color: rgb(0 71 94 / 0.3); }
+.ac-cartao button[type="button"].w-full:hover { background: rgb(203 228 230 / 0.45); border-color: var(--petroleo); }
+.ac-cartao button[type="button"].w-full svg { width: 20px; height: 20px; }
+.ac-cartao button[type="submit"] { background: var(--petroleo); }
+.ac-cartao button[type="submit"]:hover { background: var(--profundo); }
+.ac-cartao .bg-border { background: rgb(0 71 94 / 0.18); }
+.ac-cartao .bg-border ~ span { font-size: 15px; color: rgb(0 71 94 / 0.88); }
+
+/* Links em forma de botão (confirmar e-mail) */
+.ac-cartao a.w-full { min-height: 52px; border-radius: 26px; font-size: 16px; }
+.ac-cartao a.w-full:hover { text-decoration: none; }
+.ac-cartao a.text-xs { font-size: 16px; font-weight: 600; }
+
+/* Aviso de erro */
+.ac-cartao p.text-red-600 { font-size: 15px; color: #a31515; }
+
+/* ── Celular pequeno: tudo cabe com menos rolagem ── */
+@media (max-width: 899.98px) and (max-height: 700px) {
+  .ac-topo { padding-top: 12px; }
+  .ac-logo img { height: 45px; }
+  .ac-conjunto { padding: 12px 0; }
+  .ac-cartao { padding: 21px 20px; }
+  .ac-cartao h1 { font-size: 28px; }
+  .ac-cartao h1 + p { margin-bottom: 16px; }
+}
+
+/* ── Computador: a nuvem e o cartão lado a lado, como um conjunto só ── */
+@media (min-width: 900px) {
+  .ac-topo { padding-top: 27px; }
+  .ac-logo img { height: 63px; }
+  .ac-conjunto { grid-template-columns: minmax(0, 1.2fr) minmax(0, 468px); gap: clamp(24px, 5vw, 81px); padding: 12px 0 24px; }
+  .ac-desenho { display: block; width: 100%; }
+  .ac-cartao { padding: 36px; }
+  .ac-cartao h1 { font-size: 36px; }
+}
+/* Tela de computador baixa: "Criar conta" tem um campo a mais */
+@media (min-width: 900px) and (max-height: 820px) {
+  .ac-topo { padding-top: 18px; }
+  .ac-logo img { height: 54px; }
+  .ac-conjunto { padding: 0 0 12px; }
+  .ac-cartao { padding: 27px 36px; }
+  .ac-cartao h1 + p { margin-bottom: 18px; }
+  .ac-cartao p.mt-7 { margin-top: 18px; }
+  .ac-pe { padding-bottom: 12px; }
+}
+
+/* Sem a barra lateral do site, o aviso de cookies usa a largura toda */
+@media (min-width: 1240px) {
+  body:has(.ac) .aviso-publico { left: 24px; }
+}
