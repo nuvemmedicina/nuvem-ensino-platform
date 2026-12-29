@@ -6,8 +6,9 @@ import { useEffect, useRef, useState } from "react";
  * Vídeo da nuvem em 3D, sem som e em volta contínua. A imagem parada aparece
  * primeiro; o vídeo só é baixado depois que a página abre, e não é baixado para
  * quem pede menos movimento ou economia de dados. Para quando sai da tela.
+ * Com soNoComputador, a imagem também não é baixada no celular.
  */
-export default function VideoDaNuvem({ pausar, continuar }: { pausar: string; continuar: string }) {
+export default function VideoDaNuvem({ pausar, continuar, soNoComputador = false }: { pausar: string; continuar: string; soNoComputador?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
   const parado = useRef(false);
   const [estado, setEstado] = useState<"imagem" | "anda" | "parado">("imagem");
@@ -42,10 +43,21 @@ export default function VideoDaNuvem({ pausar, continuar }: { pausar: string; co
     setEstado(parado.current ? "parado" : "anda");
   };
 
+  const imagem = (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src="/abertura/nuvem-3d.webp" alt="" width={1040} height={720} fetchPriority="high" />
+  );
+
   return (
     <>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/abertura/nuvem-3d.webp" alt="" width={1040} height={720} fetchPriority="high" />
+      {soNoComputador ? (
+        <picture>
+          <source media="(max-width: 899.98px)" srcSet="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
+          {imagem}
+        </picture>
+      ) : (
+        imagem
+      )}
       <video ref={ref} muted loop playsInline preload="none" width={1040} height={720} aria-hidden="true" tabIndex={-1} data-visivel={estado !== "imagem"} />
       {estado !== "imagem" && (
         <button type="button" className="ab-pausa" onClick={trocar} aria-label={estado === "anda" ? pausar : continuar}>

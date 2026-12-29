@@ -1,0 +1,16 @@
+/* O quadro da nuvem em 3D (VideoDaNuvem): página inicial e páginas de acesso */
+.ab-quadro { position: relative; aspect-ratio: 1040 / 720; }
+.ab-quadro > picture { display: contents; }
+.ab-quadro :is(img, video) {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  --lados: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  --alto: linear-gradient(transparent, #000 5%, #000 90%, transparent);
+  mask-image: var(--lados), var(--alto); mask-composite: intersect;
+  -webkit-mask-image: var(--lados), var(--alto); -webkit-mask-composite: source-in;
+}
+.ab-quadro > video { opacity: 0; }
+.ab-quadro > video[data-visivel="true"] { opacity: 1; }
+.ab-pausa { position: absolute; right: 4%; bottom: 3%; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; cursor: pointer; border: 1px solid rgb(0 71 94 / 0.24); background: linear-gradient(180deg, #fff, rgb(255 255 255 / 0.6)); }
+.ab-pausa:hover { border-color: var(--petroleo); }
+.ab-pausa:focus-visible { outline: 2px solid var(--petroleo); outline-offset: 3px; }
+.ab-pausa svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }

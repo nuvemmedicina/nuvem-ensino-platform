@@ -1,12 +1,12 @@
 "use client";
 
-import { Suspense, useState, useTransition } from "react";
-import { useSearchParams } from "next/navigation";
+import { useState, useTransition } from "react";
 import { signIn } from "next-auth/react";
 import { Eye, EyeOff, Loader2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { destinoSeguro } from "@/lib/destinoSeguro";
+import { useParametro, usePronto } from "@/lib/useParametro";
 
 declare global {
   interface Window {
@@ -57,10 +57,11 @@ async function registerUser(data: {
   return res.json();
 }
 
-function CadastroForm() {
+export default function CadastroPage() {
   const t = useTranslations("auth.register");
   // Quem veio do checkout volta para lá depois do cadastro, com o cupom.
-  const callbackUrl = destinoSeguro(useSearchParams().get("callbackUrl"));
+  const callbackUrl = destinoSeguro(useParametro("callbackUrl"));
+  const pronto = usePronto();
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [isPending, startTransition] = useTransition();
@@ -102,6 +103,7 @@ function CadastroForm() {
       <button
         type="button"
         onClick={handleGoogle}
+        disabled={!pronto}
         className="w-full flex items-center justify-center gap-3 font-sans text-sm font-semibold px-4 py-3 rounded-xl border border-border text-foreground hover:border-primary/40 hover:bg-background transition-all mb-5"
       >
         <svg viewBox="0 0 24 24" className="w-4 h-4 shrink-0" aria-hidden>
@@ -119,7 +121,7 @@ function CadastroForm() {
         <div className="flex-1 h-px bg-border" />
       </div>
 
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+      <form method="post" onSubmit={handleSubmit} className="flex flex-col gap-4">
         <div className="flex flex-col gap-1.5">
           <label htmlFor="name" className="font-sans text-xs font-semibold text-foreground/70">
             {t("nameLabel")}
@@ -162,7 +164,8 @@ function CadastroForm() {
               required
               minLength={8}
               autoComplete="new-password"
-              placeholder={t("passwordPlaceholder")}
+              aria-describedby="regra-da-senha"
+              placeholder="••••••••"
               className="w-full px-4 py-3 pr-11 rounded-xl bg-white border border-border text-foreground placeholder:text-muted/40 text-sm focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/10 transition-all"
             />
             <button
@@ -174,7 +177,7 @@ function CadastroForm() {
               {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
             </button>
           </div>
-          <p className="font-sans text-[11px] text-muted">Mínimo de 8 caracteres</p>
+          <p id="regra-da-senha" className="font-sans text-[11px] text-muted">{t("passwordPlaceholder")}</p>
         </div>
 
         {error && (
@@ -185,8 +188,9 @@ function CadastroForm() {
 
         <button
           type="submit"
-          disabled={isPending}
-          className="w-full flex items-center justify-center gap-2 font-sans text-sm font-semibold px-4 py-3 rounded-xl bg-primary text-white hover:bg-primary/90 disabled:opacity-60 transition-colors mt-1"
+          disabled={!pronto || isPending}
+          aria-busy={isPending}
+          className="w-full flex items-center justify-center gap-2 font-sans text-sm font-semibold px-4 py-3 rounded-xl bg-primary text-white hover:bg-primary/90 aria-busy:opacity-60 transition-colors mt-1"
         >
           {isPending && <Loader2 className="w-4 h-4 animate-spin" />}
           {t("submitButton")}
@@ -200,13 +204,5 @@ function CadastroForm() {
         </Link>
       </p>
     </div>
-  );
-}
-
-export default function CadastroPage() {
-  return (
-    <Suspense fallback={<div className="h-96 animate-pulse rounded-2xl bg-border/20" />}>
-      <CadastroForm />
-    </Suspense>
   );
 }
