@@ -390,7 +390,8 @@
 @media (max-width: 639.98px) {
   .in-grade { gap: 16px; }
   .in-curso { grid-column: 1 / -1; }
-  .in-capa { aspect-ratio: 5 / 2; }
+  /* A imagem vai de ponta a ponta do cartão */
+  .in-capa { aspect-ratio: 2 / 1; margin: 0; border-radius: 25px 25px 0 0; }
   .in-curso-texto { padding: 14px 18px 16px; }
 }
 /* O que ocupa a linha inteira fica deitado: capa de um lado, texto do outro */
