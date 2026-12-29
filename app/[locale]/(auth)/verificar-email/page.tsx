@@ -43,8 +43,8 @@ function VerificarEmailContent() {
   if (state === "loading") {
     return (
       <div className="flex flex-col items-center gap-4 py-4">
-        <Loader2 className="w-8 h-8 text-accent animate-spin" />
-        <p className="font-sans text-sm text-white/50">Verificando seu e-mail…</p>
+        <Loader2 className="w-8 h-8 text-primary animate-spin" />
+        <p className="font-sans text-sm text-muted">Verificando seu e-mail…</p>
       </div>
     );
   }
@@ -53,19 +53,19 @@ function VerificarEmailContent() {
     return (
       <div className="flex flex-col items-center text-center gap-4">
         <div className="w-14 h-14 rounded-full bg-green-500/15 flex items-center justify-center">
-          <CheckCircle className="w-7 h-7 text-green-400" />
+          <CheckCircle className="w-7 h-7 text-green-700" />
         </div>
         <div>
-          <h1 className="font-serif text-2xl font-light text-white mb-2">
+          <h1 className="font-serif text-2xl font-light text-foreground mb-2">
             E-mail confirmado!
           </h1>
-          <p className="font-sans text-sm text-white/50 leading-relaxed">
+          <p className="font-sans text-sm text-muted leading-relaxed">
             Sua conta está ativa. Acesse o dashboard para começar a estudar.
           </p>
         </div>
         <Link
           href="/dashboard"
-          className="mt-2 w-full flex items-center justify-center font-sans text-sm font-semibold px-4 py-3 rounded-xl bg-accent text-accent-foreground hover:bg-accent-light transition-colors"
+          className="mt-2 w-full flex items-center justify-center font-sans text-sm font-semibold px-4 py-3 rounded-xl bg-primary text-white hover:bg-primary/90 transition-colors"
         >
           Ir para o dashboard
         </Link>
@@ -77,24 +77,24 @@ function VerificarEmailContent() {
   return (
     <div className="flex flex-col items-center text-center gap-4">
       <div className="w-14 h-14 rounded-full bg-red-500/15 flex items-center justify-center">
-        <XCircle className="w-7 h-7 text-red-400" />
+        <XCircle className="w-7 h-7 text-red-700" />
       </div>
       <div>
-        <h1 className="font-serif text-2xl font-light text-white mb-2">
+        <h1 className="font-serif text-2xl font-light text-foreground mb-2">
           Link inválido
         </h1>
-        <p className="font-sans text-sm text-white/50 leading-relaxed">{errorMsg}</p>
+        <p className="font-sans text-sm text-muted leading-relaxed">{errorMsg}</p>
       </div>
       <div className="flex flex-col gap-3 w-full mt-2">
         <Link
           href="/dashboard"
-          className="w-full flex items-center justify-center font-sans text-sm font-semibold px-4 py-3 rounded-xl bg-accent text-accent-foreground hover:bg-accent-light transition-colors"
+          className="w-full flex items-center justify-center font-sans text-sm font-semibold px-4 py-3 rounded-xl bg-primary text-white hover:bg-primary/90 transition-colors"
         >
           Ir para o dashboard
         </Link>
         <Link
           href="/entrar"
-          className="font-sans text-xs text-white/40 hover:text-white/60 text-center transition-colors"
+          className="font-sans text-xs text-primary text-center transition-colors"
         >
           Voltar ao login
         </Link>
@@ -105,22 +105,15 @@ function VerificarEmailContent() {
 
 export default function VerificarEmailPage() {
   return (
-    <div className="w-full max-w-sm">
-      <div
-        className="rounded-2xl border border-white/10 p-8"
-        style={{ background: "rgba(255,255,255,0.06)", backdropFilter: "blur(12px)" }}
-      >
-        <Suspense
-          fallback={
-            <div className="flex flex-col items-center gap-4 py-4">
-              <Loader2 className="w-8 h-8 text-accent animate-spin" />
-              <p className="font-sans text-sm text-white/50">Carregando…</p>
-            </div>
-          }
-        >
-          <VerificarEmailContent />
-        </Suspense>
-      </div>
-    </div>
+    <Suspense
+      fallback={
+        <div className="flex flex-col items-center gap-4 py-4">
+          <Loader2 className="w-8 h-8 text-primary animate-spin" />
+          <p className="font-sans text-sm text-muted">Carregando…</p>
+        </div>
+      }
+    >
+      <VerificarEmailContent />
+    </Suspense>
   );
 }

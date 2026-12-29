@@ -48,9 +48,10 @@ export default function ConsentBanner() {
   const [analyticsEnabled, setAnalyticsEnabled] = useState(true);
   const [marketingEnabled, setMarketingEnabled] = useState(true);
 
-  // Nas páginas públicas o aviso é uma faixa baixa, que não cobre o título nem
+  // Nas páginas públicas e nas de acesso o aviso é uma faixa baixa, que não cobre o título nem
   // os botões da abertura. Nas outras telas continua o cartão de sempre.
-  const paginaPublica = useSelectedLayoutSegment() === "(public)";
+  const parte = useSelectedLayoutSegment();
+  const paginaPublica = parte === "(public)" || parte === "(auth)";
 
   if (!visible) return null;
 

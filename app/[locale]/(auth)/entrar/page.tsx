@@ -10,6 +10,8 @@ import { destinoSeguro } from "@/lib/destinoSeguro";
 
 function EntrarForm() {
   const t = useTranslations("auth.login");
+  const tSenha = useTranslations("auth.forgotPassword");
+  const tVer = useTranslations("auth.register");
   const searchParams = useSearchParams();
   const callbackUrl = destinoSeguro(searchParams.get("callbackUrl"));
   const errorParam = searchParams.get("error");
@@ -92,7 +94,7 @@ function EntrarForm() {
               {t("passwordLabel")}
             </label>
             <Link href="/esqueci-senha" className="font-sans text-xs text-primary hover:text-primary/80 transition-colors">
-              {t("forgot")}
+              {tSenha("title")}
             </Link>
           </div>
           <div className="relative">
@@ -109,7 +111,8 @@ function EntrarForm() {
               type="button"
               onClick={() => setShowPassword((v) => !v)}
               className="absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-foreground transition-colors"
-              aria-label="Mostrar senha"
+              aria-label={tVer("showPassword")}
+              aria-pressed={showPassword}
             >
               {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
             </button>
@@ -117,7 +120,7 @@ function EntrarForm() {
         </div>
 
         {error && (
-          <p className="font-sans text-xs text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+          <p role="alert" className="font-sans text-xs text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
             {error}
           </p>
         )}
