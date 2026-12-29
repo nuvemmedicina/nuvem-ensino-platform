@@ -108,7 +108,18 @@
   .ac-pe { padding-bottom: 12px; }
 }
 
-/* Sem a barra lateral do site, o aviso de cookies usa a largura toda */
-@media (min-width: 1240px) {
-  body:has(.ac) .aviso-publico { left: 24px; }
+/* ── Aviso de cookies: nunca em cima do formulário ── */
+/* No celular ele fica embaixo; a página ganha folga para rolar até o fim */
+@media (max-width: 899.98px) {
+  body:has(.ac) { background: #ecf3f3; }
+  body:has(.ac):has(.aviso-publico) .ac { margin-bottom: 141px; }
+}
+/* No computador ele ocupa só o lado da nuvem, com os botões embaixo do texto */
+@media (min-width: 900px) {
+  body:has(.ac) .aviso-publico { left: max(20px, (100vw - 1200px) / 2); right: calc(max(20px, (100vw - 1200px) / 2) + 492px); }
+  body:has(.ac) .aviso-publico > div { max-width: 480px; flex-direction: column; align-items: stretch; padding-inline: 18px; }
+}
+/* Em notebook, a frase sob a nuvem espera a resposta, em vez de ficar cortada pelo aviso */
+@media (min-width: 1000px) and (max-height: 880px) {
+  body:has(.ac):has(.aviso-publico) .ac-frase { visibility: hidden; }
 }

@@ -2,7 +2,7 @@ import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import VideoDaNuvem from "@/components/site/VideoDaNuvem";
-import "@/components/site/site.css";
+import "@/components/site/nuvem.css";
 import "@/components/site/acesso.css";
 
 /**
@@ -32,7 +32,7 @@ export default async function AuthLayout({
       <main className="ac-conjunto">
         <div className="ac-desenho">
           <div className="ab-quadro">
-            <VideoDaNuvem pausar={t("pause")} continuar={t("resume")} />
+            <VideoDaNuvem pausar={t("pause")} continuar={t("resume")} soNoComputador />
           </div>
           <p className="ac-frase">
             <span>{t("cloud1")}</span> <span>{t("cloud2")}</span>

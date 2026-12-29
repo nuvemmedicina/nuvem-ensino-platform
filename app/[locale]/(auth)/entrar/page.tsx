@@ -1,25 +1,25 @@
 "use client";
 
-import { Suspense, useState, useTransition } from "react";
-import { useSearchParams } from "next/navigation";
+import { useState, useTransition } from "react";
 import { signIn } from "next-auth/react";
 import { Eye, EyeOff, Loader2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { destinoSeguro } from "@/lib/destinoSeguro";
+import { useParametro, usePronto } from "@/lib/useParametro";
 
-function EntrarForm() {
+export default function EntrarPage() {
   const t = useTranslations("auth.login");
   const tSenha = useTranslations("auth.forgotPassword");
   const tVer = useTranslations("auth.register");
-  const searchParams = useSearchParams();
-  const callbackUrl = destinoSeguro(searchParams.get("callbackUrl"));
-  const errorParam = searchParams.get("error");
+  const callbackUrl = destinoSeguro(useParametro("callbackUrl"));
+  const errorParam = useParametro("error");
+  const pronto = usePronto();
 
   const [showPassword, setShowPassword] = useState(false);
-  const [error, setError] = useState(
-    errorParam === "CredentialsSignin" ? t("error") : ""
-  );
+  const [erroDoEnvio, setError] = useState<string | null>(null);
+  // Antes da primeira tentativa nesta tela, vale o erro que veio no endereço
+  const error = erroDoEnvio ?? (errorParam === "CredentialsSignin" ? t("error") : "");
   const [isPending, startTransition] = useTransition();
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -55,6 +55,7 @@ function EntrarForm() {
       <button
         type="button"
         onClick={handleGoogle}
+        disabled={!pronto}
         className="w-full flex items-center justify-center gap-3 font-sans text-sm font-semibold px-4 py-3 rounded-xl border border-border text-foreground hover:border-primary/40 hover:bg-background transition-all mb-5"
       >
         <svg viewBox="0 0 24 24" className="w-4 h-4 shrink-0" aria-hidden>
@@ -72,7 +73,7 @@ function EntrarForm() {
         <div className="flex-1 h-px bg-border" />
       </div>
 
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+      <form method="post" onSubmit={handleSubmit} className="flex flex-col gap-4">
         <div className="flex flex-col gap-1.5">
           <label htmlFor="email" className="font-sans text-xs font-semibold text-foreground/70">
             {t("emailLabel")}
@@ -127,8 +128,9 @@ function EntrarForm() {
 
         <button
           type="submit"
-          disabled={isPending}
-          className="w-full flex items-center justify-center gap-2 font-sans text-sm font-semibold px-4 py-3 rounded-xl bg-primary text-white hover:bg-primary/90 disabled:opacity-60 transition-colors mt-1"
+          disabled={!pronto || isPending}
+          aria-busy={isPending}
+          className="w-full flex items-center justify-center gap-2 font-sans text-sm font-semibold px-4 py-3 rounded-xl bg-primary text-white hover:bg-primary/90 aria-busy:opacity-60 transition-colors mt-1"
         >
           {isPending && <Loader2 className="w-4 h-4 animate-spin" />}
           {t("submitButton")}
@@ -142,13 +144,5 @@ function EntrarForm() {
         </Link>
       </p>
     </div>
-  );
-}
-
-export default function EntrarPage() {
-  return (
-    <Suspense fallback={<div className="h-96 animate-pulse rounded-2xl bg-border/20" />}>
-      <EntrarForm />
-    </Suspense>
   );
 }
