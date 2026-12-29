@@ -373,8 +373,10 @@
 .in-parte .in-prof { margin-top: 6px; font-size: 16px; color: rgb(0 71 94 / 0.88); }
 .in-parte .in-resumo { margin-top: 10px; font-size: 16px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .in-compra { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 18px; }
-.in-parte .in-preco { font-size: 21px; font-weight: 600; line-height: 1.2; }
+/* A linha do preço tem a altura do botão: os dois ficam no mesmo eixo, com ou sem oferta em cima */
+.in-parte .in-preco { font-size: 21px; font-weight: 600; line-height: 45px; }
 .in-oferta { display: block; margin-bottom: 5px; font-size: 15px; font-weight: 500; }
+.in-preco .in-oferta { margin-bottom: -5px; line-height: 1.3; }
 .in-oferta s { margin-left: 4px; font-weight: 400; }
 .in-botao { flex: none; display: inline-flex; align-items: center; min-height: 45px; padding: 0 20px; border-radius: 23px; font-size: 16px; font-weight: 600; color: #fff; background: var(--petroleo); transition: background-color 0.2s; }
 .in-curso:hover .in-botao { background: var(--profundo); }
