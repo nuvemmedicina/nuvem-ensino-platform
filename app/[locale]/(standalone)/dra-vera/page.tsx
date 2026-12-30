@@ -220,7 +220,7 @@ export default function DraveraPage() {
             {upcomingEvents.map((event) => (
               <div
                 key={event.title}
-                className="rounded-2xl border border-border bg-white p-5 flex items-center justify-between gap-4 shadow-sm"
+                className="rounded-2xl border border-border bg-white p-5 flex flex-col items-start sm:flex-row sm:items-center justify-between gap-4 shadow-sm"
               >
                 <div className="flex gap-4 items-start">
                   <div className="min-w-[72px] rounded-xl bg-[#00475e]/10 px-3 py-2 text-center">

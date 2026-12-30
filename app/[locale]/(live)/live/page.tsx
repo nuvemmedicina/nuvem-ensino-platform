@@ -30,7 +30,7 @@ export default function LivePage() {
   return (
     <div className="min-h-screen grid lg:grid-cols-2">
       {/* ── Painel da foto ── */}
-      <div className="relative h-[56vw] max-h-[480px] lg:h-screen lg:max-h-none lg:sticky lg:top-0 overflow-hidden bg-[#003344]">
+      <div className="relative h-[56vw] min-h-[320px] max-h-[480px] lg:h-screen lg:max-h-none lg:sticky lg:top-0 overflow-hidden bg-[#003344]">
         <div className="absolute inset-0">
           <Image
             src="/instructors/dra-vera-angelo-live.webp"

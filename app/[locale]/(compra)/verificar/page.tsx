@@ -75,7 +75,7 @@ export default async function VerificarPage({ searchParams }: Props) {
               placeholder="Ex.: CM9K2A4F1B3E7D2C"
               autoComplete="off"
               autoFocus
-              className="flex-1 px-4 py-3 rounded-xl bg-surface border border-border text-sm text-foreground placeholder:text-muted/50 focus:outline-none focus:border-primary/50 transition-colors uppercase tracking-wider"
+              className="flex-1 min-w-0 px-4 py-3 rounded-xl bg-surface border border-border text-sm text-foreground placeholder:text-muted/50 focus:outline-none focus:border-primary/50 transition-colors uppercase tracking-wider"
               style={{ textTransform: "uppercase" }}
             />
             <button

@@ -97,7 +97,7 @@ export default async function PreviaAvaliacao({ params }: Props) {
         )}
         <div className="p-6 sm:p-8 text-center">
           <p className="font-sans text-[11px] font-bold uppercase tracking-widest text-primary mb-2">{t("chamada")}</p>
-          <h1 className="font-serif text-2xl font-medium text-foreground mb-3">{t("titulo", { curso: nome })}</h1>
+          <h1 className="font-serif text-xl sm:text-2xl font-medium text-foreground mb-3">{t("titulo", { curso: nome })}</h1>
           <p className="font-sans text-sm text-muted leading-relaxed mb-6">{t("descricao")}</p>
           <a
             href={linkDaAvaliacao(slug, locale)}

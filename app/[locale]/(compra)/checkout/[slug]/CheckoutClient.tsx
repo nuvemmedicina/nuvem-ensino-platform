@@ -402,7 +402,7 @@ export default function CheckoutClient({
             <p className="font-sans text-xs font-semibold uppercase tracking-widest text-accent/70 mb-2">
               {t("badge")}
             </p>
-            <h1 className="font-serif text-3xl font-light text-white">{courseName}</h1>
+            <h1 className="font-serif text-2xl sm:text-3xl font-light text-white">{courseName}</h1>
           </div>
         </div>
 
@@ -521,7 +521,7 @@ export default function CheckoutClient({
                   <input
                     readOnly
                     value={pixData.copyPaste}
-                    className="flex-1 px-3 py-2 rounded-lg border border-border bg-background text-xs font-mono text-muted truncate"
+                    className="flex-1 min-w-0 px-3 py-2 rounded-lg border border-border bg-background text-xs font-mono text-muted truncate"
                   />
                   <button
                     onClick={copyPix}
@@ -556,7 +556,7 @@ export default function CheckoutClient({
           <p className="font-sans text-xs font-semibold uppercase tracking-widest text-accent/70 mb-2">
             {t("badge")}
           </p>
-          <h1 className="font-serif text-3xl font-light text-white">{courseName}</h1>
+          <h1 className="font-serif text-2xl sm:text-3xl font-light text-white">{courseName}</h1>
         </div>
       </div>
 
@@ -941,7 +941,7 @@ export default function CheckoutClient({
                   value={couponCode}
                   onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
                   placeholder={t("couponPlaceholder")}
-                  className="flex-1 px-3 py-2.5 rounded-lg border border-border bg-background text-sm font-mono text-foreground placeholder:text-muted/40 focus:outline-none focus:border-primary/50"
+                  className="flex-1 min-w-0 px-3 py-2.5 rounded-lg border border-border bg-background text-sm font-mono text-foreground placeholder:text-muted/40 focus:outline-none focus:border-primary/50"
                 />
                 <button
                   type="button"

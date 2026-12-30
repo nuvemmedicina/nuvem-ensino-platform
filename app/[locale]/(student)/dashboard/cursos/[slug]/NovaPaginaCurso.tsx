@@ -257,7 +257,7 @@ export async function NovaPaginaCurso(props: NovaPaginaCursoProps) {
 
           <div className="flex flex-wrap gap-6 items-end justify-between">
             <div className="flex-1 min-w-[min(100%,28rem)] flex flex-col gap-3">
-              <h1 className="font-serif text-3xl lg:text-4xl font-medium leading-tight text-balance">{course.title}</h1>
+              <h1 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-medium leading-tight text-balance">{course.title}</h1>
               <p className="font-sans text-sm text-white/70 flex flex-wrap gap-x-4 gap-y-1">
                 <span>
                   {course.instructor.user.name}
