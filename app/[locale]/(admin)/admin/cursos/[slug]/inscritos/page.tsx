@@ -148,33 +148,35 @@ export default async function InscritosPage({ params, searchParams }: Props) {
             <p className="font-sans text-sm text-muted">Nenhum inscrito neste curso ainda.</p>
           </div>
         ) : (
-          <table className="w-full">
-            <thead>
-              <tr className="border-b border-border/50">
-                <th className="text-left font-sans text-[11px] font-bold uppercase tracking-widest text-muted py-3 px-4">
-                  Aluno
-                </th>
-                <th className="text-right font-sans text-[11px] font-bold uppercase tracking-widest text-muted py-3 px-4">
-                  Presença — {new Date(`${selectedDate}T12:00:00`).toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" })}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {enrollments.map((enrollment) => (
-                <CheckInRow
-                  key={enrollment.id}
-                  enrollmentId={enrollment.id}
-                  courseSlug={slug}
-                  studentName={enrollment.user.name ?? enrollment.user.email}
-                  studentEmail={enrollment.user.email}
-                  studentPhone={enrollment.user.phone}
-                  studentModalidade={(() => { const m = lerModalidade(enrollment.modalidade); return m ? ROTULO_MODALIDADE[m] : null; })()}
-                  date={selectedDate}
-                  initialStatus={enrollment.attendances[0]?.status ?? null}
-                />
-              ))}
-            </tbody>
-          </table>
+          <div className="overflow-x-auto">
+            <table className="w-full">
+              <thead>
+                <tr className="border-b border-border/50">
+                  <th className="text-left font-sans text-[11px] font-bold uppercase tracking-widest text-muted py-3 px-4">
+                    Aluno
+                  </th>
+                  <th className="text-right font-sans text-[11px] font-bold uppercase tracking-widest text-muted py-3 px-4">
+                    Presença — {new Date(`${selectedDate}T12:00:00`).toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" })}
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {enrollments.map((enrollment) => (
+                  <CheckInRow
+                    key={enrollment.id}
+                    enrollmentId={enrollment.id}
+                    courseSlug={slug}
+                    studentName={enrollment.user.name ?? enrollment.user.email}
+                    studentEmail={enrollment.user.email}
+                    studentPhone={enrollment.user.phone}
+                    studentModalidade={(() => { const m = lerModalidade(enrollment.modalidade); return m ? ROTULO_MODALIDADE[m] : null; })()}
+                    date={selectedDate}
+                    initialStatus={enrollment.attendances[0]?.status ?? null}
+                  />
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
     </div>

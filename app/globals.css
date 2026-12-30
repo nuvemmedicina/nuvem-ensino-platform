@@ -49,6 +49,13 @@ input, select, textarea, button {
   font-family: inherit;
 }
 
+/* Nome de curso tem palavra comprida ("Neurogastroenterologia"): se não
+   couber na linha, ela se divide em vez de sair da tela */
+:is(h1, h2, h3).font-serif { overflow-wrap: break-word; }
+@media (max-width: 639.98px) {
+  :is(h1, h2, h3).font-serif { hyphens: auto; hyphenate-limit-chars: 14 6 5; }
+}
+
 /* ── Animations ─────────────────────────────────────────────────── */
 
 @keyframes shimmer-sweep {
